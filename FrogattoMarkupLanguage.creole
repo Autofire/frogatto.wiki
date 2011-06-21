@@ -1,0 +1,5 @@
+#summary FML description
+
+= Introduction to FML=
+
+The Frogatto Markup Language, or FML as it is commonly known, is used to describe the levels that make up Frogatto and the actions that occur in these levels. It is a highly functional language, which means that everything is being evaluated as a function - it is not being _executed_. (This is especially important when setting a variable - it is not actually set until the function has returned!) FML is the sister language to FrogattoFormulaLanguage. Please see GameObjectProgrammingGuide for a guide to using FML. See FormulaDataTypes for a description of the logical containers you will encounter.
