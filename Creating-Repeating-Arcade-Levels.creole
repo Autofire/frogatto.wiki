@@ -1,4 +1,4 @@
-#summary How to create repeating arcade levels
+= How to create repeating arcade levels
 
 ==Basics==
 First, create an empty level.  Activate the editor by pressing ctrl-e at any point in the game, and then select the menu item `File->New...`.
