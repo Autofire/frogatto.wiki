@@ -2,7 +2,7 @@
 
 == User Options
 
-  * **--config-path=`PATH`** - Sets the path to the user configuration area.
+  * **--config-path="PATH"** - Sets the path to the user configuration area.
 
   * **--fullscreen** - Sets the game to start in fullscreen mode.
 
@@ -12,9 +12,9 @@
 
   * **--joystick, --no-joystick** - Enables/disables joystick support.
 
-  * **--level `LEVEL_FILE`**  - Starts the game on the specified level.  The `LEVEL_FILE` is a path to a file, relative to the "~/data/levels/" directory.
+  * **--level "LEVEL_FILE"**  - Starts the game on the specified level.  The "LEVEL_FILE" is a path to a file, relative to the "~~/data/levels/" directory.
 
-  * **--level-path=`PATH`** - Sets the path to the game level files.
+  * **--level-path="PATH"** - Sets the path to the game level files.
 
   * **--music, --no-music** - Enables/disables the background music.
 
@@ -30,7 +30,7 @@
 
   * **--widescreen** - Sets widescreen mode, increasing the game view area for wide screen displays.
 
-  * **--width `int`**, **--height `int`**  - Sets the game window to these dimensions, scales the graphics up to that size.
+  * **--width "int"**, **--height "int"**  - Sets the game window to these dimensions, scales the graphics up to that size.
 
   * **--windowed** - Starts in windowed mode.
 
@@ -56,7 +56,7 @@
 
   * **--benchmarks=name** - runs just the named benchmark, rather than all of them.
 
-  * **--compiled** - Uses precalculated tile patterns, rather than calculating which individual graphics should be used for each tile on startup.  Requires that you have an up-to-date set of compiled tile data, which is created by running the game with *--utilities=compile_levels*.
+  * **--compiled** - Uses precalculated tile patterns, rather than calculating which individual graphics should be used for each tile on startup.  Requires that you have an up-to-date set of compiled tile data, which is created by running the game with **--utilities=compile_levels**.
 
   * **--no-compiled** - Disables precompiled tile patterns.
 
@@ -70,11 +70,11 @@
 
   * **--notests** -  Normally, our unit tests are run automatically on each launch (although they don't exit the program like in the "--tests" option.  This causes them not to be run at all.
 
-  * **--utility=xx** - Allows you to run any chunk of code defined in an instance of `UTILITY(xx) { ...bunch of code... }` in the existing C++ code.
+  * **--utility=xx** - Allows you to run any chunk of code defined in an instance of "UTILITY(xx) { ...bunch of code... }" in the existing C++ code.
 
-  * **--utility=compile_levels** - Precompiles all of our autotiling data into the "~/data/compiled/" directory.
+  * **--utility=compile_levels** - Precompiles all of our autotiling data into the "~~/data/compiled/" directory.
 
-  * **--level-path=`path`** - Sets the folder to look for levels in. Useful for mod writers.
+  * **--level-path="path"** - Sets the folder to look for levels in. Useful for mod writers.
 
 == Note on  ==
-   When we refer to: "~/", we mean the root level of your frogatto folder.  On windows, or unix-built-from-source, this is the same folder the executable is in.  On a mac, this is inside the double-clickable Frogatto application, and can be accessed by right clicking on the application, and selecting the menu option "Show Package Contents".  This shows a secret folder of what's inside the program, and the "~/" folder is the one inside "Contents" called "Resources".
+   When we refer to: "~~/", we mean the root level of your frogatto folder.  On windows, or unix-built-from-source, this is the same folder the executable is in.  On a mac, this is inside the double-clickable Frogatto application, and can be accessed by right clicking on the application, and selecting the menu option "Show Package Contents".  This shows a secret folder of what's inside the program, and the "~~/" folder is the one inside "Contents" called "Resources".
