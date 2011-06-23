@@ -1,4 +1,4 @@
-= A list of command-line options for frogatto.
+= Command Line Options
 
 == User Options
 
