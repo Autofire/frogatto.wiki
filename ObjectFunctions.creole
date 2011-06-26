@@ -51,7 +51,7 @@
   * {{{ set_var(string varname, variant value) }}}: sets the variable named varname within the current object. Note that you should generally use set(vars.blah, x) rather than set_var('blah', x). The only exception is if you want to create the command and save it for later execution on an object you don't yet have access to -- most useful with the spawn() function.
   * {{{ shake_screen(int x_offset, int y_offset, int x_velocity, int y_velocity) }}}: makes the screen camera shake
   * {{{ sin(x) }}}: returns the sine of x, in degrees, times 100.
-  * {{{ solid(level, int x, int y, (optional)int w=1, (optional) int h=1) -> boolean }}}: returns true iff the level contains solid space within the given (x,y,w,h) rectangle
+  * {{{ solid(level, int x, int y, (optional)int w=1, (optional) int h=1) -> boolean, (optional) 'debug'}}}: returns true if the level contains any solid space within the given (x,y,w,h) rectangle. If you have {{{'debug'}}} as the last arg, the function will draw a blue rectangle for one frame where it is checking.
   * {{{ sort(list [, boolean])}}}: Sorts `list`. If the optional boolean statement is given, it sorts the list based on it's results. The statement compares two elements given as `a` and `b`. Example: {{{sort([2,4,1,3], a > b)}}} would result in `[4,3,2,1]`. {{{sort([2,4,1,3])}}} would result in `[1,2,3,4]`. 
   * {{{ sound(string id) }}}: plays the sound file given by 'id'
   * {{{ sound_loop(string id) }}}: plays the sound file given by 'id' in a loop
