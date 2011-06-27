@@ -1,17 +1,17 @@
 #summary Functions provided for object event handlers.
 == general functions ==
-  * {{{ add_object(object) }}}: inserts the given object into the level. The object should not currently be persent in the level. The position of the object is tweaked to make sure there are no solid overlaps, however if it is not possible to reasonably place the object without a solid overlap, then the object will not be placed and the object and caller will both receive the event add_object_fail.
+  * {{{ add_object(object) }}}: inserts the given object into the level. The object should not currently be present in the level. The position of the object is tweaked to make sure there are no solid overlaps, however if it is not possible to reasonably place the object without a solid overlap, then the object will not be placed and the object and caller will both receive the event add_object_fail.
   * {{{ add_particles(string id) }}}: adds the particle system with the given id to the object
   * {{{ add_water(int x1, int y1, int x2, int y2, (optional)[r,g,b,a]=[70,0,0,50]) }}}: adds water of the given color in the given rectangle.
-  * {{{ add_wave(int x, int y, int xvelocity, int height, int length, int delta_height, int delta_length) }}}: will add a wave with the given characteristics at the surface of the water above the (x,y) point. (x,y) must be within a body of water. Waves are a visual effect only and may not display at all on slower devices.
+  * {{{ add_wave(int x, int y, int x velocity, int height, int length, int delta_height, int delta_length) }}}: will add a wave with the given characteristics at the surface of the water above the (x,y) point. (x,y) must be within a body of water. Waves are a visual effect only and may not display at all on slower devices.
   * {{{ angle_to(obj a, obj b) }}}: Get the rotation that a would require set to face b. Has helper method p_angle_to to calculate rotation.
   * {{{ animation(string id) }}}: changes the current object's animation to the given animation. time_in_animation is reset to 0.
   * {{{ begin_script(string id) }}}: begins the script with the given ID.
   * {{{ blur(int alpha=0, int fade=10, int granularity=1) }}}: creates a motion blur for the current object.
-  * {{{ can_load_game() }}}: returns true iff there is a saved game available to load
+  * {{{ can_load_game() }}}: returns true if there is a saved game available to load
   * {{{ checkpoint_game() }}}: saves a checkpoint of the game
-  * {{{ collides(object a, string area_a, object b, string area_b) -> boolean }}}: returns true iff area_a within object a collides with area_b within object b.
-  * {{{ collides_with_level(object) -> boolean }}}: returns true iff the given object collides with the level.
+  * {{{ collides(object a, string area_a, object b, string area_b) -> boolean }}}: returns true if area_a within object a collides with area_b within object b.
+  * {{{ collides_with_level(object) -> boolean }}}: returns true if the given object collides with the level.
   * {{{ cos(int x) }}}: returns the cosine of x, in degrees, times 100.
   * {{{ debug(...) }}}: outputs arguments to the console
   * {{{ debug_console() }}}: provides an interactive debugging console
@@ -38,7 +38,7 @@
   * {{{ p_angle_to(int, int) }}}: Takes two sides of a triangle and computes the correct value of sine for them, `*`100. Helper method to: angle_to. Probably best to not use.
   * {{{ paused_speech_dialog(...) }}}: like speech_dialog(), except the game is paused while the dialog is displayed.
   * {{{ radial_current(int intensity, int radius) -> current object }}}: creates a current generator with the given intensity and radius
-  * {{{ rect_current(int x, int y, int w, int h, int xvelocity, int yvelocity, int strength) -> current generator object }}}: creates a current generator object that has a current with the given parameters. Set the return value of this function to an object's rect_current to attach it to an object and thus place it in the level.
+  * {{{ rect_current(int x, int y, int w, int h, int x velocity, int y velocity, int strength) -> current generator object }}}: creates a current generator object that has a current with the given parameters. Set the return value of this function to an object's rect_current to attach it to an object and thus place it in the level.
   * {{{ remove_object(object) }}}: removes the given object from the level. If there are no references to the object stored, then the object will immediately be destroyed. However it is possible to keep a reference to the object and even insert it back into the level later using add_object()
   * {{{ remove_water(int x1, int y1, int x2, int y2) }}}: removes water that has the given rectangular area.
   * {{{ resolve_solid(object, int xdir, int ydir, int max_cycles=100) }}}: will attempt to move the given object in the direction indicated by xdir/ydir until the object no longer has a solid overlap. Gives up after max_cycles
@@ -70,7 +70,7 @@
   * {{{ time() }}}: returns the current real time, in seconds since... unix epoch?
   * {{{ time_seconds() }}}:
   * {{{ time_minutes() }}}:
-  * {{{ time_hours() }}}: Like above, not localised.
+  * {{{ time_hours() }}}: Like above, not localized.
   * {{{ title(string text, int duration=50) }}}: shows level title text on the screen for duration cycles
   * {{{ transient_speech_dialog(...) }}}: schedules a sequence of speech dialogs to be shown. Arguments may include a list of strings, which contain text. An integer which sets the duration of the dialog. An object which sets the speaker.
 
