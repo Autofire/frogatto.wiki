@@ -4,7 +4,7 @@ This is an alphabetized list of achievements which have been added to the game.
 | *Name* | *Points* | *state* | *Location* |
 | frogourmet | 20 | ok | frogatto_playable.cfg |
 | gold_hoarder | 50 | ok | functions.cfg |
-| nature_boy | 0 | beetle_water.cfg | ok |
+| nature_boy | 0 | ok | beetle_water.cfg |
 | nice_try | 5 | not used | crevice_bridge.cfg |
 | pocket_money | 5 | ok | functions.cfg |
 | speedrun | 50 | ok | frogatto-grotto-frogattos-room.cfg <br> tea-with-milgram.cfg |
