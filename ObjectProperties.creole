@@ -1,70 +1,66 @@
-#summary A table of the various flags and properties an object can have.
-
-= Introduction =
-
-An object has many, many assumed variables. Some of these are flags, which are set at the beginning of the object's life and left alone, while others are properties, and change as the object changes. To change a property, use set('property', value). For example, set('rotate', 45) would cause the object rotate to the 45 degree point. A property can be any type of {{{integer}}}, {{{string}}}, {{{list}}}, {{{map}}}, {{{function}}}, or {{{object}}}.
+An object has many, many assumed variables. Some of these are flags, which are set at the beginning of the object's life and left alone, while others are properties, and change as the object changes. To change a property, use set('property', value). For example, {{{set('rotate', 45)}}} would cause the object rotate to the 45 degree point. A property can be any type of {{{integer}}}, {{{decimal}}} (three points of percision), {{{string}}}, {{{list}}}, {{{map}}}, {{{function}}}, or {{{object}}}.
 
 = Details =
 
-||property||t||p||units||purpose||s||
-||accel_x||i||rw||centipixels/frame||The acceleration in the object horizontally. A positive value indicates the object is accelerating to the left.||||
-||accel_y||i||rw||centipixels/frame||The acceleration in the object vertically. A positive value indicates the object is accelerating downwards.||||
-||alpha||i||rw||px intensity||The transparency of the object.||v||
-||animation||s||rw||name||What animation the object is currently doing. Note that setting this property resets time_in_frame to 0, as well as same other processing.||v||
-||attached_objects||l||rw||objects||A list containing strings that name any objects attached to this one.||||
-||back|| || || || ||?||
-||blue||i||rw||px intensity||The blueness of the object.||||
-||consts|| || || || ||?||
-||cycle||i||r||ticks||The number of frames the level has existed. The game wants about 50 cycles per second.||||
-||damage||i||rw||hp||Damage the object causes to other objects.||||
-||destroyed||s||r||t/f||Is the object destroyed?||?||
-||distance_to_cliff||i||r||px||The distance from the object to a drop-off.||||
-||distortion|| ||wr|| ||Warp effect, applied to object. Squish, stretch.||||
-||down|| || || || ||?||
-||driver||o||rw|| ||The object that is driving the current object.||?||
-||facing||s||rw||l/r||An object can face either left or right.||||
-||fragment_shaders|| || || || ||?||
-||front|| || || || ||?||
-||green||i||rw||px intensity||The greenness of the object.||||
-||group|| || || || ||?||
-||hit_by||s||r||name||What object has collided with this object?||||
-||hitpoints||i||rw||hp||How much health remains for the object. A value of 0 implies death.||||
-||img_h||i||r||pixels||How high is the image?||||
-||img_w||i||r||pixels||How wide is the image?||||
-||invincible||s||rw||t/f||Can be set to 'true' or 'false'. When true, the object does not take damage or react to a damaging event.||||
-||is_human||s||rw||t/f||Is the object controllable by a player? If multiplayer wasn't broken, having more than one is_human object would cause frogatto to attempt to network to _any_ other computer to find enough humans to control each object. There is a limit of two players total right now.||||
-||is_standing||s||r||t/f||Is the object standing on anything?||||
-||is_standing_on_platform||s||r||t/f||If the object is standing on a moving platform, this is set to 'true'.||||
-||jumped_on_by||s||r||name||The name of the object that just landed on this one.||||
-||label||s||rw|| ||Any string. May be set in editor as well as by fml.||||
-||level||s||rw||name||The name of the current level.||||
-||mass||i||rw||hg||The 'weight' of something, if it was being influenced by gravity. Frogatto weighs 100 hectograms.||||
-||max_hitpoints||i||rw||health||How healthy can the object be, maximum? Specified in health points.||||
-||me||s||r||name||I, me, myself. The object.||||
-||midpoint_x||i||r||world xy||The horizontal component of the centre of the object, in global coordinates.||||
-||midpoint_y||i||r||world xy||The vertical component of the centre of the object, in global coordinates.||||
-||near_cliff_edge||s||r||t/f||Is the object near a cliff edge?||||
-||red||i||rw||px intensity||The redness of the object.||||
-||rotate||i||rw||degrees||Controls the rotation of the object, as in the red_mosquito.||||
-||shader||s||w||OpenGL shader||Specify an OpenGL shader to use.||?||
-||slope_standing_on||i||r||degrees||The slope the object is standing on, in degrees.||||
-||solid_rect||l||w||px||The area of an object that is it's sacred own. No other object can occupy this spot.||||
-||sound_volume||i||rw||percentage||How loud should the sound from this object be?||||
-||springiness||i||rw||percentage||How high things bounce off the current object.||||
-||standing_on||o||r|| ||Returns the name of the thing the current object is standing on.||||
-||stood_on||s||r||t/f||Is the object being stood on?||||
-||stood_on_by||o||r|| ||The name of the thing that is standing on the current object.||||
-||tags|| || || || ||?||
-||time_in_animation||i||r||ticks||How many logic cycles the object has been in the current animation.||||
-||tmp|| ||rw|| ||A temporary variable container. Used to set internal vars for the current object. Use with the dot operator, as in set(tmp.variable, 10). These values are _not_ saved.||v||
-||type||s||r|| ||Type is what the object is. black_ant is a type, as is frogatto_playable.||v||
-||underwater||s||r||t/f||Returns true if the object is in water.||||
-||up|| || || || ||?||
-||upside_down||s||rw||t/f||Exactly what is says on the tin.||||
-||variations||l||rw|| ||A list of modes for the object.||||
-||vars|| ||rw|| ||A variable container. Used to set internal vars for the current object. Use with the dot operator, as in set(vars.variable, 10). These values are saved.||||
-||velocity_x||i||rw||centipixels/frame||The horizontal velocity, a positive value being right and negative being left.||v||
-||velocity_y||i||rw||centipixels/frame||The vertical velocity, a positive value being down and negative being up.||v||
+|property|type|permissions|units|purpose|verified|
+|accel_x|i|rw|centipixels/frame|The acceleration in the object horizontally. A positive value indicates the object is accelerating to the left.||
+|accel_y|i|rw|centipixels/frame|The acceleration in the object vertically. A positive value indicates the object is accelerating downwards.||
+|alpha|i|rw|px intensity|The transparency of the object.|v|
+|animation|s|rw|name|What animation the object is currently doing. Note that setting this property resets time_in_frame to 0, as well as same other processing.|v|
+|attached_objects|l|rw|objects|A list containing strings that name any objects attached to this one.||
+|back| | | | |?|
+|blue|i|rw|px intensity|The blueness of the object.||
+|consts| | | | |?|
+|cycle|i|r|ticks|The number of frames the level has existed. The game wants about 50 cycles per second.||
+|damage|i|rw|hp|Damage the object causes to other objects.||
+|destroyed|s|r|t/f|Is the object destroyed?|?|
+|distance_to_cliff|i|r|px|The distance from the object to a drop-off.||
+|distortion| |wr| |Warp effect, applied to object. Squish, stretch.||
+|down| | | | |?|
+|driver|o|rw| |The object that is driving the current object.|?|
+|facing|s|rw|l/r|An object can face either left or right.||
+|fragment_shaders| | | | |?|
+|front| | | | |?|
+|green|i|rw|px intensity|The greenness of the object.||
+|group| | | | |?|
+|hit_by|s|r|name|What object has collided with this object?||
+|hitpoints|i|rw|hp|How much health remains for the object. A value of 0 implies death.||
+|img_h|i|r|pixels|How high is the image?||
+|img_w|i|r|pixels|How wide is the image?||
+|invincible|s|rw|t/f|Can be set to 'true' or 'false'. When true, the object does not take damage or react to a damaging event.||
+|is_human|s|rw|t/f|Is the object controllable by a player? If multiplayer wasn't broken, having more than one is_human object would cause frogatto to attempt to network to _any_ other computer to find enough humans to control each object. There is a limit of two players total right now.||
+|is_standing|s|r|t/f|Is the object standing on anything?||
+|is_standing_on_platform|s|r|t/f|If the object is standing on a moving platform, this is set to 'true'.||
+|jumped_on_by|s|r|name|The name of the object that just landed on this one.||
+|label|s|rw| |Any string. May be set in editor as well as by fml.||
+|level|s|rw|name|The name of the current level.||
+|mass|i|rw|hg|The 'weight' of something, if it was being influenced by gravity. Frogatto weighs 100 hectograms.||
+|max_hitpoints|i|rw|health|How healthy can the object be, maximum? Specified in health points.||
+|me|s|r|name|I, me, myself. The object.||
+|midpoint_x|i|r|world xy|The horizontal component of the centre of the object, in global coordinates.||
+|midpoint_y|i|r|world xy|The vertical component of the centre of the object, in global coordinates.||
+|near_cliff_edge|s|r|t/f|Is the object near a cliff edge?||
+|red|i|rw|px intensity|The redness of the object.||
+|rotate|i|rw|degrees|Controls the rotation of the object, as in the red_mosquito.||
+|shader|s|w|OpenGL shader|Specify an OpenGL shader to use.|?|
+|slope_standing_on|i|r|degrees|The slope the object is standing on, in degrees.||
+|solid_rect|l|w|px|The area of an object that is it's sacred own. No other object can occupy this spot.||
+|sound_volume|i|rw|percentage|How loud should the sound from this object be?||
+|springiness|i|rw|percentage|How high things bounce off the current object.||
+|standing_on|o|r| |Returns the name of the thing the current object is standing on.||
+|stood_on|s|r|t/f|Is the object being stood on?||
+|stood_on_by|o|r| |The name of the thing that is standing on the current object.||
+|tags| | | | |?|
+|time_in_animation|i|r|ticks|How many logic cycles the object has been in the current animation.||
+|tmp| |rw| |A temporary variable container. Used to set internal vars for the current object. Use with the dot operator, as in set(tmp.variable, 10). These values are _not_ saved.|v|
+|type|s|r| |Type is what the object is. black_ant is a type, as is frogatto_playable.|v|
+|underwater|s|r|t/f|Returns true if the object is in water.||
+|up| | | | |?|
+|upside_down|s|rw|t/f|Exactly what is says on the tin.||
+|variations|l|rw| |A list of modes for the object.||
+|vars| |rw| |A variable container. Used to set internal vars for the current object. Use with the dot operator, as in set(vars.variable, 10). These values are saved.||
+|velocity_x|i|rw|centipixels/frame|The horizontal velocity, a positive value being right and negative being left.|v|
+|velocity_y|i|rw|centipixels/frame|The vertical velocity, a positive value being down and negative being up.|v|
 
 vertex_shaders
 
@@ -79,10 +75,10 @@ zorder
 
 
 Note:
-||v||verified true||
-|| ||not verified||
-||?||insufficient detail||
-||x||verified false||
+|v|verified true|
+| |not verified|
+|?|insufficient detail|
+|x|verified false|
 
 See object_FML_unstated_assumptions for more information.
 
