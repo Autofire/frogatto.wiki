@@ -2,26 +2,25 @@ An object has many, many assumed variables. Some of these are flags, which are s
 
 = Details =
 
-(property name, t=type, p=permissions, units as above, long description, v=verification status; t=true, ?=murky, or x=false.)
+(property name, t=type, p=permissions, units as above, long description, v=verification status; t=verified true, v = verification requested, ?=murky, or x=false.)
 |property|t|p|units|purpose|v|
 |accel_x|i|rw|centipixels/frame|The acceleration in the object horizontally. A positive value indicates the object is accelerating to the left.||
 |accel_y|i|rw|centipixels/frame|The acceleration in the object vertically. A positive value indicates the object is accelerating downwards.||
 |alpha|i|rw|px intensity|The transparency of the object.|v|
 |animation|s|rw|name|What animation the object is currently in. Note that setting this property resets time_in_frame to 0, as well as same other processing.|v|
 |attached_objects|l|rw|objects|A list containing strings that name any objects attached to this one.||
-|back| | | | |?|
+|back|i|r|px|Returns the {{{x}}} position value. Duplicates {{{front}}}.||
 |blue|i|rw|px intensity|The blueness of the object.||
 |consts| |r| |A non-variable container. Set in an object's [vars] tag in it's .cfg file. Accessible via the dot operator, such as in {{{vars.value}}}.||
-|cycle|i|r|ticks|The number of frames the object has existed. The game wants 50 cycles per second.||
+|cycle|i|r|ticks|The number of frames the object has existed. The game adds 50 cycles per second.||
 |damage|i|rw|hp|Damage the object causes to other objects.||
 |destroyed|s|r|t/f|Is the object destroyed?|?|
 |distance_to_cliff|i|r|px|The distance from the object to a terrain drop-off.||
-|distortion| |wr| |Warp effect, applied to object. Squish, stretch.|?|
-|down| | | | |?|
+|down|i|r|{{{-1,1}}}|Returns the value of {{{upside-down}}}.||
 |driver|o|rw| |The object that is driving the current object.|?|
 |facing|s|rw|{{{-1,1}}}|An object can face either left or right.||
 |fragment_shaders| | | ||?|
-|front| | | | |?|
+|front|i|r|px|Returns the {{{x}}} position value. Duplicates {{{back}}}.||
 |green|i|rw|px intensity|The greenness of the object.||
 |group| | | | |?|
 |hit_by|s|r|name|What object has collided with this object?||
@@ -53,10 +52,10 @@ An object has many, many assumed variables. Some of these are flags, which are s
 |tags| | | | |?|
 |time_in_animation|i|r|ticks|How many logic cycles the object has been in the current animation.||
 |tmp| |rw| |A temporary variable container. Used to set internal vars for the current object. Use with the dot operator, as in set(tmp.variable, 10). These values are _not_ saved.|v|
-|type|s|r| |Type is what the object is. black_ant is a type, as is frogatto_playable.|v|
+|type|s|r| |'Type' is what the object is. black_ant is a type, as is frogatto_playable.|v|
 |underwater|s|r|t/f|Returns true if the object is in water.||
-|up| | | | |?|
-|upside_down|s|rw|t/f|Exactly what is says on the tin.||
+|up|i|r|{{{-1,1}}}|Returns the negative value of {{{down}}}, which returns the value of {{{upside_down}}}.|?|
+|upside_down|i|rw|{{{-1,1}}}|Exactly what is says on the tin.||
 |variations|l|rw| |A list of modes for the object.|?|
 |vars| |rw| |A variable container. Used to set internal vars for the current object. Use with the dot operator, as in set(vars.variable, 10). These values are saved.||
 |velocity_x|i|rw|centipixels/frame|The horizontal velocity, a positive value being right and negative being left.|?|
