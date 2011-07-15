@@ -34,7 +34,7 @@ An object has many, many assumed variables. Some of these are flags, which are s
 |is_standing_on_platform|s|r|t/f|If the object is standing on a moving platform, this is set to 'true'.||
 |jumped_on_by|s|r|name|The name of the object that just landed on this one.||
 |label|s|rw| |An identifying string. Can be set in the editor.||
-|level|level|r|name|The current level.||
+|level||r|name|The current level.||
 |max_hitpoints|i|rw|health|How healthy can the object be, maximum?||
 |me|s|r|name|I, me, myself. The current object.||
 |midpoint_x|i|rw|pixels|The horizontal component of the centre of the object, in global coordinates.||
