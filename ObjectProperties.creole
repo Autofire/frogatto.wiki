@@ -2,7 +2,7 @@ An object has many, many assumed variables. Some of these are flags, which are s
 
 = Details =
 
-(property name, t=type, p=permissions, units as above, long description, v=verification status t=true, ?=murky, or x=false.)
+(property name, t=type, p=permissions, units as above, long description, v=verification status; t=true, ?=murky, or x=false.)
 |property|t|p|units|purpose|v|
 |accel_x|i|rw|centipixels/frame|The acceleration in the object horizontally. A positive value indicates the object is accelerating to the left.||
 |accel_y|i|rw|centipixels/frame|The acceleration in the object vertically. A positive value indicates the object is accelerating downwards.||
