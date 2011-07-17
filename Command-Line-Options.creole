@@ -18,6 +18,8 @@
 
   * **--music, --no-music** - Enables/disables the background music.
 
+  * **--native** - Sets game resolution to 1px=1px, instead of the default doublesized mode where 1px=4px. Should be set after the window dimensions are set.
+
   * **--relay** - Use the server as a relay in multiplayer rather than trying to initiate direct connections through hole-punching.
 
   * **--resizable, --no-resizable** - Allows/disallows to resize the game window.
