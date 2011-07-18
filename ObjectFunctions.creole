@@ -33,7 +33,7 @@
   * {{{ move_to_standing() }}}: tries to move the object downwards if it's in the air, or upwards if it's in solid space, until it's standing on solid ground.
   * {{{ music(string id) }}}: plays the music file given by 'id' in a loop
   * {{{ music_onetime(string id) }}}: plays the music file given by 'id' once
-  * {{{ object(string type_id, int midpoint_x, int midpoint_y, int facing, (optional) map properties) -> object }}}: constructs and returns a new object. Note that the difference between this and spawn is that spawn returns a command to actually place the object in the level. object only creates the object and returns it. It may be stored for later use.
+  * {{{ object(string type_id, (optional) (int midpoint_x, int midpoint_y, int facing,)  (optional) map properties) -> object }}}: constructs and returns a new object. Note that the difference between this and spawn is that spawn returns a command to actually place the object in the level. object only creates the object and returns it. It may be stored for later use. If you want to specify a midpoint_ or facing value, you must specify both midpoints and the facing value.
   * {{{ orbit_obj(x,y, rotation, distance) }}}: returns a list [x, y] containing the location of the point distance away from x,y at a rotation angle.
   * {{{ p_angle_to(int, int) }}}: Takes two sides of a triangle and computes the correct value of sine for them, `*`100. Helper method to: angle_to. Probably best to not use.
   * {{{ paused_speech_dialog(...) }}}: like speech_dialog(), except the game is paused while the dialog is displayed.
