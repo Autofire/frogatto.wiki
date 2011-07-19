@@ -1,8 +1,10 @@
 An object has many, many assumed variables. Some of these are flags, which are set at the beginning of the object's life and left alone, while others are properties, and change as the object changes. To change a property, use set('property', value). For example, {{{set('rotate', 45)}}} would cause the object rotate to the 45 degree point. A property can be any type, including {{{integer}}}, {{{decimal}}} (three points of percision), {{{string}}}, {{{list}}}, {{{map}}}, {{{function}}}, or {{{object}}}.
 
-= Details =
+== Details ==
 
 (property name, t=type, p=permissions, units as above, long description, v=verification status; t=verified true, v = verification requested, ?=murky, or x=false.)
+===General Properties:===
+These properties are available on all objects.
 |property|t|p|units|purpose|v|
 |accel_x|i|rw|centipixels/frame|The acceleration in the object horizontally. A positive value indicates the object is accelerating to the left.||
 |accel_y|i|rw|centipixels/frame|The acceleration in the object vertically. A positive value indicates the object is accelerating downwards.||
@@ -64,5 +66,13 @@ An object has many, many assumed variables. Some of these are flags, which are s
 |x,y|d|rw|pixels|Level coordinates, in pixels. Note that while the graphics can be double-sized, this value is not.|v|
 |z or zorder|i|rw|int|A ranking to determine how far forward an object should be. Higher values are farther forward. Centers around 0.|?|
 |zsuborder|i|w|int|Like z, but determines order relative to other objects with the same z value.|?|
-
 See UnstateAssumptions for more information.
+
+===Player-Specific Properties:===
+The played is defined by {{{is_human=true}}}.
+|registry| |rw| |A permanent variable container. Values stored in here are saved across sessions and across save games.|v|
+|difficulty|i|r|level|Difficulty level of the game. Ranges between one and five.|v|
+|can_interact|i|r|boolean|Returns true(1) if the player can interact with an object. For example, on an iPhone, this is the check for the context interact button appearing.|v|
+|underwater_controls|i|r|boolean|Returns true(1) if the player is underwater and needs different controls. For example, on an iPhone, this is the check for the swim buttons appearing.|v|
+|ctrl_keys|l|r|mixed|When the user presses any key on the keyboard, as long as it is pressed it will appear in this list. (Note, of course, that most keyboards cheaped out on the detection circuits and will only register three to five simultaneous key presses.) If a character is alphanumeric, it is returned as a string. However, if it is a non-printable character, it is returned as an integer value.|t|
+|ctrl_mice|l|r| |Returns a list of lists. Each sub-list lists a mouse state as {{{[x,y,button(,s)]}}}. If more than one mouse button is pressed, then there is more than one button in the list. Generally, you would check for {{{value in ctrl_mice[0]}}} on a computer, but multi-touch systems will return several mice instead of just the zeroth mouse. {{{value}}} can be {{{'left'}}}, {{{'right'}}}, {{{'middle'}}}, {{{'x1'}}}, or {{{'x2'}}}. {{{x}}} and {{{y}}} are window coordinates, the upper left corner always being {{{0,0}}}. (See level.camera_position for the offset value.)|t|
