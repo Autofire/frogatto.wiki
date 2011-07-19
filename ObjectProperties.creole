@@ -42,6 +42,7 @@ These properties are available on all objects.
 |midpoint_y|i|rw|pixels|The vertical component of the centre of the object, in global coordinates.||
 |near_cliff_edge|s|r|t/f|Is the object near a cliff edge?||
 |red|i|rw|px intensity|The redness of the object.||
+|registry| |rw| |A permanent variable container. Values stored in here are saved across sessions and across save games.|v|
 |rotate|i|rw|degrees|Controls the rotation of the object, as in the red_mosquito.||
 |shader|s|w|OpenGL shader|Specify an OpenGL shader to use.|?|
 |slope_standing_on|i|r|degrees|The terrain slope the object is standing on, in degrees.||
@@ -70,9 +71,8 @@ See UnstateAssumptions for more information.
 
 ===Player-Specific Properties:===
 The played is defined by {{{is_human=true}}}.
-|registry| |rw| |A permanent variable container. Values stored in here are saved across sessions and across save games.|v|
-|difficulty|i|r|level|Difficulty level of the game. Ranges between one and five.|v|
 |can_interact|i|r|boolean|Returns true(1) if the player can interact with an object. For example, on an iPhone, this is the check for the context interact button appearing.|v|
-|underwater_controls|i|r|boolean|Returns true(1) if the player is underwater and needs different controls. For example, on an iPhone, this is the check for the swim buttons appearing.|v|
+|difficulty|i|r|level|Difficulty level of the game. Starts at one.|v|
 |ctrl_keys|l|r|mixed|When the user presses any key on the keyboard, as long as it is pressed it will appear in this list. (Note, of course, that most keyboards cheaped out on the detection circuits and will only register three to five simultaneous key presses.) If a character is alphanumeric, it is returned as a string. However, if it is a non-printable character, it is returned as an integer value.|t|
 |ctrl_mice|l|r| |Returns a list of lists. Each sub-list lists a mouse state as {{{[x,y,button(,s)]}}}. If more than one mouse button is pressed, then there is more than one button in the list. Generally, you would check for {{{value in ctrl_mice[0]}}} on a computer, but multi-touch systems will return several mice instead of just the zeroth mouse. {{{value}}} can be {{{'left'}}}, {{{'right'}}}, {{{'middle'}}}, {{{'x1'}}}, or {{{'x2'}}}. {{{x}}} and {{{y}}} are window coordinates, the upper left corner always being {{{0,0}}}. (See level.camera_position for the offset value.)|t|
+|underwater_controls|i|r|boolean|Returns true(1) if the player is underwater and needs different controls. For example, on an iPhone, this is the check for the swim buttons appearing.|v|
