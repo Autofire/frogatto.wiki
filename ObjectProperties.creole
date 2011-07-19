@@ -6,7 +6,7 @@ An object has many, many assumed variables. Some of these are flags, which are s
 ===General Properties:===
 These properties are available on all objects.
 |property|t|p|units|purpose|v|
-|accel_x|i|rw|centipixels/frame|The acceleration in the object horizontally. A positive value indicates the object is accelerating to the left.||
+|accel_x|i|rw|centipixels/frame|The acceleration in the object horizontally, relative to its facing; positive values accelerate it forward, negative accelerates it backwards.|t|
 |accel_y|i|rw|centipixels/frame|The acceleration in the object vertically. A positive value indicates the object is accelerating downwards.||
 |alpha|i|rw|px intensity|The transparency of the object.|v|
 |animation|s|rw|name|What animation the object is currently in. Note that setting this property resets time_in_frame to 0, as well as same other processing.|v|
@@ -43,7 +43,7 @@ These properties are available on all objects.
 |near_cliff_edge|s|r|t/f|Is the object near a cliff edge?||
 |red|i|rw|px intensity|The redness of the object.||
 |registry| |rw| |A permanent variable container. Values stored in here are saved across sessions and across save games.|v|
-|rotate|i|rw|degrees|Controls the rotation of the object, as in the red_mosquito.||
+|rotate|f|rw|degrees|Controls the rotation of the object, as in the red_mosquito.||
 |shader|s|w|OpenGL shader|Specify an OpenGL shader to use.|?|
 |slope_standing_on|i|r|degrees|The terrain slope the object is standing on, in degrees.||
 |solid_rect|l|w|px|The area of an object that is it's sacred own. No other object can occupy this spot.||
