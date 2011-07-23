@@ -66,7 +66,7 @@ These properties are available on all objects.
 |vertex_shaders| | | | |?|
 |x,y|d|rw|pixels|Level coordinates, in pixels. Note that while the graphics can be double-sized, this value is not.|v|
 |z or zorder|i|rw|int|A ranking to determine how far forward an object should be. Higher values are farther forward. Centers around 0.|?|
-|zsuborder|i|w|int|Like z, but determines order relative to other objects with the same z value.|?|
+|zsuborder|i|w|int|Like z, but weights order relative to other objects with the same z value.|?|
 See UnstateAssumptions for more information.
 
 ===Player-Specific Properties:===
