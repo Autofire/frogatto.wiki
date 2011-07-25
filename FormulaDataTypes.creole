@@ -1,7 +1,4 @@
 #summary A summary of the data types that a variable can be in FFL.
-= Overview =
-== Table of Contents ==
-<wiki:toc max_depth="1" />
 == Preface ==
 This page attempts to cover the basics of all the data types you will encounter in the FrogattoFormulaLanguage. See StupidCodingTricks for some fun examples. (However, it is usually best to look at real code in the .cfg files.) See ObjectFunctions for use cases.
 
@@ -20,18 +17,15 @@ To iterate over a list, you can use {{{map(list, 'thing', [*code goes here*])}}}
 
 To make a list shorter, you can use {{{filter(list, 'thing', *condition*)}}}. This works much the same as {{{map(...)}}}, but instead of returning a list of commands it returns the list you passed in less the elements where the condition did not evaluate to {{{true}}}. For example, {{{filter(var, 'letter', 1d2 = 1)}}} would randomly select half the list.
 
-= Decimal Numbers =
-A decimal number is like an [VarInt integer], but it has five decimal places. Floating point numbers are compatible with fixed-point numbers in operations.
-
-Sorry.
-
 = Integers =
-An integer is a type of variable which contains one whole number. This number may be positive or negative. (aka a _signed_ integer)
+An integer is a type of variable which contains one whole number. This number may be positive or negative.
 
-For more information on decimal points, see VarFloat. Since decimal numbering only came to Frogatto with version 1.4, there are many places where an integer is implicitly converted to a decimal.
+= Decimal Numbers =
+A decimal number is like an integer, but it has five decimal places. Fixed-point numbers are compatible with fixed-point numbers in operations.
+Note: Decimal numbering only came to Frogatto with version 1.4, there is the occasional place where an integer is still implicitly converted to a decimal.
 
 = Strings =
-A ~string~ is translatable. A 'string' is not.
+A ~string~ is translatable. A 'string' is not. You can put a {{{variable}}} into a string by saying {{{'bla bla {variable} bla.'}}}. For example, if variable was equal to {{{5}}}, we'd have {{{'bla bla 5 bla'}}} as the string. (Note that a variable can contain code, in addition to a simple value. FFL makes no distinction.)
 
 = Objects =
 The most common object is an actor, such as Frogatto, an ant, a shooting flower, and so on. These objects all have common variables, listed in ObjectProperties. For more on working with objects, see the GameObjectProgrammingGuide. Objects such as these may be created with ObjectFunctions  such as {{{object(...)}}} or {{{spawn(...)}}}. Objects are passed by pointer, so setting a variable to an object makes the variable that object too. In addition to the common objects, there is also a level object. This is accessed via the variable {{{level}}}. {{{level.camera}}} returns a list saying where the screen is, and level.chars returns all the objects actually in the level. (The name is a holdover from the very early days of the engine, when we used a _chars_ system instead of the current _objects_ system.)
