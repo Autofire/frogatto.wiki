@@ -11,3 +11,6 @@ If you are looking for the latest stable release, forums, and news, please visit
 |[[GameObjectProgrammingGuide]]|A handy walkthrough on making new objects. See also [[FFL|FrogattoFormulaLanguage]]. (This is what our game logic is programmed in.) Some [[FML|FrogattoMarkupLanguage]], the wrapper language for FFL, would be useful as well. FML Used for defining resources, such as images and logic.|
 |[[GUI FML]]|How to make and edit the heads-up display, such as the coin and health counters.|
 |[[CreatingTilesets]]|How to make tiles for use in the [[editor|Editor]].|
+|[[ObjectEvents]]|An object's engine- fired events.|
+|[[ObjectFunctions]]|The calls available to an object. This is the core of FFL.|
+|[[ObjectProperties]]|The many values an object has.|
