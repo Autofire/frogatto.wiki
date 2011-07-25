@@ -21,7 +21,7 @@ To iterate over a list, you can use {{{map(list, 'thing', [*code goes here*])}}}
 To make a list shorter, you can use {{{filter(list, 'thing', *condition*)}}}. This works much the same as {{{map(...)}}}, but instead of returning a list of commands it returns the list you passed in less the elements where the condition did not evaluate to {{{true}}}. For example, {{{filter(var, 'letter', 1d2 = 1)}}} would randomly select half the list.
 
 = Decimal Numbers =
-A decimal number is like an [VarInt integer], but it has five decimal places. Floating point numbers are compatible with fixed-point numbers in operations. However, since this was first introduced in Frogatto 1.4, most of the code uses a rather bizarre system where {{{100}}} is actually treated as {{{100}}}, or maybe {{{1}}} (velocity coordinates), or maybe {{{50}}} if you're converting from level position to image size. Or maybe it's treated as {{{.1}}}, if you're using a high-precision math function.
+A decimal number is like an [VarInt integer], but it has five decimal places. Floating point numbers are compatible with fixed-point numbers in operations.
 
 Sorry.
 
@@ -29,6 +29,9 @@ Sorry.
 An integer is a type of variable which contains one whole number. This number may be positive or negative. (aka a _signed_ integer)
 
 For more information on decimal points, see VarFloat. Since decimal numbering only came to Frogatto with version 1.4, there are many places where an integer is implicitly converted to a decimal.
+
+= Strings =
+A ~string~ is translatable. A 'string' is not.
 
 = Objects =
 The most common object is an actor, such as Frogatto, an ant, a shooting flower, and so on. These objects all have common variables, listed in ObjectProperties. For more on working with objects, see the GameObjectProgrammingGuide. Objects such as these may be created with ObjectFunctions  such as {{{object(...)}}} or {{{spawn(...)}}}. Objects are passed by pointer, so setting a variable to an object makes the variable that object too. In addition to the common objects, there is also a level object. This is accessed via the variable {{{level}}}. {{{level.camera}}} returns a list saying where the screen is, and level.chars returns all the objects actually in the level. (The name is a holdover from the very early days of the engine, when we used a _chars_ system instead of the current _objects_ system.)
