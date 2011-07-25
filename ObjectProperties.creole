@@ -21,7 +21,7 @@ These properties are available on all objects.
 |down|i|r|{{{-1,1}}}|Returns the value of {{{upside-down}}}.||
 |driver|o|rw| |The object that is driving the current object.|?|
 |facing|s|rw|{{{-1,1}}}|An object can face either left or right.||
-|fragment_shaders| | | ||?|
+|fragment_shaders| | | |define OpenGL shaders and then have objects use those shaders when drawn|?|
 |front|i|r|px|Returns the {{{x}}} position value. Duplicates {{{back}}}.||
 |green|i|rw|px intensity|The greenness of the object.||
 |group| | | | |?|
@@ -63,7 +63,7 @@ These properties are available on all objects.
 |vars| |rw| |A variable container. Used to set internal vars for the current object. Use with the dot operator, as in set(vars.variable, 10). These values are saved.||
 |velocity_x|i|rw|centipixels/frame|The horizontal velocity, a positive value being right and negative being left.|?|
 |velocity_y|i|rw|centipixels/frame|The vertical velocity, a positive value being down and negative being up.|?|
-|vertex_shaders| | | | |?|
+|vertex_shaders| | | |define OpenGL shaders and then have objects use those shaders when drawn|?|
 |x,y|d|rw|pixels|Level coordinates, in pixels. Note that while the graphics can be double-sized, this value is not.|v|
 |z or zorder|i|rw|int|A ranking to determine how far forward an object should be. Higher values are farther forward. Centers around 0.|?|
 |zsuborder|i|w|int|Like z, but weights order relative to other objects with the same z value.|?|
