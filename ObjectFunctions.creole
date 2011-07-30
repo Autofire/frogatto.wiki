@@ -29,6 +29,8 @@
   * {{{ distance(int x1, int x2, int x3, int x4 }}}: returns the distance between two points, point x1,y1 and point x2,y2. See also distance.
   * {{{list_get_random(list)}}}: returns a random element from _list_.
   * {{{list_replace_elements(list, index, data)}}}: pastes the list in {{{data}}} over top of the {{{list}}}, starting at element {{{index}}}. "{{{eg., args [1,2,3,4,5], 2, ['a', 'b'] would return [1,2,'a','b',5].}}}"
+  * {{{ flatten(list) }}}: Flattens a list to a depth of one.
+  * {{{ list_cat(list) }}}: Takes a list of strings and returns one long string made by concatenating each element. For example: {{{list_cat(['Cat says ', list_get_random(['meow', 'purr']), '.'])}}} might return {{{Cat says meow.}}} While this example could be accomplished by simple addition, the real problem occurs when you have a variable-length list which must be handled recursively.
   * {{{ load_game() }}}: loads the saved game
   * {{{ move_to_standing() }}}: tries to move the object downwards if it's in the air, or upwards if it's in solid space, until it's standing on solid ground.
   * {{{ music(string id) }}}: plays the music file given by 'id' in a loop
@@ -86,4 +88,4 @@ to the server. **Please be sparing when using this!**
   * {{{ transient_speech_dialog(...) }}}: schedules a sequence of speech dialogs to be shown. Arguments may include a list of strings, which contain text. An integer which sets the duration of the dialog. An object which sets the speaker.
 
 == list-functions.cfg ==
-  Supports operations add, multiply, divide, and subtract. Two modes, {{{list_{operation name}(list, list)}}} and {{{list_single{operation name}(list, number)}}}. For instance, to multiply all items in a list by two, you would say {{{list_single_multiply([0,1,2], 2)}}}. This would return the list {{{[0,2,4]}}}.
+  Generally, this file provides support for operations add, multiply, divide, and subtract. Two modes, {{{list_{operation name}(list, list)}}} and {{{list_single_{operation name}(list, number)}}}. For instance, to multiply all items in a list by two, you would say {{{list_single_multiply([0,1,2], 2)}}}. This would return the list {{{[0,2,4]}}}. Operation names are add, subtract, multiply, and divide.
