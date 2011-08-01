@@ -2,7 +2,7 @@
 ==Welcome to the Frogatto wiki!==
 We recently migrated our old wiki to GitHub. Due to differences in the wiki formats, there are some formatting errors. If you see one, please fix it!
 
-If you are looking for the latest stable release, forums, and news, please visit **http://www.frogatto.com/ .**
+If you are looking for the latest stable release, forums, and news, please visit **[[http://www.frogatto.com/|http://www.frogatto.com/]]**.
 
 ===Table of Contents===
 |[[_pages]]|This is a list of all the pages in this wiki. It's useful, since this wiki is not always well linked.|
