@@ -1,0 +1,14 @@
+== External Utilities ==
+These are found in the ~/utils folder. They are various programs written to aid the development and play of Frogatto. See the individual files for help.
+
+== Internal Utilities ==
+For example, on linux, {{{./game --utility=render_level titlescreen.cfg out.png}}}
+|compile_levels|?|
+|correct_solidity|?|
+|document_object_functions|?|
+|generate_scaling_code|?|
+|hole_punch_test|?|
+|object_compiler|?|
+|object_definition|{{{--utility=object_definition ant_black}}} prints the full unit definition of ant_black, with prototypes and everything.|
+|object_editor|Start the object editor.|
+|render_level|Output a full-level screenshot. Quit pretty. {{{--utility=render_level titlescreen.cfg out.png}}} would create a new file in ~/ (the root directory of Frogatto) called out.png which contained the contents of the titlescreen.cfg.|
