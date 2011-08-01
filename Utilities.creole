@@ -1,8 +1,11 @@
 == External Utilities ==
-These are found in the ~/utils folder. They are various programs written to aid the development and play of Frogatto. See the individual files for help.
+These are found in the ~/utils folder. They are various programs written to aid the development and play of Frogatto. See the individual files for help. Some examples are:
+|graph-levels.pl|Outputs a .png file containing a linked graph of the levels.|
+|matrix-heat.py|Displays and saves a heat map of player movements for a specified statistics file. These files can be downloaded in the editor, or via the web interface at http://www.wesnoth.org/files/dave/frogatto-stats-1.1.1/.|
+
 
 == Internal Utilities ==
-For example, on linux, {{{./game --utility=render_level titlescreen.cfg out.png}}}
+These are compiled into the executable. For example, on linux, {{{./game --utility=render_level titlescreen.cfg out.png}}} runs the render_level utility.
 |compile_levels|?|
 |correct_solidity|?|
 |document_object_functions|?|
