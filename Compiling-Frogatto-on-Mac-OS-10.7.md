@@ -1,0 +1,101 @@
+Assumes unix knowledge, does **not** assume knowledge of mac programming esoterica.
+
+First, you'll need to <a href="source">download our source tree from git.</a>  Once you have it, it'll have several key folders that need to get put into XCode.  All of the direct resources/etc needed by frogatto are in our source tree, the one category of items that are not provided are our library/framework dependencies.  Instructions on how and where to get these are provided later.
+
+## Theory:
+Frogatto is an SDL-based app, and importantly uses SDL to do event handling.  Because carbon is strongly deprecated, Frogatto is a cocoa app.  SDL event handling is designed around creating and running your own event loop. This flies in the face of how cocoa is supposed to work, because cocoa is neither supposed to relinquish event handling to you, nor to work via event loops; rather than running your own event loop (which is generally bad because it's polling, and eats processing time), in cocoa you're supposed to just provide a bunch of handler functions for whichever events you want to process, and not have a loop at all.  
+
+The way we resolve this is that when a cocoa app is launched, it will always fire a method named "applicationDidFinishLaunching".  What we do, is hijack the program inside that function; we start our event loop there, and keep that function from exiting until we're done with everything.
+
+
+## Creating the XCode Project:
+Select the "cocoa application" template, and create a new project.  You probably will want to put this somewhere inside your downloaded git repo; I put it in a folder named "MacOS".
+
+XCode4 has a side-bar on the left which can be set to several modes, one of which (the one indicated by the folder icon) is a "file management" mode.  If you select that mode, you'll see a folder tree containing the files our XCode project knows about.
+
+TODO: check naming/list-of-files accuracy on this:
+There are several files in the resulting template that can be safely deleted.  There will be a ProgramNameAppDelegate.m/h pair which we will not be using at all, a main.m file which will be replaced by one provided by SDL (namely SDLMain.m/h), and at least one file in the subfolder "resources", "*info.plist, which should be replaced by ours.  There is also an "xib" file containing UI elements (such as the contents of our menus) that will be replaced by our SDLMain.nib
+
+
+
+## Source code and data files:
+There are 4 folders of "data files", in our source tree, which XCode does nothing special with other than copying them into your app bundle.  These are "data", "images", "music", and "sounds".  Drag these into the aforementioned "file manager" left-hand sidebar in XCode.  You'll be prompted to choose whether these should be added as "folder references", or "group references" in XCode;  the correct choice is "folder".  The difference between the two is that folders automatically update their contents if you add new things outside of XCode; as a result, they're great for data files, and not so great for source code files, because you cannot remove a source code file from your list of files to be built, without actually removing it from that directory on-disk.  Most makefile-style build systems assume the programmer manually manages which files do and don't get built, and the files which are/aren't to be built are often lumped together in the same directory.  In fact it's possible XCode won't even let you build source files in a folder reference.  I haven't tried.
+
+The fifth folder to be dragged in is "src", which as per the above, should be made a "group reference".
+
+Lastly, there will be a few files which are only for the mac build;  these should be dragged into "Frogatto/Resources" in the sidebar.  They are:  "Info.plist", "icon.icns", and "SDLMain.nib"
+
+
+Some of the source code files need to be removed for a regular frogatto build.
+TODO:  list these.
+- load_level.cpp has a threaded variant, and a non-threaded; you'll need to pick one.  ATM the threaded one doesn't play nicely on windows.
+
+The SDLMain.m file needs to be turned from an Objective-C file, into an Objective-C++ file, or it's inclusion of some C++ header files won't work.  There is a right-hand-sidebar that can be activated in XCode which allows this.  Alternatively, the file can be renamed to have the extension "mm" rather than "m", which might be a good idea.  This instruction will probably be preserved even if we do that to save this bit of arcana.
+
+Some of the files need special settings changed for them.  At the top of the file-browser tab of the sidebar is a major item: an icon of a blue "XCode" document, named after your project (in this case, presumably "frogatto"), and with a subtext like "1 target, Mac OS X SDK 10.7".  This icon is your access to changing the build settings for the project, including the settings for header search paths, and copying in libraries, which we'll need to set later.  You will need to amend the setting in the "target" section which gives a path to info.plist to point to our particular info.plist file.  All paths like this are relative to the location of the XCode project file on disk, so this particular item will likely be 'resources/Info.plist"
+
+
+
+## Acquiring Libraries/Frameworks and Setting Header Paths
+XCode needs two things for our libraries; it needs the libraries themselves, which are in machine-code form (ending in .dylib, .a, or .framework); we tell XCode about these by dragging them into the project.  It also needs header files, which describe what code is available in said frameworks; we tell XCode about these by supplying a "path" for each set, in the "build settings" (this will be a single line of text, with spaces separating each item.  I will describe this for each item, and give a final result which might need amendments based on where you put your headers).  Because the machine code for these libraries will likely be built by you, to be in the architectures you want, it's probably convenient for you to have both the source and built products of these inside the same folder as your project file.
+
+
+### OpenGL.framework
+This file is already on your mac.  Find it in /System/Library/Frameworks, and drag it into your file-browser sidebar in XCode, under Frameworks.  You may wish to group it with AppKit, CoreData, and Foundation, and separate them from the non-apple frameworks;  this can be done by selecting several items, and using the right-click menu item "New Group from Selection".
+
+As described later, the header search path for this will just be "."; i.e. the same folder as the project file.
+
+
+### SDL.framework, SDL_mixer.framework, SDL_ttf.framework, SDL_image.framework
+Acquire these files from http://www.libsdl.org/download-1.2.php
+These will be pre-built by SDL as ready-made frameworks.  At the time of this writing, you want SDL 1.2.14.  Download these, and place them at the directory "/Library/Frameworks/" (Note: don't confuse this with "/System/Library/Frameworks/" - anything under "/System/" should never be modified by a user of a mac system; user-installed drivers/libraries/etc all go in subfolders of "/Library/".
+
+Once there, drag these from your "/Library/Frameworks/" folder into XCode - into the "Frameworks" folder in the XCode sidebar.
+
+The header search paths for SDL et al are: "/Library/Frameworks/SDL.framework/Headers /Library/Frameworks/SDL_image.framework/Headers /Library/Frameworks/SDL_mixer.framework/Headers /Library/Frameworks/SDL_ttf.framework/Headers"
+
+### libboost_regex.dylib, libboost_iostreams.dylib, libboost_system.dylib
+Acquire these files from http://www.boost.org/  The latest version as of this writing is 1.47.0.
+You will need to build these yourself; boost provides a scary, but rather easy-to-use tool to build dylibs of them, <a href="http://www.boost.org/doc/libs/1_47_0/more/getting_started/unix-variants.html">which they have instructions on how to use.</a>
+
+Boost is provided as a tarball/zip file containing a single folder full of code.  The short version of the build instructions is to take this unpacked folder, and put it in the same folder as your project file.  "cd" into that directory in a terminal, and then run "./bootstrap.sh --prefix="./boost"" to put the resulting headers and dylibs in a new folder named "boost" next to your project file (you might have to manually create this empty folder, first).  It's possible to customize which specific boost sub-libraries get built, but because "everything" takes only ~10-20min and 200mb of disk space, you can safely run "./b2 install" without changing that.
+
+You'll now have a boost folder with "include" and "lib" inside it.  Inside lib, you'll find the 3 boost libraries we currently need.  Drag these into the "Frameworks" folder in the XCode sidebar.
+
+The header search path for boost will be that "include" folder:  "./boost/include"
+
+
+### libGLEW.1.6.0.dylib
+Acquire the source for this from http://glew.sourceforge.net/
+You will need to build this yourself.  The source will come in a zip/tgz file, once unpacked I suggest putting the upacked folder in the same folder, named "glew-1.6.0", into the same folder as your project file.  Building this is just a matter of opening a terminal, changing the working dir to that "glew-1.6.0" folder, and running the command "make", but with one gotcha:  two files in the package ("Makefile" and "config/config.guess") have windows-style line endings, which break their ability to run on a mac/unix system.  These need to have their line endings changed to "unix" style; a one-line command to swap this is:
+sed -e 's/\r$//' inputfile > outputfile    (this does dos to unix; <a href="http://stackoverflow.com/questions/6373888/converting-newline-formatting-from-mac-to-windows">more info here</a>)
+
+The result of that will be a library file at: "./glew-1.6.0/lib/libGLEW.1.6.0.dylib", which you'll want to drag into Xcode's "Frameworks" folder in the sidebar.
+
+The header path for glew, based on the above, will be "./glew-1.6.0/include"
+
+
+- final notes:
+The final contents of your "Header Search Paths" string will be:  ". /Library/Frameworks/SDL.framework/Headers /Library/Frameworks/SDL_image.framework/Headers /Library/Frameworks/SDL_mixer.framework/Headers /Library/Frameworks/SDL_ttf.framework/Headers ./boost/include ./glew-1.6.0/include"
+
+XCode should automatically populate the item next to that, named "Library Search Paths", when you drag in the libs.
+
+
+
+## Packaging Libraries and Frameworks
+- Because macs store opengl in a different place than standard unix systems, one quick-and-dirty hack needs to be done to allow us to still use the #include "GL/gl.h" which is standard on other systems.  Inside the same folder as the project file, make a symlink named GL which points to the header folder inside the apple-provided OpenGL.framework.  This can be done with the following command, assuming you cd into the same folder as your project file, first:
+ln -s /System/Library/Frameworks/OpenGL.framework/Versions/A/Headers GL
+
+- Mac applications are expected to include, inside the app bundle, any frameworks which aren't part of the standard OS distribution.  This is very different from software distribution on linux, such as apt-get.  Thus, we'll need to have our boost, glew, and SDL libraries/frameworks copied into our app bundle.  XCode needs to be told that we want these copied in during our building of the program.  Click on the "Frogatto" project icon at the top of XCode's left sidebar to get at the project settings, and inside the "Frogatto" target, you'll see a tab labeled "Build Phases".  You'll need to add a new build phase of the type "Copy Files".  Into this, you want to drag all of our SDL, boost, and GLEW dylibs/frameworks from the sidebar.
+
+- The dylib frameworks we've built include a path listing inside them, which tell the linker where the program is supposed to look for the dylib, once the program is built .  Even though XCode can find these files just fine, and even knows where the final destination of them inside the packaged app is, this is a case where "the right hand knows not what the left hand does"; this knowledge is not passed on into the packaged app, and without doing this, the app will have the linked files inside it, but won't be able to find them.
+
+To fix these, you'll need to use a few tools;
+"otool -L path" will list the path that the dylib was installed at, and any dependencies
+
+"install_name_tool -change oldpath newpath currentfile" can be used to modify the path for a dependency; it will need to be applied separately for each dependency.  The currentfile parameter refers to the dylib file that's actually being modified.
+
+"install_name_tool -id path currentfile" can be used to change the individual path for the dylib itself.  Naturally there is only one.  You will want to change this, for each of our four dylibs, to point to the Frameworks folder inside the app bundle we'll create.  With "original_file_name" being replaced by each library's name, the path to change these to is "@executable_path/../Frameworks/original_file_name.dylib"
+
+For example, one of the commands I ran, after cding into the same folder as my dylibs, was:  install_name_tool -id "@executable_path/../Frameworks/libboost_iostreams.dylib" libboost_iostreams.dylib
+
