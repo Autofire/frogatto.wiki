@@ -20,7 +20,7 @@ switch(<This>,
 {{{
 map(<this list>, <with each element named this string>,
 <for each element in the list, execute this code here>)
-}}}map itself returns a list of the results of the last arg. You can map over the returned list, of course.
+}}}map itself returns a list of the results of the last arg. You can map over the returned list, of course. Map neatly eliminates 99% of the use of the next section.
 ===and===
 {{{
 <This> and <That>
