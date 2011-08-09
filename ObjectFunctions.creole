@@ -44,16 +44,12 @@
   * {{{ remove_object(object) }}}: removes the given object from the level. If there are no references to the object stored, then the object will immediately be destroyed. However it is possible to keep a reference to the object and even insert it back into the level later using add_object()
   * {{{ remove_water(int x1, int y1, int x2, int y2) }}}: removes water that has the given rectangular area.
   * {{{ report(obj, string1, string2)}}}: Adds a stats tag to be uploaded containing the position of the obj (usually self), and a field called string1 equal to string2. For example, report(self, 'on', 'false') would upload:
-
-{{{[custom]}}}
-
-{{{pos="480,309"}}}
-
-{{{on="false"}}}
-
-{{{[/custom]}}}
-
-to the server. **Please be sparing when using this!**
+{{{
+[custom]
+	pos="480,309"
+	on="false"
+[/custom]
+}}} to the server. **Please be sparing when using this!**
   * {{{ resolve_solid(object, int xdir, int ydir, int max_cycles=100) }}}: will attempt to move the given object in the direction indicated by xdir/ydir until the object no longer has a solid overlap. Gives up after max_cycles
   * {{{ save_game() }}}: saves the current game state
   * {{{ schedule(int cycles_in_future, list_of_commands) }}}: Evaluates each command in list_of_commands, and then executes the results cycles_in_future later. The object must be valid (not destroyed) and still present in the level for the commands to be run. 
