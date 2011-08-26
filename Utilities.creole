@@ -8,7 +8,7 @@ These are found in the ~/utils folder. They are various programs written to aid 
 These are compiled into the executable. For example, on linux, {{{./game --utility=render_level titlescreen.cfg out.png}}} runs the render_level utility.
 |compile_levels|?|
 |correct_solidity|?|
-|document_object_functions|?|
+|document_object_functions|Generates a text block with wiki formatting containing the descriptions for an object's c++ functions.|
 |generate_scaling_code|?|
 |hole_punch_test|?|
 |object_compiler|?|
