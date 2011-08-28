@@ -38,5 +38,5 @@ For example, {{{on_create="debug('hi')"}}} prints a 'hi' to screen when the obje
 | spawned | parent, child | Triggered when an object is successfully spawned. |
 | draw | (none) | Triggered when an object is drawn. |
 | begin_dialog | (none) | Triggered whenever a dialog begins. |
-| on_ctrl`_(xxx)` | (none) | Triggered when a control key is pressed. `xxx` = (left/right/up/down/jump/attack/tongue)|
-| on_end_ctrl`_(xxx)` | (none) | Triggered when a control key stops being pressed. |
+| ctrl`_(xxx)` | (none) | Triggered when a control key is pressed. `xxx` = (left/right/up/down/jump/attack/tongue)|
+| end_ctrl`_(xxx)` | (none) | Triggered when a control key stops being pressed. |
