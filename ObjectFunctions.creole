@@ -81,6 +81,7 @@
   * {{{ time_minutes() }}}:
   * {{{ time_hours() }}}: Like above, not localized.
   * {{{ title(string text, int duration=50) }}}: shows level title text on the screen for duration cycles
+  * {{{ transform(list, list of commands) }}}: Executes list of commands for each element in the first list. In the list of commands' ffl, the first list's element currently being evaluated is called {{{v}}}.
   * {{{ transient_speech_dialog(...) }}}: schedules a sequence of speech dialogs to be shown. Arguments may include a list of strings, which contain text. An integer which sets the duration of the dialog. An object which sets the speaker.
 
 == list-functions.cfg ==
