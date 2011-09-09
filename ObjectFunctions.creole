@@ -30,8 +30,10 @@
   * {{{list_get_random(list)}}}: returns a random element from _list_.
   * {{{list_replace_elements(list, index, data)}}}: pastes the list in {{{data}}} over top of the {{{list}}}, starting at element {{{index}}}. "{{{eg., args [1,2,3,4,5], 2, ['a', 'b'] would return [1,2,'a','b',5].}}}"
   * {{{ flatten(list) }}}: Flattens a list to a depth of one.
+  * {{{join(list)}}}: Makes the list into a string. Alias of {{{list_cat}}}. 
+  * {{{join_d(list, delimiter}}}: Makes the list into a string, but puts the delimiter string between the elements. Alias of {{{list_cat_delim}}}. 
   * {{{ list_cat(list) }}}: Takes a list of strings and returns one long string made by concatenating each element. For example: {{{list_cat(['Cat says ', list_get_random(['meow', 'purr']), '.'])}}} might return {{{Cat says meow.}}} While this example could be accomplished by simple addition, the real problem occurs when you have a variable-length list which must be handled recursively.
-  * {{{list_cat_delim(list, deliminator)}}} -- Concatenates each element in list as a string, and places between each element the deliminator string. For example, {{{'There`s a ' + list_cat_delim(['dog', 'cat'], ' an` a ') + '.'}}} produces {{{'There`s a dog an` a cat.'}}}
+  * {{{list_cat_delim(list, delimiter)}}} -- Concatenates each element in list as a string, and places between each element the delimiter string. For example, {{{'There`s a ' + list_cat_delim(['dog', 'cat'], ' an` a ') + '.'}}} produces {{{'There`s a dog an` a cat.'}}}
   * {{{ load_game() }}}: loads the saved game
   * {{{ move_to_standing() }}}: tries to move the object downwards if it's in the air, or upwards if it's in solid space, until it's standing on solid ground.
   * {{{ music(string id) }}}: plays the music file given by 'id' in a loop
