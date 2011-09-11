@@ -1,5 +1,5 @@
 #summary A summary of the data types that a variable can be in FFL.
-== Preface ==
+== Foreword ==
 This page attempts to cover the basics of all the data types you will encounter in the FrogattoFormulaLanguage. See StupidCodingTricks for some fun examples. (However, it is usually best to look at real code in the .cfg files.) See ObjectFunctions for use cases.
 
 = Variables =
