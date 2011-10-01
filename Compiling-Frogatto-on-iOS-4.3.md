@@ -3,6 +3,8 @@
 ## Acquiring and Packaging Libraries and Frameworks:
 For undisclosed reasons (likely security) Apple has disable dynamic-library inclusion in an app bundle, as you would do on Mac OS X.  Nor can you link to any system dylibs besides those provided by apple; thus, any libraries need to be either statically linked or need to have their source files directly compiled into the application.  Solutions for each library are a bit different, and are posted as follows:
 
+### OpenGl
+Apple provides OpenGL ES as part of the OS.  OpenGL ES requires different includes than OpenGL; Desktop OpenGL typically requires inclusion of GL/gl.h;  whereas OpenGL ES requires inclusion of TODO.  In order to have a minimal impact on our source code, and also to conveniently integrate something SDL 1.3 already includes via its OpenGL backend, we forego what would be the usual solution:  a compiler directive which detects if we are running on iOS, and selectively includes either 
 
 ### libboost_regex.dylib, libboost_iostreams.dylib, libboost_system.dylib
 Acquire these files from http://www.boost.org/ The latest version as of this writing is 1.47.0.  You're looking for a large zip file full of source code files and such.  Unlike for the mac version, you won't be compiling these into libraries using boost's built-in tool; you'll instead be putting the source files for the libraries we want, directly into XCode.
