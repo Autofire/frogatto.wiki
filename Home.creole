@@ -1,6 +1,6 @@
 {{http://www.frogatto.com/images/banner-ad-frogatto-huge.png|Frogatto banner image.}}
 ==Welcome to the Frogatto wiki!==
-We recently migrated our old wiki to GitHub. Due to differences in the wiki formats, there are some formatting errors. If you see one, please fix it!  You might want to consult the [[_pages|complete list]] of wiki pages, in case something isn't linked to from this page.
+We recently migrated our old wiki to GitHub. Due to differences in the wiki formats, there are some formatting errors. If you see one, please fix it!  You might want to consult the [[complete list|_pages]] of wiki pages, in case something isn't linked to from this page.
 
 If you are looking for the latest stable release, forums, and news, please visit **[[http://www.frogatto.com/|http://www.frogatto.com/]]**.
 
