@@ -1,6 +1,7 @@
 What formats (and special rules) our Image and Audio files must conform to.
 
 #Images
+###for objects:
 * Frogatto only supports one image type:  [PNGs](http://en.wikipedia.org/wiki/Portable_Network_Graphics).  JPEG support might be reasonable, and our libraries would support it with some additional work, but you'll need to come to us with a compelling use case before we add the feature (this isn't a show-stopper for you; it'll just eat up some additional data space).
 
 * We may have issues with PNG8 files, we encourage everyone to use PNG24 files.
@@ -15,9 +16,17 @@ What formats (and special rules) our Image and Audio files must conform to.
 
 * We do have a system for compiling images into enormous texture atlases, so you shouldn't knock yourself out optimizing your spritesheets by hand.  It's a waste of time, the script will do better than you can ever hope to.  Optimize your spritesheets for human readability, and ease-of-editing, not size.
 
+###for backgrounds:
+* As mentioned above, backgrounds have a restriction that they have to be a power-of-two in the direction they repeat in.  Backgrounds will always repeat horizontally, but whether they repeat vertically is optional (this can be set separately for up and down; a background can start at a certain height, and only repeat in one direction).  Background images thus always have to be a power-of-two horizontally, but vertically is a matter of whether you need them to repeat.  Backgrounds that don't need to repeat vertically can be stacked together in a single image.
+
+* Backgrounds are layered in the order they're drawn in; later things go on top.  For optimization reasons, you're encouraged to put large blocks of stuff that need to be drawn as a batch, all in the same image (like our layers that comprise the ocean in frogatto).  This way, they can all be drawn as one operation.
+
+###for tiles:
+* tile sheets must be a multiple of 16x16 pixels.
+
 
 #Audio:
-* Frogatto supports WAV and OGG files for sound effects, with no real limitations on format (that I'm aware of, at least).  Frogatto supports only OGG files for looped background music.
+* Frogatto supports WAV and OGG files for sound effects, with no real limitations on format (that I'm aware of, at least).  Frogatto supports only OGG files for looped background music.  Don't be confused - sound effects themselves can be looped; but we're referring specifically to the stuff that gets done with the `music('filename.ogg')` function.
 
 * Because the iPhone has a coprocessor specially dedicated to playing music, we re-encode our music for the iOS version.  Using the coprocessor is not just a colossal boost to performance (allowing the game to run decently at all, on the oldest iPhones), but is also a huge savings to battery life even on new mobile devices.  We require WAV files for sound effects (formatted as 16-bit, little-endian, mono, and 44khz), and AAC files for music (anything exported specifically by iTunes, which works some special mojo to ensure they're friendly to the coprocessor - don't use other programs, they might end up much slower.  OSX has a commandline tool 'afconvert', which can be used to automate conversion, although we haven't tried it.
 
