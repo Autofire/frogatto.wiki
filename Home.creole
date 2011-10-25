@@ -1,14 +1,18 @@
 {{http://www.frogatto.com/images/banner-ad-frogatto-huge.png|Frogatto banner image.}}
 ==Welcome to the Frogatto wiki!==
-We recently migrated our old wiki to GitHub. Due to differences in the wiki formats, there are some formatting errors. If you see one, please fix it!
+We recently migrated our old wiki to GitHub. Due to differences in the wiki formats, there are some formatting errors. If you see one, please fix it!  You might want to consult the [[_pages|complete list]] of wiki pages, in case something isn't linked to from this page.
 
 If you are looking for the latest stable release, forums, and news, please visit **[[http://www.frogatto.com/|http://www.frogatto.com/]]**.
 
-===Table of Contents===
-|[[_pages]]|This is a list of all the pages in this wiki. It's useful, since this wiki is not always well linked.|
-|[[GeneralGameMakingFAQ]]|So, you want to work in the Frogatto engine? Read this first.|
+===For Players===
 |[[GameControls]]|You can access the in-game editor at any time by pressing ctrl-e. See more controls in the  page.|
+
+===For Developers - Overview===
+|[[GeneralGameMakingIntro]]|So, you want to work in the Frogatto engine? Read this first.|
+|[[GeneralGameMakingFAQ]]|How to approach general things like scripting and blitting in frogatto's engine.|
 |[[GameObjectProgrammingGuide]]|A handy walkthrough on making new objects. See also [[FFL|FrogattoFormulaLanguage]]. (This is what our game logic is programmed in.) Some [[FML|FrogattoMarkupLanguage]], the wrapper language for FFL, would be useful as well. FML Used for defining resources, such as images and logic.|
+
+===For Developers - Reference===
 |[[GUI FML]]|How to make and edit the heads-up display, such as the coin and health counters.|
 |[[CreatingTilesets]]|How to make tiles for use in the [[editor|Editor]].|
 |[[ObjectEvents]]|An object's engine- fired events.|
