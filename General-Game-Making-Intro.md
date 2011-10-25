@@ -31,3 +31,6 @@ We have a special system that's able to apply large, indivisible graphics, made 
 
 ## Backgrounds:
 Frogatto has special, hard-coded support for parallax backgrounds, and foregrounds, made up of large, repeating graphics. We can have as many layers as you want, our only limitation is that stuff has to be a power-of-two in size (unless it's a small, isolated thing like a cloud separated by empty, transparent space), and our horizontal backgrounds can't stop at a certain point (though this can be faked).  _Note that our tiles and our objects can also be given parallax, so using the special hardcoded backgrounds is not your only option!_  Backgrounds are covered in this tutorial **TODO**.
+
+# Examples
+This concludes the overview.  We're hoping to build up a series of special examples, each of which is a tech-demo of a specific game genre.  We currently have some of these littered in our game data directories (often inside /experimental) but they're not well organized.  Certainly, one of the best things to consult in just other objects in frogatto, if you want to see how something is done.
