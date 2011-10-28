@@ -12,6 +12,7 @@
   * {{{ checkpoint_game() }}}: saves a checkpoint of the game
   * {{{ collides(object a, string area_a, object b, string area_b) -> boolean }}}: returns true if area_a within object a collides with area_b within object b.
   * {{{ collides_with_level(object) -> boolean }}}: returns true if the given object collides with the level.
+  * {{{ constrain(min, value, max) }}}: Returns value, limited to the range between and including min and max. For example, {{{constrain(0,-10,100)}}} would return 0. If we make {{{-10}}} int {{{10}}}, then the value returned would be 10.
   * {{{ cos(int x) }}}: returns the cosine of x, in degrees, times 100.
   * {{{ debug(...) }}}: outputs arguments to the console
   * {{{ debug_console() }}}: provides an interactive debugging console
@@ -29,6 +30,7 @@
   * {{{ distance(int x1, int x2, int x3, int x4 }}}: returns the distance between two points, point x1,y1 and point x2,y2. See also distance.
   * {{{list_get_random(list)}}}: returns a random element from _list_.
   * {{{list_replace_elements(list, index, data)}}}: pastes the list in {{{data}}} over top of the {{{list}}}, starting at element {{{index}}}. "{{{eg., args [1,2,3,4,5], 2, ['a', 'b'] would return [1,2,'a','b',5].}}}"
+  * {{{list_tween(list one, list two, percentage)}}}: A new list is returned containing elements between the two lists. For example, {{{list_tween([100,100], [0,50], 0.50)}}} would return {{{[50,75]}}}.
   * {{{ flatten(list) }}}: Flattens a list to a depth of one.
   * {{{join(list)}}}: Makes the list into a string. Alias of {{{list_cat}}}. 
   * {{{join_d(list, delimiter}}}: Makes the list into a string, but puts the delimiter string between the elements. Alias of {{{list_cat_delim}}}. 
@@ -88,5 +90,5 @@
   * {{{ transform(list, list of commands) }}}: Executes list of commands for each element in the first list. In the list of commands' ffl, the first list's element currently being evaluated is called {{{v}}}.
   * {{{ transient_speech_dialog(...) }}}: schedules a sequence of speech dialogs to be shown. Arguments may include a list of strings, which contain text. An integer which sets the duration of the dialog. An object which sets the speaker.
 
-== list-functions.cfg ==
-  Generally, this file provides support for operations add, multiply, divide, and subtract. Two modes, {{{list_{operation name}(list, list)}}} and {{{list_single_{operation name}(list, number)}}}. For instance, to multiply all items in a list by two, you would say {{{list_single_multiply([0,1,2], 2)}}}. This would return the list {{{[0,2,4]}}}. Operation names are add, subtract, multiply, and divide.
+== list-functions ==
+  Generally, these functions provide support for operations add, multiply, divide, and subtract. There are two modes, {{{list_{operation name}(list, list)}}} and {{{list_single_{operation name}(list, number)}}}. For instance, to multiply all items in a list by two, you would say {{{list_single_multiply([0,1,2], 2)}}}. This would return the list {{{[0,2,4]}}}. Operation names are add, subtract, multiply, and divide.
