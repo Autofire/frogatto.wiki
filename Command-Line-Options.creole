@@ -74,9 +74,27 @@
 
   * **--utility=xx** - Allows you to run any chunk of code defined in an instance of "UTILITY(xx) { ...bunch of code... }" in the existing C++ code.
 
+  * **--level-path="path"** - Sets the folder to look for levels in. Useful for mod writers.
+
+== Developer Utilities ==
+Sorry, haven't had time to document what these do.
+  * **--utility=document_object_functions
+
+  * **--utility=object_definition
+
+  * **--utility=correct_solidity
+
   * **--utility=compile_levels** - Precompiles all of our autotiling data into the "~~/data/compiled/" directory.
 
-  * **--level-path="path"** - Sets the folder to look for levels in. Useful for mod writers.
+  * **--utility=hole_punch_test
+
+  * **--utility=generate_scaling_code
+
+  * **--utility=object_compiler
+
+  * **--utility=object_editor
+
+  * **--utility=render_level
 
 == Note on  ==
    When we refer to: "~~/", we mean the root level of your frogatto folder.  On windows, or unix-built-from-source, this is the same folder the executable is in.  On a mac, this is inside the double-clickable Frogatto application, and can be accessed by right clicking on the application, and selecting the menu option "Show Package Contents".  This shows a secret folder of what's inside the program, and the "~~/" folder is the one inside "Contents" called "Resources".
