@@ -1,0 +1,4 @@
+The {{{level}}} variable can be accessed anywhere, from any object. It returns a variety of values accessible via the dot operator. For example, to get a list of objects in the level, we might ask for {{{level.chars}}}. Here is a list of all the data in level:
+|//name//|//contents//|
+|camera_position|A list containing the upper-left corner x/y coordinates of the screen and the width/height of the screen.|
+|chars|Contains a list of every object in the level.|
