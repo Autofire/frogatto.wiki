@@ -26,7 +26,7 @@ For example, {{{on_create="debug('hi')"}}} prints a 'hi' to screen when the obje
 | on_stuck | (none) | Triggered when an object is 'stuck' in a small pit without its feet able to touch the ground. |
 | on_jumped_on | jumped_on_by | Triggered when an object is jumped on by another object. |
 | on_process | (none) | Triggered at the start of an active object's processing cycle. |
-| on_process`_(xxx)_` | (none) | Triggered at the start of an active object's processing cycle if its current animation is '`xxx`' |
+| on_process`_(xxx)` | (none) | Triggered at the start of an active object's processing cycle if its current animation is '`xxx`' |
 | on_timer | (none) | Triggered at the start of every n processing cycles for an active object. n is given by the object's timer_frequency attribute. |
 | on_enter_water | (none) | Triggered when an active object that wasn't previously in water enters water. |
 | on_exit_water | (none) | Triggered when an active object that was in water exists the water. |
