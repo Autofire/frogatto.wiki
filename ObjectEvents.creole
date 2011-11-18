@@ -6,37 +6,37 @@ For example, {{{on_create="debug('hi')"}}} prints a 'hi' to screen when the obje
 = Events =
 
 | Event name | Arguments | Triggering Condition |
-| start_level | (none) | Triggered when the level starts its first cycle. Triggered for all objects in the level whether they are active or not. Not executed when loading a save. Not executed on spawned objects.|
-| load | (none) | Triggered at the start of an object's first execution cycle when the object becomes active. Is triggered for a new level, for loading a level, and for spawning an object. |
-| create | (none) | Triggered at the start of an object's first execution cycle when the object becomes active. Triggered for a new level, for spawning an object, but not for existing objects when loading a saved level. |
-| done_create | (none) | Triggered immediately after create. |
-| become_active | (none) | Triggered when an object becomes active after a period of inactivity. |
-| surface_damage | (none) | Triggered when the object is standing on a tile that causes damage. |
-| enter_anim | (none) | Triggered when the object enters a new animation |
-| enter`_(xxx)_`anim | (none) | Triggered when the object enters the animation '`xxx`' |
-| end_anim | (none) | Triggered when the object reaches the end of an animation. Only triggered if the object naturally reaches the end of an animation rather than terminating it early. |
-| end`_(xxx)_`anim | (none) | Triggered when the object reaches the end of '`xxx`' animation. |
-| leave_anim | (none) | Triggered when the object leaves an animation for any reason. |
-| leave`_(xxx)_`anim | (none) | Triggered when the objects leaves animation '`xxx`' for any reason. |
-| collide_level | (none) | Triggered when an object's non-solid area collides with part of a tile. |
-| collide_head | area, collide_with, collide_with_area | Triggered when the top of an object's solid area collides with a solid part of the level or another solid object. |
-| collide_feet | area, collide_with, collide_with_area | Triggered when the bottom of an object's solid area collides with a solid part of the level or another solid object. |
-| collide | area, collide_with, collide_with_area | Triggered when the side of an object's solid area collides with a solid part of the level or another solid object. |
-| collide_damage | surface_damage | Triggered when an object collides with a tile that does damage. |
-| stuck | (none) | Triggered when an object is 'stuck' in a small pit without its feet able to touch the ground. |
-| jumped_on | jumped_on_by | Triggered when an object is jumped on by another object. |
-| process | (none) | Triggered at the start of an active object's processing cycle. |
-| timer | (none) | Triggered at the start of every n processing cycles for an active object. n is given by the object's timer_frequency attribute. |
-| enter_water | (none) | Triggered when an active object that wasn't previously in water enters water. |
-| exit_water | (none) | Triggered when an active object that was in water exists the water. |
-| change_solid_dimensions_fail | collide_with | Triggered when an attempt is made to change an object's solid dimensions, but this would cause a collision. |
-| add_object_fail | (none) | Triggered when an attempt is made to add an object but it can't be added due to there being no room and causing a solid collision. |
-| change_animation_failure | previous_animation | Triggered when an attempt is made to change an object's animation but the new animation has different solid area and would cause a collision. |
-| die | (none) | Triggered when an object's hitpoints are reduced to 0 or less, or when die() is called on the object. Not called when an object is removed using remove_object(). |
-| interact | (none) | Triggered when the player interacts with the object. |
-| child_spawned | parent, child | Triggered when an object successfully spawns a child object. |
-| spawned | parent, child | Triggered when an object is successfully spawned. |
-| draw | (none) | Triggered when an object is drawn. |
-| begin_dialog | (none) | Triggered whenever a dialog begins. |
-| ctrl`_(xxx)` | (none) | Triggered when a control key is pressed. `xxx` = (left/right/up/down/jump/attack/tongue)|
-| end_ctrl`_(xxx)` | (none) | Triggered when a control key stops being pressed. |
+| on_start_level | (none) | Triggered when the level starts its first cycle. Triggered for all objects in the level whether they are active or not. Not executed when loading a save. Not executed on spawned objects.|
+| on_load | (none) | Triggered at the start of an object's first execution cycle when the object becomes active. Is triggered for a new level, for loading a level, and for spawning an object. |
+| on_create | (none) | Triggered at the start of an object's first execution cycle when the object becomes active. Triggered for a new level, for spawning an object, but not for existing objects when loading a saved level. |
+| on_done_create | (none) | Triggered immediately after create. |
+| on_become_active | (none) | Triggered when an object becomes active after a period of inactivity. |
+| on_surface_damage | (none) | Triggered when the object is standing on a tile that causes damage. |
+| on_enter_anim | (none) | Triggered when the object enters a new animation |
+| on_enter`_(xxx)_`anim | (none) | Triggered when the object enters the animation '`xxx`' |
+| on_end_anim | (none) | Triggered when the object reaches the end of an animation. Only triggered if the object naturally reaches the end of an animation rather than terminating it early. |
+| on_end`_(xxx)_`anim | (none) | Triggered when the object reaches the end of '`xxx`' animation. |
+| on_leave_anim | (none) | Triggered when the object leaves an animation for any reason. |
+| on_leave`_(xxx)_`anim | (none) | Triggered when the objects leaves animation '`xxx`' for any reason. |
+| on_collide_level | (none) | Triggered when an object's non-solid area collides with part of a tile. |
+| on_collide_head | area, collide_with, collide_with_area | Triggered when the top of an object's solid area collides with a solid part of the level or another solid object. |
+| on_collide_feet | area, collide_with, collide_with_area | Triggered when the bottom of an object's solid area collides with a solid part of the level or another solid object. |
+| on_collide | area, collide_with, collide_with_area | Triggered when the side of an object's solid area collides with a solid part of the level or another solid object. |
+| on_collide_damage | surface_damage | Triggered when an object collides with a tile that does damage. |
+| on_stuck | (none) | Triggered when an object is 'stuck' in a small pit without its feet able to touch the ground. |
+| on_jumped_on | jumped_on_by | Triggered when an object is jumped on by another object. |
+| on_process | (none) | Triggered at the start of an active object's processing cycle. |
+| on_timer | (none) | Triggered at the start of every n processing cycles for an active object. n is given by the object's timer_frequency attribute. |
+| on_enter_water | (none) | Triggered when an active object that wasn't previously in water enters water. |
+| on_exit_water | (none) | Triggered when an active object that was in water exists the water. |
+| on_change_solid_dimensions_fail | collide_with | Triggered when an attempt is made to change an object's solid dimensions, but this would cause a collision. |
+| on_add_object_fail | (none) | Triggered when an attempt is made to add an object but it can't be added due to there being no room and causing a solid collision. |
+| on_change_animation_failure | previous_animation | Triggered when an attempt is made to change an object's animation but the new animation has different solid area and would cause a collision. |
+| on_die | (none) | Triggered when an object's hitpoints are reduced to 0 or less, or when die() is called on the object. Not called when an object is removed using remove_object(). |
+| on_interact | (none) | Triggered when the player interacts with the object. |
+| on_child_spawned | parent, child | Triggered when an object successfully spawns a child object. |
+| on_spawned | parent, child | Triggered when an object is successfully spawned. |
+| on_draw | (none) | Triggered when an object is drawn. |
+| on_begin_dialog | (none) | Triggered whenever a dialog begins. |
+| on_ctrl`_(xxx)` | (none) | Triggered when a control key is pressed. `xxx` = (left/right/up/down/jump/attack/tongue)|
+| on_end_ctrl`_(xxx)` | (none) | Triggered when a control key stops being pressed. |
