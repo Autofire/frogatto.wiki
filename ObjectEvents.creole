@@ -35,8 +35,8 @@ For example, {{{on_create="debug('hi')"}}} prints a 'hi' to screen when the obje
 | on_change_animation_failure | previous_animation | Triggered when an attempt is made to change an object's animation but the new animation has different solid area and would cause a collision. |
 | on_die | (none) | Triggered when an object's hitpoints are reduced to 0 or less, or when die() is called on the object. Not called when an object is removed using remove_object(). |
 | on_interact | (none) | Triggered when the player interacts with the object. |
-| on_child_spawned | parent, child | Triggered when an object successfully spawns a child object. |
-| on_spawned | parent, child | Triggered when an object is successfully spawned. |
+| on_child_spawned | parent, child | Triggered when an object successfully spawns a child object.  **Note:**  this is only fired in response to {{{spawn()}}}, not in response to {{{add_object()}}} or other means of creating an object. |
+| on_spawned | spawner, child | Triggered when an object is successfully spawned.  **Note:**  this is only fired in response to {{{spawn()}}}, not in response to {{{add_object()}}} or other means of creating an object. |
 | on_draw | (none) | Triggered when an object is drawn. |
 | on_begin_dialog | (none) | Triggered whenever a dialog begins. |
 | on_ctrl`_(xxx)` | (none) | Triggered when a control key is pressed. `xxx` = (left/right/up/down/jump/attack/tongue)|
