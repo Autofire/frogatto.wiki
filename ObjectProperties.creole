@@ -7,7 +7,7 @@ An object has many, many assumed variables. Some of these are flags, which are s
 These properties are available on all objects.
 |property|t|p|units|purpose|v|
 |%PROTO%| |r| |A preprocessor directive, basically putting an object's prototype's function's contents into the current object's function, in addition to what's already in there. Useful when a prototype's events aren't getting fires. See swallow_event() for the opposite effect.|t|
-|accel_x|i|rw|centipixels/frame|The acceleration in the object horizontally, relative to its facing; positive values accelerate it forward, negative accelerates it backwards.|t|
+|accel_x|i|rw|centipixels/frame|The acceleration in the object horizontally, relative to its facing; positive values accelerate it forward, negative accelerates it backwards.  **Note:**  to accelerate on the x axis (y is exempt from this), an object must have {{{traction}}} of some kind.|t|
 |accel_y|i|rw|centipixels/frame|The acceleration in the object vertically. A positive value indicates the object is accelerating downwards.||
 |activation_area|l|w|list|A list containing a rectangle defined by it's upper-left and lower-right corners. When this rectangle intersects with the screen area, the object becomes active.||
 |alpha|i|rw|0-255|The opacity of the object, where 0 is transparent, and 255 opaque.|v|
