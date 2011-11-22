@@ -1,4 +1,4 @@
-= Introduction =
+= ObjectEvents =
 Objects in Frogatto receive events based on certain conditions, which they can handle using an event handler. This page documents all the events that objects can receive and when they receive them.
 
 For example, {{{on_create="debug('hi')"}}} prints a 'hi' to screen when the object it is in is created. You can put any [[FrogattoFormulaLanguage]] code in there.
