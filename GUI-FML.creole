@@ -1,6 +1,6 @@
 = GUI FML =
 The in-game Heads Up Display (HUD) is programmable using an FML API. This API is detailed on this page.
-= Details =
+== Details ==
 To define a GUI, place a file under data/gui. Each file details one type of GUI. If you put your GUI in data/gui/xxx.cfg then in your level, add gui="xxx" to tell the user to use that GUI. Each level can use exactly one GUI.
 
 The GUI .cfg file should contain a document in a [gui] element. This document may contain the following elements:
