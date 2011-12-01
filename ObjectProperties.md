@@ -1,4 +1,4 @@
-An object has many, many assumed variables. Some of these are flags, which are set at the beginning of the object's life and left alone, while others are properties, and change as the object changes. To change a property, use set('property', value). For example, {{{set('rotate', 45)}}} would cause the object rotate to the 45 degree point. A property can be any type, including {{{integer}}}, {{{decimal}}} (three points of percision), {{{string}}}, {{{list}}}, {{{map}}}, {{{function}}}, or {{{object}}}.
+An object has many, many assumed variables. Some of these are flags, which are set at the beginning of the object's life and left alone, while others are properties, and change as the object changes. To change a property, use set('property', value). For example, {{{set('rotate', 45)}}} would cause the object rotate to the 45 degree point. A property can be any type, including {{{integer}}}, {{{decimal}}} (three points of precision), {{{string}}}, {{{list}}}, {{{map}}}, {{{function}}}, or {{{object}}}.
 
 == Details ==
 
@@ -15,6 +15,7 @@ These properties are available on all objects.
 |attached_objects|l|rw|objects|A list containing strings that name any objects attached to this one.||
 |back|i|r|px|Returns the {{{x}}} position value. Duplicates {{{front}}}.||
 |blue|i|rw|0-255|How strongly the blue color channel (of RGB) is drawn for the object.||
+|clip_area|l|xywh|A list containing x, y, width, and height for the rectangle inside which to draw the object. In level coordinates.||
 |consts| |r| |A non-variable container. Set in an object's [vars] tag in it's .cfg file. Accessible via the dot operator, such as in {{{vars.value}}}.||
 |cycle|i|r|ticks|The number of frames the object has existed. The game adds 50 cycles per second.||
 |damage|i|rw|hp|Damage the object causes to other objects.||
