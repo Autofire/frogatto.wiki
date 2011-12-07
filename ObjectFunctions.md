@@ -34,6 +34,7 @@
   * {{{ if(x, y[, z]) }}}: If {{{x}}} is true, then return the contents of {{{y}}}. If {{{x}}} is not true, then return {{{z}}} if {{{z}}} has been given -- otherwise, return {{{0}}}.
   * {{{ join(list )}}}: Makes the list into a string. Alias of {{{list_cat}}}. 
   * {{{ join_d(list, delimiter }}}: Makes the list into a string, but puts the delimiter string between the elements. Alias of {{{list_cat_delim}}}. 
+  * {{{ length(x1, y1, x2, y2) }}}: Returns the length between the point x1,y1 and x2,y2.
   * {{{ list_cat(list) }}}: Takes a list of strings and returns one long string made by concatenating each element. For example: {{{list_cat(['Cat says ', list_get_random(['meow', 'purr']), '.'])}}} might return {{{Cat says meow.}}} While this example could be accomplished by simple addition, the real problem occurs when you have a variable-length list which must be handled recursively.
   * {{{ list_cat_delim(list, delimiter)}}} -- Concatenates each element in list as a string, and places between each element the delimiter string. For example, {{{'There`s a ' + list_cat_delim(['dog', 'cat'], ' an` a ') + '.'}}} produces {{{'There`s a dog an` a cat.'}}}
   * {{{ list_get_random(list)}}}: returns a random element from _list_.
