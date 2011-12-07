@@ -13,7 +13,7 @@
   * {{{ collides(object a, string area_a, object b, string area_b) -> boolean }}}: returns true if area_a within object a collides with area_b within object b.
   * {{{ collides_with_level(object) -> boolean }}}: returns true if the given object collides with the level.
   * {{{ constrain(min, value, max) }}}: Returns value, limited to the range between and including min and max. For example, {{{constrain(0,-10,100)}}} would return 0. If we make {{{-10}}} int {{{10}}}, then the value returned would be 10.
-  * {{{ cos(int x) }}}: returns the cosine of x, in degrees, times 100.
+  * {{{ cos(x) }}}: returns the cosine of x, with x specified in degrees
   * {{{ debug(...) }}}: outputs arguments to the console
   * {{{ debug_console() }}}: provides an interactive debugging console
   * {{{ debug_fn(formula x, formula y) }}}: This command returns the results of `y` unchanged while printing the results of `x`. For example, if you wanted to know what the variable `magic` was in the boolean function `f(magic)`, you could write `f(debug_fn('The value of magic is: {magic}', magic))`.
@@ -63,7 +63,7 @@
   * {{{ set_solid(x1, y1, x2, y2, boolean is_solid=false) }}}: modifies the solidity of the level such that the rectangle given by (x1, y1, x2, y2) will have its solidity set to the value of is_solid
   * {{{ set_var(string varname, variant value) }}}: sets the variable named varname within the current object. Note that you should generally use set(vars.blah, x) rather than set_var('blah', x). The only exception is if you want to create the command and save it for later execution on an object you don't yet have access to -- most useful with the spawn() function.
   * {{{ shake_screen(int x_offset, int y_offset, int x_velocity, int y_velocity) }}}: makes the screen camera shake
-  * {{{ sin(x) }}}: returns the sine of x, in degrees, times 100.
+  * {{{ sin(x) }}}: returns the sine of x, with x specified in degrees
   * {{{ solid(level, int x, int y, (optional)int w=1, (optional) int h=1) -> boolean, (optional) 'debug'}}}: returns true if the level contains any solid space within the given (x,y,w,h) rectangle. If you have {{{'debug'}}} as the last arg, the function will draw a blue rectangle for one frame where it is checking.
   * {{{ sort(list [, boolean])}}}: Sorts `list`. If the optional boolean statement is given, it sorts the list based on it's results. The statement compares two elements given as `a` and `b`. Example: {{{sort([2,4,1,3], a > b)}}} would result in `[4,3,2,1]`. {{{sort([2,4,1,3])}}} would result in `[1,2,3,4]`. 
   * {{{ sound(string id) }}}: plays the sound file given by 'id'
@@ -78,7 +78,7 @@
   * {{{ strstr(m, n) }}}: Returns true if n is in m. (verification requested)
   * {{{ sum(x) }}}: Add all the elements of list {{{x}}} up, and return that value. For example, {{{sum([1,2])}}} would return {{{3}}}.
   * {{{ swallow_event() }}}: when used in an instance-specific event handler, this causes the event to be swallowed and not passed to the object's main event handler.
-  * {{{ tan(int x) }}}: returns the tangent of x, in degrees, times 100.
+  * {{{ tan(x) }}}: returns the tangent of x, with x specified in degrees
   * {{{ teleport(string dest_level, (optional)string dest_label, (optional)string transition) }}}: teleports the player to a new level. The level is given by dest_level, with null() for the current level. If dest_label is given then the player will be teleported to the object in the destination level with that label. If transition is given, it names are type of transition (such as 'flip', 'iris' or 'fade') which indicates the kind of visual effect to use for the transition.
   * {{{ text(string text, (optional)string font='default', (optional)int size=1) }}}: adds text for the current object
   * {{{ time() }}}: returns the current real time, in seconds since... unix epoch?
