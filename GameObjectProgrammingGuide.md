@@ -1,13 +1,10 @@
 #summary Guide to FFL for Frogatto objects
-
-= Introduction =
-
-All dynamic components of a Frogatto level are controlled by objects. Objects are defined under data/objects. Each type of object has a FrogattoMarkupLanguage (FFL) file defining their behavior.
+All dynamic components of a Frogatto level are controlled by objects. Objects are defined under `data/objects`. Each type of object has a FrogattoMarkupLanguage (FFL) file defining their behavior. This file may have one or more prototypes, which sets some default behaviour. For example, the ant has a prototype 'hittable', which makes the object respond to having something being thrown at it by default. Prototypes are defined in `data/object_prototypes`.
 
 An object's definition contains several important pieces of data:
 
   * Basic object attributes: Its ID, number of hitpoints, physical behavior such as friction and traction, whether it's solid, etc.
-  * Event handlers: Attributes beginning with `on_` are event handlers. Objects receive events, and an event handler defines how the object should respond to such an event.
+  * Event handlers: Attributes beginning with `on_` are event handlers. Objects receive events, and an event handler defines how the object should respond to such an event. If you see `%PROTO%` in an event, have a look at that object's prototype file for additional code. If you see `swallow_event()`, then the object's prototype's code for that event will not be run.
   * Object animations: Contained inside `[animation]` tags, these define all the animations an object can enter.
 
 = Object Events =
