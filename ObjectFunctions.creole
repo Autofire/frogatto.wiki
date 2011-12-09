@@ -43,10 +43,11 @@
   * {{{ list_str(string) }}}: Returns a string as a list. {{{'Hi!'}}} would be turned into {{{['H','i','!']}}}. There is a known bug, in that some string-type input will produce garbage. For instance, {{{list_str(self.type)}}} will return random characters. It seems this can be worked around for now by using a where statement, like {{{list_str(foo) where foo = self.type}}}.
   * {{{ list_tween(list one, list two, percentage) }}}: A new list is returned containing elements between the two lists. For example, {{{list_tween([100,100], [0,50], 0.50)}}} would return {{{[50,75]}}}.
   * {{{ load_game() }}}: loads the saved game
-  * {{{ map(x, y, z) }}}:  For each element in list {{{x}}}, exectute FFL {{{z}}} with the current element in the list accessable via a variable who's name is specified in string {{{y}}}. Hovewer, you should probably use {{{transform()}}} instead, it's much faster.
-  * {{{ move_to_standing() }}}: tries to move the object downwards if it's in the air, or upwards if it's in solid space, until it's standing on solid ground.
-  * {{{ music(string id) }}}: plays the music file given by 'id' in a loop
-  * {{{ music_onetime(string id) }}}: plays the music file given by 'id' once
+  * {{{ map(x, y, z) }}}:  For each element in list {{{x}}}, exectute FFL {{{z}}} with the current element in the list accessable via a variable who's name is specified in string {{{y}}}. Hovewer, you should use {{{transform()}}} instead when the function will be called often as it's much faster but a little less readable. 
+  * {{{ mod(x, y) }}}: The standard ffl mod expression, {{{%}}}, does not give correct answers for negative operands - it's "implementation-defined", which means it's not really a modulo operation the way math normally describes them. This function returns a more reliable modulo. See [[here | http://www.wolframalpha.com/input/?i=modulus]] for a bit more detail.
+  * {{{ move_to_standing() }}}: Tries to move the object downwards if it's in the air, or upwards if it's in solid space, until it's standing on solid ground.
+  * {{{ music(string id) }}}: Plays the music file given by 'id' in a loop
+  * {{{ music_onetime(string id) }}}: Plays the music file given by 'id' once
   * {{{ object(string type_id, (optional) (int midpoint_x, int midpoint_y, int facing,)  (optional) map properties) -> object }}}: constructs and returns a new object. Note that the difference between this and spawn is that spawn returns a command to actually place the object in the level. object only creates the object and returns it. It may be stored for later use. If you want to specify a midpoint_ or facing value, you must specify both midpoints and the facing value.
   * {{{ orbit_obj(x,y, rotation, distance) }}}: returns a list [x, y] containing the location of the point distance away from x,y at a rotation angle.
   * {{{ p_angle_to(int, int) }}}: Takes two sides of a triangle and computes the correct value of sine for them, `*`100. Helper method to: angle_to. Probably best to not use.
