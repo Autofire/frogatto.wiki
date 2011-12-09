@@ -1,7 +1,7 @@
 #summary One- A start-to-finish guide for adding a new tileset to the game
 Current at r4325 or feb 10 2011
 
-*Visible elements inside frogatto are made of 3 different things:*
+**Visible elements inside frogatto are made of 3 different things:**
 - "Backgrounds" - Non-interactive images can be placed in background (or foreground) parallax layers; these are typically large images (256-512px) wide, and have fairly limited options for placement.
 - "Objects" - Objects are our most flexible in-game entity.  They can be any size, and can be placed anywhere you want.  They can also interact with the player in any way we want.
 - "Tiles" - Tiles are considerably less flexible than objects.  They can be placed only on a 16x16 grid, and their only form of interactivity is to be solid or not.  They exist in our engine for optimization reasons, and for convenience of placement/layout.  This convenience is mostly in the form of "autotiling", where the game automatically chooses the individual tile graphics for you, as you lay out a large section of a tile type, automatically placing edges pieces where they belong, and randomly picking interior pieces to fill in the center areas.
