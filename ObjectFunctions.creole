@@ -18,6 +18,7 @@
   * {{{ debug_console() }}}: provides an interactive debugging console
   * {{{ debug_fn(formula x, formula y) }}}: This command returns the results of `y` unchanged while printing the results of `x`. For example, if you wanted to know what the variable `magic` was in the boolean function `f(magic)`, you could write `f(debug_fn('The value of magic is: {magic}', magic))`.
   * {{{ die() }}}: causes the current object to die. The object will receive the on_die signal and may even use it to resurrect itself. Use remove_object() to remove an object from play without it receiving on_die.
+  * {{{ dir(object) }}}: Returns a list of inputs for the object. They are: {{{['time_in_animation', 'level', 'animation', 'hitpoints']}}}.
   * {{{ distance(int x1, int x2, int x3, int x4 }}}: returns the distance between two points, point x1,y1 and point x2,y2. See also distance.
   * {{{ distance(obj, obj) }}}: Returns the distance between two objects' midpoints. See also length.
   * {{{ distortion(int, int, int) }}}: (currently unsupported)
