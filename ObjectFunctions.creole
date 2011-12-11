@@ -30,6 +30,7 @@
   * {{{ find(x, y, z) }}}: For each element in list {{{x}}}, exectute FFL {{{z}}} with the current element in the list accessable via a variable who's name is specified in string {{{y}}} -- but only until z evaluates to a true value, at which point return the current element of the list.
   * {{{ fire_event((optional) object target, string id, (optional)callable arg) }}}: fires the event with the given id. Targets the current object by default, or target if given. Sends arg as the event argument if given
   * {{{ flatten(list) }}}: Flattens a list to a depth of one.
+  * {{{ flex_sum(list, var) }}}: Adds each element in list to var. For instance, if you had a bunch of strings in a list, you would set var to an empty string {{{''}}} - or have it set to {{{'list contents: '}}} if you wanted it prefaced. Internally, this uses {{{+}}}.
   * {{{ get_object(level, string label) -> object }}}: returns the object that is present in the given level that has the given label
   * {{{ group_size(level, int group_id) -> int }}}: gives the number of objects in the object group given by group_id
   * {{{ if(x, y[, z]) }}}: If {{{x}}} is true, then return the contents of {{{y}}}. If {{{x}}} is not true, then return {{{z}}} if {{{z}}} has been given -- otherwise, return {{{0}}}.
@@ -45,6 +46,7 @@
   * {{{ list_tween(list one, list two, percentage) }}}: A new list is returned containing elements between the two lists. For example, {{{list_tween([100,100], [0,50], 0.50)}}} would return {{{[50,75]}}}.
   * {{{ load_game() }}}: loads the saved game
   * {{{ map(x, y, z) }}}:  For each element in list {{{x}}}, exectute FFL {{{z}}} with the current element in the list accessable via a variable who's name is specified in string {{{y}}}. Hovewer, you should use {{{transform()}}} instead when the function will be called often as it's much faster but a little less readable. 
+  * {{{ map_merge(map1, map2) }}}: Adds the contents of map1 to the contents of map2. This differs from {{{map1 + map2}}} in that the contents of each element are added together. ({{{+}}} overwrites the elements of list1 with those of list2, if the element occurs in both lists.)
   * {{{ mod(x, y) }}}: The standard ffl mod expression, {{{%}}}, does not give correct answers for negative operands - it's "implementation-defined", which means it's not really a modulo operation the way math normally describes them. This function returns a more reliable modulo. See [[here | http://www.wolframalpha.com/input/?i=modulus]] for a bit more detail.
   * {{{ move_to_standing() }}}: Tries to move the object downwards if it's in the air, or upwards if it's in solid space, until it's standing on solid ground.
   * {{{ music(string id) }}}: Plays the music file given by 'id' in a loop
