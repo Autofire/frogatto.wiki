@@ -1,7 +1,7 @@
 = ObjectEvents =
-Objects in Frogatto receive events based on certain conditions, which they can handle using an event handler. This page documents all the events that objects can receive and when they receive them.
+Objects in Frogatto receive events based on certain conditions, which they can handle using an event handler.  Events are easily one of the single most important concepts in frogatto - they, and the [[FFL|FrogattoFormulaLanguage]] code inside them handle virtually all of the controls and game logic.  Events typically are triggered in one of a few ways; either some game state automatically triggers them (such as two objects colliding, or an object being created), some periodic timer fires an event (such as {{{on_process}}}, or {{{on_timer}}}), or objects can explicitly fire events at themselves or another object via the {{{fire_event()}}} function.  This page documents all the events that objects can receive and when they receive them.  The vast majority of events will only be fired once their target object is active, although there are exceptions to this rule (such as `on_start_level`) - this means most events fired at a sleeping/inactive object will wait in a queue and be executed once the object is activated again.  Typically, "being active" means an object needs to be on-screen, but it's also possible to set flags that make an object always active, or that make objects activate within a wide margin of the screen.
 
-For example, {{{on_create="debug('hi')"}}} prints a 'hi' to screen when the object it is in is created. You can put any [[FrogattoFormulaLanguage]] code in there.
+For an example of a basic event, {{{on_create="debug('hi')"}}} prints a 'hi' to screen when the object it is in is created. The code {{{debug('hi')}}}, between the double-quotes, is just an example; you can put any [[FFL|FrogattoFormulaLanguage]] code in there.
 
 = Events =
 
@@ -25,7 +25,7 @@ For example, {{{on_create="debug('hi')"}}} prints a 'hi' to screen when the obje
 | on_collide_damage | surface_damage | Triggered when an object collides with a tile that does damage. |
 | on_stuck | (none) | Triggered when an object is 'stuck' in a small pit without its feet able to touch the ground. |
 | on_jumped_on | jumped_on_by | Triggered when an object is jumped on by another object. |
-| on_process | (none) | Triggered at the start of an active object's processing cycle. |
+| on_process | (none) | One of the two most-useful events - this is triggered every "cycle" (1/50 of a second), if an object is active.  Unlike the similar `on_draw` event, this will fire even if the game skips frames for performance (that is, when the game starts skipping frames, it only skips drawing - it still calculates object behavior during those skipped frames.  If you have stuff that's _purely_ visual, putting it in `on_draw` would be a manual optimization hint.). |
 | on_process`_(xxx)` | (none) | Triggered at the start of an active object's processing cycle if its current animation is '`xxx`' |
 | on_timer | (none) | Triggered at the start of every n processing cycles for an active object. n is given by the object's timer_frequency attribute. |
 | on_enter_water | (none) | Triggered when an active object that wasn't previously in water enters water. |
@@ -37,7 +37,7 @@ For example, {{{on_create="debug('hi')"}}} prints a 'hi' to screen when the obje
 | on_interact | (none) | Triggered when the player interacts with the object. |
 | on_child_spawned | parent, child | Triggered when an object successfully spawns a child object.  **Note:**  this is only fired in response to {{{spawn()}}}, not in response to {{{add_object()}}} or other means of creating an object. |
 | on_spawned | spawner, child | Triggered when an object is successfully spawned.  **Note:**  this is only fired in response to {{{spawn()}}}, not in response to {{{add_object()}}} or other means of creating an object. |
-| on_draw | (none) | Triggered when an object is drawn. |
+| on_draw | (none) | Triggered during every cycle, nominally when an object is drawn.  Naively, one might expect this to be identical to `on_process`; the key difference is that this is not fired during skipped frames (which would get skipped during heavy processing), whereas on_process is always fired even for skipped frames.  Another big usage of this is that unlike `on_process`, the `level.camera_position` variable is updated to be correct by the time `on_draw` is fired; if you need to keep an object's position in synch with the camera, this is the event to do it in - on_process would have a frame's worth of lag.|
 | on_begin_dialog | (none) | Triggered whenever a dialog begins. |
 | on_ctrl`_(xxx)` | (none) | Triggered when a control key is pressed. `xxx` = (left/right/up/down/jump/attack/tongue)|
 | on_end_ctrl`_(xxx)` | (none) | Triggered when a control key stops being pressed. |
