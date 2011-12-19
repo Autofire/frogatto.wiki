@@ -8,7 +8,10 @@ Markdown:
 
 **bold**
 _italics_
-`code
+`code`
+
+    multiline
+    code
 
 * unordered list element
 
@@ -16,6 +19,14 @@ _italics_
 
 ![alt text](http://www.frogatto.com/images/forum_title.png)
 
+<table>
+  <tr>
+    <th>table</th><th>text</th>
+  </tr>
+  <tr>
+    <td>table2</td><td>text2</td>
+  </tr>
+</table>
 
 Creole:
 [[external link|http://www.frogatto.com/]]
@@ -29,3 +40,6 @@ Creole:
 # ordered list element
 
 {{http://www.frogatto.com/images/forum_title.png|alt text}}
+
+|table|text|
+|table2|text2|
