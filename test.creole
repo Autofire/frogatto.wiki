@@ -1,0 +1,31 @@
+Markdown:
+# h1
+## h2
+### h3
+
+[external link](www.frogatto.com)
+[[internal link]]
+
+**bold**
+_italics_
+`code
+
+* unordered list element
+
+1. ordered list element
+
+![alt text](http://www.frogatto.com/images/forum_title.png)
+
+
+Creole:
+[[external link|http://www.frogatto.com/]]
+[[internal link]]
+
+**bold**
+//italics//
+{{{code}}}
+
+* unordered list element
+# ordered list element
+
+{{http://www.frogatto.com/images/forum_title.png|alt text}}
