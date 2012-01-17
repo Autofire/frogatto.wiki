@@ -62,6 +62,8 @@
 
   * **--no-compiled** - Disables precompiled tile patterns.
 
+  * **--set-fps=10** - Sets the framerate to 10 frames per second. You may substitute 10 with any number.
+
   * **--show-hitboxes**  - Shows the collision boxes for all of the in-game objects.  Useful for tweaking said collision boxes to line up right with the actual graphics.
 
   * **--simipad** - Changes various options to emulate an iPad environment.
