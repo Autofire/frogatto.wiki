@@ -34,6 +34,7 @@
   * {{{ get_object(level, string label) -> object }}}: returns the object that is present in the given level that has the given label
   * {{{ group_size(level, int group_id) -> int }}}: gives the number of objects in the object group given by group_id
   * {{{ if(x, y[, z]) }}}: If {{{x}}} is true, then return the contents of {{{y}}}. If {{{x}}} is not true, then return {{{z}}} if {{{z}}} has been given -- otherwise, return {{{0}}}.
+  * {{{ integer_rounded(n) }}}: Where n is a decimal value, return the closest integer value to n.
   * {{{ join(list )}}}: Makes the list into a string. Alias of {{{list_cat}}}. 
   * {{{ join_d(list, delimiter }}}: Makes the list into a string, but puts the delimiter string between the elements. Alias of {{{list_cat_delim}}}. 
   * {{{ keys(map) }}}: Lists the keys in a map. See also {{{values()}}}.
