@@ -12,7 +12,7 @@
   * {{{ checkpoint_game() }}}: saves a checkpoint of the game
   * {{{ collides(object a, string area_a, object b, string area_b) -> boolean }}}: returns true if area_a within object a collides with area_b within object b.
   * {{{ collides_with_level(object) -> boolean }}}: returns true if the given object collides with the level.
-  * {{{ constrain(min, value, max) }}}: Returns value, limited to the range between and including min and max. For example, {{{constrain(0,-10,100)}}} would return 0. If we make {{{-10}}} int {{{10}}}, then the value returned would be 10.
+  * {{{ constrain(min, value, max) }}}: Returns value, limited to the range between and including min and max. For example, {{{constrain(0,-10,100)}}} would return 0. If we change {{{-10}}} to {{{10}}}, then the value returned would be 10.
   * {{{ cos(x) }}}: returns the cosine of x, with x specified in degrees
   * {{{ debug(...) }}}: outputs arguments to the console
   * {{{ debug_console() }}}: provides an interactive debugging console
