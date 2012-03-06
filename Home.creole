@@ -17,6 +17,7 @@ If you are looking for the latest stable release, forums, and news, please visit
 |[[AVFileFormats]]|What formats (and special rules) our Image and Audio files must conform to.|
 |[[GUI FML]]|How to make and edit the heads-up display, such as the coin and health counters.|
 |[[CreatingTilesets]]|How to make tiles for use in the [[editor|Editor]].|
+|[[Debugging Utilities]]|Tools to diagnose why things you're writing aren't working right.|
 ====Variable and Function Reference Lists====
 |[[ObjectEvents]]|An object's engine- fired events.|
 |[[ObjectFunctions]]|The calls available to an object. This is the core of FFL.|
