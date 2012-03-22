@@ -9,6 +9,7 @@
   * {{{ begin_script(string id) }}}: begins the script with the given ID.
   * {{{ blur(int alpha=0, int fade=10, int granularity=1) }}}: creates a motion blur for the current object.
   * {{{ can_load_game() }}}: returns true if there is a saved game available to load
+  * {{{ ceil(x) }}}: Takes a number. Returns the number sans decimal places, +1. Like round(x+0.5).
   * {{{ checkpoint_game() }}}: saves a checkpoint of the game
   * {{{ collides(object a, string area_a, object b, string area_b) -> boolean }}}: returns true if area_a within object a collides with area_b within object b.
   * {{{ collides_with_level(object) -> boolean }}}: returns true if the given object collides with the level.
@@ -31,6 +32,7 @@
   * {{{ fire_event((optional) object target, string id, (optional)callable arg) }}}: fires the event with the given id. Targets the current object by default, or target if given. Sends arg as the event argument if given
   * {{{ flatten(list) }}}: Flattens a list to a depth of one.
   * {{{ flex_sum(list, var) }}}: Adds each element in list to var. For instance, if you had a bunch of strings in a list, you would set var to an empty string {{{''}}} - or have it set to {{{'list contents: '}}} if you wanted it prefaced. Internally, this uses {{{+}}}.
+  * {{{ floor(x) }}}: Takes a number. Returns the number sans decimal places. Like round(x-0.5).
   * {{{ get_object(level, string label) -> object }}}: returns the object that is present in the given level that has the given label
   * {{{ group_size(level, int group_id) -> int }}}: gives the number of objects in the object group given by group_id
   * {{{ if(x, y[, z]) }}}: If {{{x}}} is true, then return the contents of {{{y}}}. If {{{x}}} is not true, then return {{{z}}} if {{{z}}} has been given -- otherwise, return {{{0}}}.
