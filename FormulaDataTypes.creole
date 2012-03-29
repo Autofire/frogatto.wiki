@@ -70,6 +70,8 @@ Properties can be accessed by using the dot operator on an object. If we have th
 
 Properties can also recurse.
 
+A property with an ALL_CAPS name is treated as a static constant by the engine.
+
 = Booleans =
 A boolean statement evaluates to either true or false. Operators that produce a boolean value include =, !=, <, and so on. An integer value of 0 is false, while everything else is true. null() is numerically 0, and as such evaluates to false as well. Objects are always true. An `if()` function takes a boolean value for it's first augment, and a `filter()` function takes one as the last augment.
 
