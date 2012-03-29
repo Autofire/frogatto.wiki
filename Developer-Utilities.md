@@ -16,6 +16,10 @@ The visit_objects() function is very useful in some cases. It returns a list of 
 
 `./game --utility=query objects 'map(visit_objects(me), image)' | sort | uniq -c`
 
+### Notes
+
+When the query utility modifies files, it does its best to preserve the file's current comments, spacing, and other attributes. It's not perfect, but it works reasonably well most of the time.
+
 ## Render Level Utility
 
 The render level utility outputs a level as an image it takes a level name and output file and renders them.
