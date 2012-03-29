@@ -1,4 +1,4 @@
-The Frogatto engine comes with several useful developer utilities integrated into it. Utilities are always invoked using the command line arguments, --utility=<utility_name> <args>.
+The Frogatto engine comes with several useful developer utilities integrated into it. Utilities are always invoked using the command line arguments, `--utility=<utility_name> <args>`
 
 ## Query Utility
 
