@@ -11,6 +11,8 @@ If you are looking for the latest stable release, forums, and news, please visit
 |[[General Game Making Intro]]|So, you want to work in the Frogatto engine? Read this first.|
 |[[GeneralGameMakingFAQ]]|How to approach general things like scripting and blitting in frogatto's engine.|
 |[[GameObjectProgrammingGuide]]|A handy walkthrough on making new objects. See also [[FFL|FrogattoFormulaLanguage]]. (This is what our game logic is programmed in.) Some [[FML|FrogattoMarkupLanguage]], the wrapper language for FFL, would be useful as well. FML Used for defining resources, such as images and logic.|
+|[[Developer Utilities]]|Utilities that come with the game and are useful for a variety of purposes.|
+
 
 ===For Developers - Reference===
 ====General====
