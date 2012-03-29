@@ -6,15 +6,15 @@ The query utility is useful for processing Frogatto's FSON files with FFL. It si
 
 Example: finding all objects with over 10 hitpoints:
 
-`./game --utility=query objects 'if(hitpoints > 10, {id: 10})`
+`./game --utility=query data/objects 'if(hitpoints > 10, {id: 10})`
 
 Example: doubling all object's hitpoints:
 
-`./game --utility=query objects 'set(hitpoints, hitpoints*2))'`
+`./game --utility=query data/objects 'set(hitpoints, hitpoints*2))'`
 
 The visit_objects() function is very useful in some cases. It returns a list of all {} objects within a node. e.g. if one wanted to find the values of all image: attributes found within objects, one might simply do this:
 
-`./game --utility=query objects 'map(visit_objects(me), image)' | sort | uniq -c`
+`./game --utility=query data/objects 'map(visit_objects(me), image)' | sort | uniq -c`
 
 ### Notes
 
