@@ -47,3 +47,11 @@ This becomes,
 `[{image: "frogatto.png", solid: true, x: 4, y: 5}, {image: "frogatto.png", solid: true, x: 8, y: 24}]`
 
 Note that the @base object itself is not considered a 'real' object and is removed from the list.
+
+### Derive
+
+To specify defaults for a FSON object, we can derive it from another object.
+
+`["@derive": "@include data/level/cube-trains/header-info.cfg",]`
+
+This line makes the file which it is in have the attributes of the @included file. Both files must be valid objects.
