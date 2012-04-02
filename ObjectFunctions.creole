@@ -2,7 +2,7 @@
   * {{{ add_particles(string id) }}}: adds the particle system with the given id to the object
   * {{{ add_water(int x1, int y1, int x2, int y2, (optional)[r,g,b,a]=[70,0,0,50]) }}}: adds water of the given color in the given rectangle.
   * {{{ add_wave(int x, int y, int x velocity, int height, int length, int delta_height, int delta_length) }}}: will add a wave with the given characteristics at the surface of the water above the (x,y) point. (x,y) must be within a body of water. Waves are a visual effect only and may not display at all on slower devices.
-  * {{{ angle(x,y,u,v) }}}: The angle that a line as defined by the points x/y and u/v would intersect the vertical at. I think.
+  * {{{ angle(x,y,u,v) }}}: The angle that a line as defined by the points x/y and u/v would intersect the vertical at. I think. Useful with orbit().
   * {{{ angle_to(obj a, obj b) }}}: Get the rotation that a would require set to face b. Has helper method p_angle_to to calculate rotation.
   * {{{ animation(string id) }}}: changes the current object's animation to the given animation. time_in_animation is reset to 0.
   * {{{ best_between(list a, list b, boolean function(a,b)) }}}: Returns a list with each element pulled either from list a or list b, depending on the boolean function. For example, {{{debug(best_between([0,1,2], [3,2,1], def(a,b) a<b))}}} returns {{{[0,1,1]}}}. A use case could be, given two members in an RPG party who have gone for the combo attack, finding the combined highest attack and highest defense. See best_of() for a general solution for the entire party.
@@ -57,7 +57,8 @@
   * {{{ music(string id) }}}: Plays the music file given by 'id' in a loop
   * {{{ music_onetime(string id) }}}: Plays the music file given by 'id' once
   * {{{ object(string type_id, (optional) (int midpoint_x, int midpoint_y, int facing,)  (optional) map properties) -> object }}}: constructs and returns a new object. Note that the difference between this and spawn is that spawn returns a command to actually place the object in the level. object only creates the object and returns it. It may be stored for later use. If you want to specify a midpoint_ or facing value, you must specify both midpoints and the facing value.
-  * {{{ orbit_obj(x,y, rotation, distance) }}}: returns a list [x, y] containing the location of the point distance away from x,y at a rotation angle.
+  * {{{ orbit(x,y, angle, distance) }}}: Returns a list [u,v] containing the location of a point //distance// away from //x,y// at a //angle//°.
+  * {{{ orbit_obj(x,y, rotation, distance) }}}: Returns a list [x,y] containing the location of the point distance away from x,y at a rotation angle. Depreciated in favour of orbit().
   * {{{ p_angle_to(int, int) }}}: Takes two sides of a triangle and computes the correct value of sine for them, `*`100. Helper method to: angle_to. Probably best to not use.
   * {{{ paused_speech_dialog(...) }}}: like speech_dialog(), except the game is paused while the dialog is displayed.
   * {{{ radial_current(int intensity, int radius) -> current object }}}: creates a current generator with the given intensity and radius
