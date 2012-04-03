@@ -36,6 +36,8 @@ If you want to evaluate an expression, you can do so using the @eval directive. 
 
 `"@eval 4 + 5"` becomes simply `9`. This can be useful for a number of reasons, but is especially useful to deserialize objects, which cannot be represented otherwise in FSON. e.g. `"@eval deserialize('0xaf2902')"`
 
+Note that while @eval can be given any FFL formula, the values it has access to are only those that are available while parsing files -- that is, global game constants.
+
 ### Base
 
 Suppose you have a list of objects, and these objects share many similar features. You don't want to repeat the same attributes over and over. You can make the first item in the list a 'base' object using the base directive:
@@ -55,3 +57,35 @@ To specify defaults for a FSON object, we can derive it from another object.
 `["@derive": "@include data/level/cube-trains/header-info.cfg",]`
 
 This line makes the file which it is in have the attributes of the @included file. Both files must be valid objects.
+
+## Advanced Usage
+
+### Macros - Introduction
+
+The FSON post-processor allows you to create _macros_ -- objects that may be created and then later referenced elsewhere in the document. For instance, suppose you had a certain location that you wanted to refer to throughout your file. You could set up a macro for it:
+
+`"@macro key_loc": { x: 45, y: 87 }`
+
+Then later, you can _call_ your macro:
+
+`{"@call": "key_loc"}`
+
+This object will be replaced with the contents of key_loc.
+
+### Macros - Arguments
+
+Using macros like this is somewhat useful, but it is rare that you want to use the exact same object multiple places in a document. Macros support _arguments_ that you can pass in to customize the object you're receiving.
+
+Suppose we wanted to define an animation object we were going to use in many places. However, each place would want the area of the animation to be a little different. We might do this:
+
+`"@macro anim": { area: ["@eval x", "@eval y", 32, 32], velocity_x: 100, velocity_y: 200 }`
+
+Note the use of @eval. When you call a macro, the macro is evaluated, using the object that "@call" is found in as an accessible object. So, you can now call your macro like this:
+
+`{ "@call": "anim", x: 10, y: 16 }`
+
+The macro call will be evaluated and you'll end up with an object like this:
+
+`{ area: [10, 16, 32, 32], velocity_x: 100, velocity_y: 200 }`
+
+Macros are designed to allow avoidance of highly repetitive FSON code by repeating similar objects easily.
