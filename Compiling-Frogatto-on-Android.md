@@ -11,8 +11,8 @@ libsdl-sound1.2-dev
 libsdl-ttf2.0-dev  
 libsdl1.2-dev  
 git  
-openjdk-6-jdk  
-openjdk-6-jre  
+openjdk-7-jdk  
+openjdk-7-jre  
 ant  
 libboost-all-dev (you don't actually need all of them, this makes typing easier)  
 g++  
