@@ -17,12 +17,13 @@ ant
 libboost-all-dev (you don't actually need all of them, this makes typing easier)  
 g++  
 
+### Installing from github
 Grab a copy of frogatto from github and the android port of SDL that we're going to be using.  
 cd ~  
 git clone git://github.com/frogatto/frogatto.git  
 git clone git://github.com/pelya/commandergenius.git  
 
-
+### Installing the SDK/NDK
 Grab the android SDK from this page http://developer.android.com/sdk/index.html
 At the time of writing the current version is r17.  
 cd ~/Downloads  
@@ -54,6 +55,7 @@ Android 2.3.3/* (API 10)
 Android 3.1/* (API 12)  
 Ideally you probably want to install them all. If it comes in with a logon prompt to a developer site you can logon with the appropriate credentials if you have them, otherwise just hit cancel, that component will be skipped.
 
+### Setting up the project
 Time to set up the project (finally).  
 cd commandergenius/  
 mkdir project/jni/application/frogatto                         (this directory actually already exists, doing it just in case)  
