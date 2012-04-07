@@ -91,7 +91,7 @@
   * {{{ strstr(m, n) }}}: Returns true if n is in m. (verification requested)
   * {{{ sum(x) }}}: Add all the elements of list {{{x}}} up, and return that value. For example, {{{sum([1,2])}}} would return {{{3}}}.
   * {{{ swallow_event() }}}: when used in an instance-specific event handler, this causes the event to be swallowed and not passed to the object's main event handler.
-  * {{{ tail(list) }}}: Where head is list[0], tail(list) is everything else. Empty-list safe.
+  * {{{ tail(list) }}}: Removed in favour of {{{list[1:]}}}. Where head is list[0], tail(list) is everything else.
   * {{{ tan(x) }}}: returns the tangent of x, with x specified in degrees
   * {{{ teleport(string dest_level, (optional)string dest_label, (optional)string transition) }}}: teleports the player to a new level. The level is given by dest_level, with null() for the current level. If dest_label is given then the player will be teleported to the object in the destination level with that label. If transition is given, it names are type of transition (such as 'flip', 'iris' or 'fade') which indicates the kind of visual effect to use for the transition.
   * {{{ text(string text, (optional)string font='default', (optional)int size=1) }}}: adds text for the current object
