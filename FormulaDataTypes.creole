@@ -76,3 +76,13 @@ A property with an ALL_CAPS name is treated as a static constant by the engine.
 A boolean statement evaluates to either true or false. Operators that produce a boolean value include =, !=, <, and so on. An integer value of 0 is false, while everything else is true. null() is numerically 0, and as such evaluates to false as well. Objects are always true. An `if()` function takes a boolean value for it's first augment, and a `filter()` function takes one as the last augment.
 
 Boolean functions may be combined with `and`, and can also be prefaced with `not` for negation. You can't say '`and not`', however, so enclose the boolean to be negated in brackets.
+
+= Functions = 
+A lambda function which subtracts one could be written as {{{ def(x) x-1 }}}. This may be used with set() as the second arg, or just used in place if needed. Otherwise, functions /may/ be defined in a functions= string, or as a property. The difference is that the property can access any variable of the current object, not merely the ones passed in as args. A function may only operate on the passed-in variables. You can recurs by simply calling the function by name (you can't do this for a lambda function, because it by nature has no name) or you can use the recursion syntax. This example searches for an element in a list.
+{{{
+    def my_index(ls, item, n)
+      base ls = []: -1       #case where we've got to the end of the list and nothing found#
+      base ls[0] = item: n   #case where we've found a match#
+      recursive: my_index(ls[1:], item, n+1)  #recursive case: no match -- search next item#
+
+}}}
