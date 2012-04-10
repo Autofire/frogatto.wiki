@@ -19,7 +19,9 @@
   * {{{ debug_console() }}}: provides an interactive debugging console
   * debug_rect(int x, int y, (optional)int w=1, (optional) int h=1) -> Draws, for one frame, a rectangle on the level
   * {{{ die() }}}: causes the current object to die. The object will receive the on_die signal and may even use it to resurrect itself. Use remove_object() to remove an object from play without it receiving on_die.
-  * {{{ distortion(int, int, int) }}}: (currently unsupported
+  * {{{ distortion(int, int, int) }}}: (currently unsupported)
+  * {{{ dump(x) }}}: Equivalent to {{{debug_fn(x, x)}}}. Essentially a no-op code-wise, it prints whatever x is to console and returns x.
+  * {{{ dump2(x, y) }}}: Equivalent to {{{debug_fn([x, y], y)}}}. Like {{{dump}}}, dump2 is also a no-op for your logic. However, now you can include an identifying string before the stuff to be dumped so you can actually tell which dump function is dumping what data.
   * {{{ end_game() }}}: exits the game
   * {{{ end_script() }}}: ends the most recent script to have begun.
   * {{{ end_skip_dialog_sequence() }}}: ends the sequence begun with begin_skip_dialog_sequence().
