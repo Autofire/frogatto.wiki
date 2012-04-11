@@ -37,6 +37,7 @@
   * {{{ music(string id) }}}: plays the music file given by 'id' in a loop
   * {{{ music_onetime(string id) }}}: plays the music file given by 'id' once
   * {{{ object(string type_id, int midpoint_x, int midpoint_y, int facing, (optional) map properties) -> object }}}: constructs and returns a new object. Note that the difference between this and spawn is that spawn returns a command to actually place the object in the level. object only creates the object and returns it. It may be stored for later use.
+  * {{{ orbit(x,y,rot,dist) }}}: Return a list containing an x/y location dist away at rot degrees away from the x/y passed it. Useful in conjunction with angle_to(obj, obj).
   * {{{ paused_speech_dialog(...) }}}: like speech_dialog(), except the game is paused while the dialog is displayed.
   * {{{ plot_x(int x) }}}: plots a vertical debug line at the given position
   * {{{ plot_y(int x) }}}: plots a horizontal debug line at the given position
