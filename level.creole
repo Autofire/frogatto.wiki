@@ -5,8 +5,8 @@ The {{{level}}} variable can be accessed anywhere, from any object. It returns a
 |chars_immune_from_freeze|w||
 |chars|r|Contains a list of every object in the level.|
 |cycle|r|An integer value telling how many frames have passed since the level was loaded.|
-|dimensions|r||
-|dimensions|w||
+|debug_properties|rw|A list of variables of each object to print on-screen, in front of the object.|
+|dimensions|rw||
 |focus|rw||
 |gui|r||
 |id|r||
