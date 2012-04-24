@@ -5,7 +5,7 @@ The {{{level}}} variable can be accessed anywhere, from any object. It returns a
 |chars_immune_from_freeze|w||
 |chars|r|Contains a list of every object in the level.|
 |cycle|r|An integer value telling how many frames have passed since the level was loaded.|
-|debug_properties|rw|A list of variables of each object to print on-screen, in front of the object.|
+|debug_properties|rw|A list of variables of each object to print on-screen, in front of the object. Example: In the debug console, try {{{set(level.debug_properties, ['type', 'x', 'y', 'hitpoints'])}}}.|
 |dimensions|rw||
 |focus|rw||
 |gui|r||
