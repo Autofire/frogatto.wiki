@@ -30,6 +30,7 @@
   * {{{ facing(int new_facing) }}}: changes the current object's facing according to the value of new_facing (1 for right, otherwise left).
   * {{{ fire_event((optional) object target, string id, (optional)callable arg) }}}: fires the event with the given id. Targets the current object by default, or target if given. Sends arg as the event argument if given
   * {{{ get_document(string filename) }}}: return reference to the given JSON document
+  * {{{ get_mid(object) }}}: Returns the midpoint of {{{object}}} as a list.
   * {{{ get_object(level, string label) -> object }}}: returns the object that is present in the given level that has the given label
   * {{{ group_size(level, int group_id) -> int }}}: gives the number of objects in the object group given by group_id
   * {{{ load_game() }}}: loads the saved game
@@ -55,6 +56,7 @@
   * {{{ screen_flash(list int[4] color, (optional) list int[4] delta, int duration) }}}: flashes the screen the given color, and keeps the flash going for duration cycles. If delta is given, the color of the flash will be changed every cycle until the duration expires.
   * {{{ scroll_to(object target) }}}: scrolls the screen to the target object
   * {{{ set_group((optional)int group_id) }}}: sets the current object to have the given group id, or to be in no group if group_id is not given
+  * {{{ set_mid(object, target) }}}: Sets the {{{object}}}'s midpoint to that of target. Target may be a list or another object.
   * {{{ set_save_slot() }}}: Allows the user to select the save slot
   * {{{ set_solid(x1, y1, x2, y2, boolean is_solid=false) }}}: modifies the solidity of the level such that the rectangle given by (x1, y1, x2, y2) will have its solidity set to the value of is_solid
   * {{{ set_var(string varname, variant value) }}}: sets the variable named varname within the current object. Note that you should generally use set(vars.blah, x) rather than set_var('blah', x). The only exception is if you want to create the command and save it for later execution on an object you don't yet have access to -- most useful with the spawn() function.
