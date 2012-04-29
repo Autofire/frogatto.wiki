@@ -18,7 +18,7 @@ A: Those are event handlers called in response to the given event. The value of 
   
 Q: I see some of those handlers have arguments, how do I access those?  
 You just use them! e.g. Take for example the on_mouse_down event, we could create a handler like this.  
-on_mouse_down:"[if(mouse_button=0,set(left_pressed,true)),XXX distance(mouse_x,mouse_y,x,y)]"  
+on_mouse_down:"[if(mouse_button=0,set(left_pressed,true)),set(m_distance,distance(mouse_x,mouse_y,x,y))]"  
   
 Q: So how do I print out debug information?   
 A: One might try doing it this way.  
