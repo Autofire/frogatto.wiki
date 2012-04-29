@@ -1,4 +1,4 @@
-FFL FAQ
+# FFL FAQ
 
 Q: I'm writing some expressions in FFL, I keep quitting the game and reloading after updating the file, this is a pain as it often crashes with an assertion error if I get something slightly wrong.   
 A: Don't do it that way, Press ctrl+d in game to bring up the debug console, you can paste (ctrl+v) and copy (ctrl+c) expressions to and from there and best of all the assertions don't cause the game to crash, so that you can test till your happy the code works the way you intend.  Also you know the game has a full built-in text editor which updates the behaviour in real time.  Press ctrl+e for the in-game editor then the code button at the top brings up the code for the currently selected object.   
@@ -30,9 +30,6 @@ A: It is a remnant from the way map/etc used to work and is no longer nescessary
 Q: I want to store information somewhere between calls to the FFL, how?   
 A: Firstly is the information temporary or does it require more permanance (i.e serialized and written out when the object is saved). If the information is temporary use self.tmp.xxx where xxx is the new variable name or just tmp.xxx. If your new variable should be saved use self.vars.xxx, or vars.xxx, where xxx is the new variable name.  
   
-Q: So I looked at some of game files, but they didn't seem to make much sense.   
-A: And your question was?  
-  
 Q: How do I define my own functions?   
 A: functions: "def f1(x,y) ...; def f2(x,y) ...; 1"   
 Or if you want to have access to the object itself from your functions then add it as a property i.e.
@@ -40,6 +37,9 @@ properties:{ myFunc: "def(x,y) ..."}
 
 Q: Whats lambda mean?   
 A: It's used by people when they're talking about Lambda calculus. You can go [here](http://en.wikipedia.org/wiki/Lambda_calculus) to read more, basically it forms the foundation for functional programming as we know it today.   
+  
+Q: Huh? I thought FFL was a pure functional language. but all the commands like set(), debug() etc clearly mutate state!  
+A: They do change the state *but* (you know there is always a but) they don't mutate the state when FFL is executing.  What happens internally is that the FFL is executed and it returns a command object/series of command objects.  When these command objects are executed they modify state.  So FFL when it is executed doesn't modify state, but it does return commands that subsequently do.  
   
 Q: How do I do a loop in FFL?   
 Q: How do I iterate over lists?   
@@ -112,3 +112,32 @@ A: if(truth_condition, statement_if_true, statement_if_false)
 > if(truth_condition1, statement1_if_true, if(truth_condition2,statement2_if_true,else_condition))  
 
 So by nesting the basic if() statement we can chain together if/else logic.  
+
+Q: What is where for?   
+A: It's used simplify statements that might be used in multiple places in an expression, or just to keep the logic clear. It can be thought of as macro expansion, in simple terms, but tt's more expressive than a straight macro expansion, in that where gets evaluated before being substituted into the expression.   
+> e.g. [set(vars.button_left,b),debug('Left button assigned to ', b),set(vars.buttons,vars.buttons+b)]  
+>        where b = find(button_list, value.id = 'left')  
+
+You can define multiple items using where by separating them with a comma.  
+> --> set(xx,{(a):b}) where a='id', b=5  
+> --> xx  
+> {'id': 5}  
+
+Basically we only want to do the find once, then use it in three different places in the expression.  But we can also define anonymous functions with where.  
+> --> def fact(n) factt(n,1) where factt = def(n,acc) if(n<=0,acc,recurse(n-1,acc*n))  
+> --> fact(10)  
+> 3628800  
+
+Q: recurse? tell me, tell me.  
+A: recurse basically lets you recursively call on the current anonymous function. See above for the factorial example using recurse.  
+
+
+# Not specifically FFL questions, but more FSON.
+
+Q: So I looked at some of game files, but they didn't seem to make much sense.   
+A: And your question was?  
+  
+Q: Okay, smart alec, what's inside the files then?  
+A: All the game files are FSON, which is very similar to JSON, with a few extensions to support comments.  Strictly speaking FSON is also a subset of FFL.  On the most basic level all the document is, is a series of key:value pairs, split into lists and maps.  Basically these map directly into the primitives used in FFL, which supports maps and lists. Maps are also often referred to as hash-maps, dictionaries and associative arrays.  Generally speaking they lets you search very quickly for an indexed item (O(log(n) -- but implementation dependent).  The basic syntax for a map in a FSON file is {a:1, b:2, c:3} keys are generally string values and the parser treats id as synonymous with 'id'.  Of course the value portion doesn't have to be a simple integer it can be another map, list, string or number. Thus complex data can be built up. Lists are simply comma delimited series of items, e.g. [{a:1},{b:2},{c:3}] is a list of maps.  
+
+
