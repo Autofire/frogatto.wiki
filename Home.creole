@@ -1,8 +1,6 @@
 {{http://www.frogatto.com/images/banner-ad-frogatto-huge.png|Frogatto banner image.}}
 ==Welcome to the Frogatto wiki!==
-We recently migrated our old wiki to GitHub. Due to differences in the wiki formats, there are some formatting errors. If you see one, please fix it!  You might want to consult the [[complete list|_pages]] of wiki pages, in case something isn't linked to from this page.
-
-If you are looking for the latest stable release, forums, and news, please visit **[[http://www.frogatto.com/|http://www.frogatto.com/]]**.
+This wiki provides documentation for the Git version of Frogatto. (Documentation for past versions is, unfortunately, not available.) If you are looking for the latest stable release, forums, and news, please visit **[[http://www.frogatto.com/|http://www.frogatto.com/]]**. Enjoy the game!
 
 ===For Players===
 |[[GameControls]]|You can access the in-game editor at any time by pressing ctrl-e. See more controls in the  page.|
