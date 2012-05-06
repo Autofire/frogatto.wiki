@@ -29,6 +29,7 @@
   * {{{ execute(object context, command cmd) }}}: this function will execute the command or list of commands given by cmd on the object given by context. For instance, animation('foo') will set the current object to animation 'foo'. execute(obj, animation('foo')) can be used to set the object given by obj to the animation 'foo'.
   * {{{ facing(int new_facing) }}}: changes the current object's facing according to the value of new_facing (1 for right, otherwise left).
   * {{{ fire_event((optional) object target, string id, (optional)callable arg) }}}: fires the event with the given id. Targets the current object by default, or target if given. Sends arg as the event argument if given
+  * {{{ get_clipboard_text() }}}: Get whatever's been copied to the clipboard. See also set_clipboard_text().
   * {{{ get_document(string filename) }}}: return reference to the given JSON document
   * {{{ get_mid(object) }}}: Returns the midpoint of {{{object}}} as a list.
   * {{{ get_object(level, string label) -> object }}}: returns the object that is present in the given level that has the given label
@@ -55,6 +56,7 @@
   * {{{ schedule(int cycles_in_future, list of commands) }}}: schedules the given list of commands to be run on the current object the given number of cycles in the future. Note that the object must be valid (not destroyed) and still present in the level for the commands to be run.
   * {{{ screen_flash(list int[4] color, (optional) list int[4] delta, int duration) }}}: flashes the screen the given color, and keeps the flash going for duration cycles. If delta is given, the color of the flash will be changed every cycle until the duration expires.
   * {{{ scroll_to(object target) }}}: scrolls the screen to the target object
+  * {{{ set_clipboard_text(str x) }}}: Equivalent of copying some text to the clipboard. Like ctrl-c for FFL. See also get_clipboard_text().
   * {{{ set_group((optional)int group_id) }}}: sets the current object to have the given group id, or to be in no group if group_id is not given
   * {{{ set_mid(object, target) }}}: Sets the {{{object}}}'s midpoint to that of target. Target may be a list or another object.
   * {{{ set_save_slot() }}}: Allows the user to select the save slot
