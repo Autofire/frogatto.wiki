@@ -25,7 +25,7 @@
   * {{{ end_game() }}}: exits the game
   * {{{ end_script() }}}: ends the most recent script to have begun.
   * {{{ end_skip_dialog_sequence() }}}: ends the sequence begun with begin_skip_dialog_sequence().
-  * {{{ eval(string formula, [obj context]) }}}: evaluate the given formula in the given context
+  * {{{ eval(string formula) }}}: evaluate the given formula in the given context
   * {{{ execute(object context, command cmd) }}}: this function will execute the command or list of commands given by cmd on the object given by context. For instance, animation('foo') will set the current object to animation 'foo'. execute(obj, animation('foo')) can be used to set the object given by obj to the animation 'foo'.
   * {{{ facing(int new_facing) }}}: changes the current object's facing according to the value of new_facing (1 for right, otherwise left).
   * {{{ fire_event((optional) object target, string id, (optional)callable arg) }}}: fires the event with the given id. Targets the current object by default, or target if given. Sends arg as the event argument if given
