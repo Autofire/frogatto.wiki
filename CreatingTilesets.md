@@ -29,3 +29,32 @@ One formatting concern is worth pointing out; make sure the tileset image is a m
  * `x_speed` and `y_speed` - seeing a name like this, one might incorrectly expect that this makes a set of tiles outright "move" in-game, even if the player is standing still (like, perhaps, a conveyor-belt).  What it actually does, is it controls "parallax" - different sets of tiles can be given a parallax value (where 100 is the baseline), and will move either more quickly, or more slowly than the layer the player is on, thus appearing to be in the foreground or background.  Values greater than 100 are background, and lesser, foreground.
 
 ### Writing Tileset Definitions:
+There are two kinds of tile patterns we have; one is called a (single) `tile_pattern`, and the other is called a `multi_tile_pattern`.  I'm going to briefly describe their function here, but for readability, I'll describe our intent in this nonexistant linked tutorial; this assumes you know what we're doing.
+
+A single tile pattern picks which graphic and solidity data will be applied to a given position in game.  It does this by looking at the immediately adjacent tiles (only in the same zorder layer!) and querying what tile types are present there.  Inside a tile configuration file, a tile_pattern looks like this:
+
+    tile_pattern: 	{
+    		image: "tiles/pipes-small.png",
+    		tiles: "03|13|23|33|43|53",
+    		pattern: ".*   ,(pps)?,.*,
+    		         !(pps), pps  ,!(pps),
+    		          .*   ,(pps)?,.*",
+     		},
+
+The valid parameters are:
+* `image` - This is relative to the images folder.
+* `tiles` - This is the YX position of the tile in the spritesheet, measured in units of individual tiles - **no, that's not a typo**, dave found it more convenient to measure y first, then x.  We use an unusual numerical base here to ensure we only need 2 characters, which is base-52; numbers 0-9, then a-z, then A-Z (though you might hit 52 first before Z).
+* `reverse` - A lot of tilesets have a given pattern, and need to have the exact same thing, flipped horizontally.  Rather than forcing you to make that by hand, as long as you're okay with recycling the same, horizontally flipped graphic, setting this to "yes" will spare you that time.
+* `solid` - This lets you make a given tile graphic correspond to something solid, or non-solid.  Besides the obvious `yes` and `no` booleans, this also allows upward slopes (we currently have no provision for sloped ceilings, just floors, but would like to correct this).  There are two patterns for 45° slopes - `diagonal` and `reverse_diagonal`, which respectively are a slope with the bottom on the left and the top on the right, and vice-versa.  We also have patterns for 22° slopes (i.e. slopes that take two tiles sideways to go upwards by one tile).  These require two patterns for each direction, since on the first tile, the slope has to make it only halfways up the tile, and then on the second tile, you need a slope that starts at the halfway mark, and carries on to the top.  These are: `quarter_diagonal_lower`, `quarter_diagonal_upper`, `reverse_quarter_diagonal_lower`, and `reverse_quarter_diagonal_upper`.
+* `passthrough` - this is simply a boolean; it takes a solid tile's upper-surface, and makes it "passthrough", which in our parlance means a bridge you can walk on, but which you can deliberately jump down through, and jump up through.  To spare duplication of information, the shape for this comes from `solid`; if you want something diagonal, as we use on our wooden bridges in frogatto, make this true, and then use a diagonal pattern for `solid`.
+* `damage` - if a tile has a solid area, that solid area will deal this much damage when something bumps into it.
+* `pattern` - this is the big enchilada; this is a 3x3 (or 5x5) grid which describes what tiles, around the actual tile being drawn, must be present.  Each of the cells is a [regex](http://en.wikipedia.org/wiki/Regular_expression);  our tiles are represented by a 3-letter mnemonic, such as `grs` for grass, or `rok` for rock.  Using `rok` as an example, the regex in a cell describes whether the tile should be empty (which is represented by whitespace `  `), whether the tile must be present`rok`, whether the tile is optional `(rok)?` (which means the tile can be either empty, or have that tile type in it, but can't have anything *other* tile type), whether the tile must have "anything but" a certain tile type `!(rok)`, whether a tile can be one of a set of various possible tiles `(rok|grs)`, or whether a tile can be anything, empty or not `.*`.  So for a simple example, the following code would display the "upper surface", aka the floor, of a hypothetical rock tile type:
+    	{
+   		image: "tiles/rock.png",
+    		tiles: "01",
+    		pattern: "(rok)?,     ,(rok)?,
+                          (rok) ,(rok) ,(rok) ,
+                          (rok)?,(rok)?,(rok)?",
+    	},
+
+Note that tile patterns are evaluated in order, and only the first one that matches is used.  This is important because some tile patterns, as used on later tiles in a set, have to have patterns that would conflict with earlier tiles in the set (e.g. they have to have a fairly general layout of matching to work at all, and if they were first, they would "claim" the tiles that another, very specific tile pattern needs to match with.
