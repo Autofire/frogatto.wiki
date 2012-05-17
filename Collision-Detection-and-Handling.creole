@@ -1,4 +1,3 @@
-=Collision Detection and handling in frogatto:=
 ===Level Collisions===
 
 There are two collision systems used simultaneously in frogatto.  The first is the "solidity" system, which is used to track movement of objects, and keeps objects from overlapping as they move around.  This system is fairly fine-grained and has internal logic to keep objects from passing through terrain/each other if their velocity in a single cycle was big enough to put them far on the other side of a barrier.
