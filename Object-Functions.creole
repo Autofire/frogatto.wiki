@@ -1,6 +1,6 @@
   * {{{ achievement(id) }}}: unlocks the achievement with the given id
   * {{{ add_level_module(string lvl, int xoffset, int yoffset) }}}: adds the level module with the given level id at the given offset
-  * {{{ add_object(object) }}}: inserts the given object into the level. The object should not currently be persent in the level. The position of the object is tweaked to make sure there are no solid overlaps, however if it is not possible to reasonably place the object without a solid overlap, then the object will not be placed and the object and caller will both receive the event add_object_fail.
+  * {{{ add_object(object) }}}: inserts the given object into the level. The object should not currently be present in the level. The position of the object is tweaked to make sure there are no solid overlaps, however if it is not possible to reasonably place the object without a solid overlap, then the object will not be placed and the object and caller will both receive the event add_object_fail.
   * {{{ add_particles(string id) }}}: adds the particle system with the given id to the object
   * {{{ add_water(int x1, int y1, int x2, int y2, (optional)[r,g,b,a]=[70,0,0,50]) }}}: adds water of the given color in the given rectangle.
   * {{{ add_wave(int x, int y, int xvelocity, int height, int length, int delta_height, int delta_length) }}}: will add a wave with the given characteristics at the surface of the water above the (x,y) point. (x,y) must be within a body of water. Waves are a visual effect only and may not display at all on slower devices.
