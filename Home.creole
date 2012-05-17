@@ -3,23 +3,23 @@
 This wiki provides documentation for the Git version of Frogatto. (Documentation for past versions is, unfortunately, not available.) If you are looking for the latest stable release, forums, and news, please visit **[[http://www.frogatto.com/|http://www.frogatto.com/]]**. Enjoy the game!
 
 ===For Players===
-|[[GameControls]]|You can access the in-game editor at any time by pressing ctrl-e. See more controls in the  page.|
+|[[Game Controls]]|You can access the in-game editor at any time by pressing ctrl-e. See more controls in the  page.|
 
 ===For Developers - Overview===
 |[[General Game Making Intro]]|So, you want to work in the Frogatto engine? Read this first.|
-|[[GeneralGameMakingFAQ]]|How to approach general things like scripting and blitting in frogatto's engine.|
-|[[GameObjectProgrammingGuide]]|A handy walkthrough on making new objects. See also [[FFL|FrogattoFormulaLanguage]]. (This is what our game logic is programmed in.) Some [[FML|FrogattoMarkupLanguage]], the wrapper language for FFL, would be useful as well. FML Used for defining resources, such as images and logic.|
+|[[General Game Making FAQ]]|How to approach general things like scripting and blitting in frogatto's engine.|
+|[[Game Object Programming Guide]]|A handy walkthrough on making new objects.|
 |[[Developer Utilities]]|Utilities that come with the game and are useful for a variety of purposes.|
 
 
 ===For Developers - Reference===
 ====General====
-|[[AVFileFormats]]|What formats (and special rules) our Image and Audio files must conform to.|
+|[[Audio and Image File Formats]]|What formats (and special rules) our Image and Audio files must conform to.|
 |[[GUI FML]]|How to make and edit the heads-up display, such as the coin and health counters.|
 |[[Creating Tilesets]]|How to make tiles for use in the [[editor|Editor]].|
 |[[Debugging Utilities]]|Tools to diagnose why things you're writing aren't working right.|
 ====Variable and Function Reference Lists====
-|[[ObjectEvents]]|An object's engine- fired events.|
-|[[ObjectFunctions]]|The calls available to an object. This is the core of FFL.|
-|[[ObjectProperties]]|The many values an object has.|
+|[[Object Events]]|An object's engine- fired events.|
+|[[Object Functions]]|The calls available to an object. This is the core of FFL.|
+|[[Object Properties]]|The many values an object has.|
 |[[Level Variables|level]]|Values in the level variable.|
