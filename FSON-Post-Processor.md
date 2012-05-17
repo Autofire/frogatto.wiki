@@ -8,7 +8,7 @@ Basic directives:
 
 ### Including other files
 
-To @include another file into an FSON document, you can use a @include directive:
+To include another file in an FSON document, you can use a @include directive:
 `{ a: 4, x: 7, attr: "blah", name: "@include somefile.cfg" }`
 
 The string "@include somefile.cfg" will be replaced with the parsed contents of somefile.cfg. somefile.cfg must itself be a complete, legal FSON document.
