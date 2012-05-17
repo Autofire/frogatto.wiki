@@ -1,5 +1,4 @@
-#summary One- A start-to-finish guide for adding a new tileset to the game
-Current at r4325 or feb 10 2011
+A start-to-finish guide for adding a new tileset to the game.
 
 ###Visible elements inside frogatto are made of 3 different things:
 - "Backgrounds" - Non-interactive images can be placed in background (or foreground) parallax layers; these are typically large images (256-512px) wide, and have fairly limited options for placement.
