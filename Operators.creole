@@ -1,0 +1,19 @@
+|not|Negates the following expression. May only be used at the start of an expression.|
+|where|Used as {{{x where x = y}}}. Sets any occurrence of x to the value of y, within scope.|
+|or|One //or// the other. Returns the full value of the true expression, not just true or false.|
+|in|Test if something is //in// a list.|
+|and|One //and// the other.|
+| =|Equality test. Unlike Javascript, this one works exactly like you'd think.|
+|!=|!= is not equal (to =).|
+|<|Smaller than test.|
+|>||
+|<=|Smaller than or equal to test.|
+|>=||
+|+|Adds the right side to the left side.|
+|-|Subtracts one from the other.|
+|*|Multiplication, or ×.|
+|/|Division, or ÷.|
+|%|Modulo. Returns the remainder after dividing, instead of what {{{/}}} returns. For example, {{{7%5=2}}}.|
+|^|Exponent. {{{5^5=3120}}}.|
+|d|Rolls a dice. {{{1d6}}} rolls a six-sided die once. {{{2d20}}} rolls two twenty-sided dice and adds their totals. For extremely average results you can roll absurd numbers of dice, like {{{200d6}}}. (200d6 is almost always in the neighbourhood of 700, by the way.) Provides a //great// way to get a normal distribution.|
+|.|Either a decimal place or an property accessor. Decimal: {{{2.5}}} is two and a half. Property: {{{self.x}}} gives us our horizontal position on the level. {{{{'a':5, 'b':10}.b = 10}}}. Since in some cases types of dot operators would be illegal,{{{{'a':5, 'b':10}['b'] = 10}}} also works.|
