@@ -16,7 +16,7 @@ This wiki provides documentation for the Git version of Frogatto. (Documentation
 ====General====
 |[[AVFileFormats]]|What formats (and special rules) our Image and Audio files must conform to.|
 |[[GUI FML]]|How to make and edit the heads-up display, such as the coin and health counters.|
-|[[CreatingTilesets]]|How to make tiles for use in the [[editor|Editor]].|
+|[[Creating Tilesets]]|How to make tiles for use in the [[editor|Editor]].|
 |[[Debugging Utilities]]|Tools to diagnose why things you're writing aren't working right.|
 ====Variable and Function Reference Lists====
 |[[ObjectEvents]]|An object's engine- fired events.|
