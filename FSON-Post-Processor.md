@@ -30,6 +30,28 @@ you will end up with,
 
 Note that an @include with one argument will always just take whatever is in that file and substitute it. An @include with multiple files expects the files to contain lists and will concatenate these lists. If any of the files contains something other than a list, it will make it into a singleton list with whatever item is in the file.
 
+### Flatten
+
+A limitation of @include is that the file included must itself by a complete, legal FSON document. So suppose we had a list of entities like this:
+
+`[A, B, C, D, E]`
+
+Where each of the elements are actually big complex objects. We wanted to break them into files so file1.cfg contains A, B, C and file2.cfg contains D, E. This wouldn't be possible simply by going,
+
+`["@include file1.cfg", "@include file2.cfg"]`
+
+Because file1.cfg would contain A, B, C which isn't a legal FSON document. However, we could make file1.cfg contain `[A, B, C]` -- a list, which is a legal FSON document -- and file2.cfg contain `[D, E]`, also a legal FSON document. However, when the @include expansion was completed we'd have a final document like this:
+
+`[[A, B, C], [D, E]]`
+
+Which is not what we want. Fortunately we can use the @flatten directive in a list to flatten out any contained lists. E.g.
+
+`["@flatten", [A, B, C], [D, E]] -> [A, B, C, D, E]`
+
+So we can write our include statements thusly:
+
+`["@flatten", "@include file1.cfg", "@include file2.cfg"]`
+
 ### Eval
 
 If you want to evaluate an expression, you can do so using the @eval directive. For instance,
