@@ -24,6 +24,7 @@ These properties are available on all objects.
 |distance_to_cliff|i|r|px|The distance from the object to a terrain drop-off.||
 |down|i|r|{{{-1,1}}}|Returns the value of {{{upside-down}}}.||
 |driver|o|rw| |The object that is driving the current object.|?|
+|event_handlers|t|rw|string|A container for event handlers. To retrieve or set an event's FFL, you ask for it by {{{event_handlers.event}}}. For example, to set your object's on_process to print 'hi' every frame, you would say {{{set(event_handlers.process, q~debug('hi')~)}}}. (Remember, {{{q}}} is the quote operator.)
 |facing|s|rw|{{{-1,1}}}|An object can face either left or right.||
 |fragment_shaders| | | |define OpenGL shaders and then have objects use those shaders when drawn|?|
 |friction|i|r|  |Values greater than zero will decay an object's velocity, whether standing, or in the air.|?|
