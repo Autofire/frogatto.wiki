@@ -34,17 +34,20 @@
   * {{{ get_mid(object) }}}: Returns the midpoint of {{{object}}} as a list.
   * {{{ get_object(level, string label) -> object }}}: returns the object that is present in the given level that has the given label
   * {{{ group_size(level, int group_id) -> int }}}: gives the number of objects in the object group given by group_id
+  * {{{ if(ffl_1, ffl_2[, ffl_3]) }}}: When ffl_1 evaluates to a true value, return (and run) ffl_2. Otherwise, return ffl_3 if it's defined, and null if it's not.
   * {{{ load_game() }}}: loads the saved game
+  * {{{ map(list A, B, ffl C) }}}: For each element in list A, run C on it with the element available to C as whatever B is. B is evaluated as a string. For example, {{{map(range(10), start_number, start_number*2)}}} would return a list of even numbers from 0 to 18 inclusive.
   * {{{ move_to_standing() }}}: tries to move the object downwards if it's in the air, or upwards if it's in solid space, until it's standing on solid ground.
   * {{{ music(string id) }}}: plays the music file given by 'id' in a loop
   * {{{ music_onetime(string id) }}}: plays the music file given by 'id' once
   * {{{ object(string type_id, int midpoint_x, int midpoint_y, int facing, (optional) map properties) -> object }}}: constructs and returns a new object. Note that the difference between this and spawn is that spawn returns a command to actually place the object in the level. object only creates the object and returns it. It may be stored for later use.
   * {{{ orbit(x,y,rot,dist) }}}: Return a list containing an x/y location dist away at rot degrees away from the x/y passed it. Useful in conjunction with angle_to(obj, obj).
-  * {{{ paused_speech_dialog(...) }}}: like speech_dialog(), except the game is paused while the dialog is displayed.
+  * {{{ paused_speech_dialog(...) }}}: Like speech_dialog(), except the game is paused while the dialog is displayed.
   * {{{ plot_x(int x) }}}: plots a vertical debug line at the given position
   * {{{ plot_y(int x) }}}: plots a horizontal debug line at the given position
   * {{{ preload_sound(string id) }}}: preload the given sound so it'll be in the sound effects cache
-  * {{{ radial_current(int intensity, int radius) -> current object }}}: creates a current generator with the given intensity and radius
+  * {{{ radial_current(int intensity, int radius) -> current object }}}: Creates a current generator with the given intensity and radius.
+  * {{{ range([start, ]finish)}}}: Returns a list containing all numbers smaller than the finish value and and larger than or equal to the start value. The start value defaults to 0.
   * {{{ rect_current(int x, int y, int w, int h, int xvelocity, int yvelocity, int strength) -> current generator object }}}: creates a current generator object that has a current with the given parameters. Set the return value of this function to an object's rect_current to attach it to an object and thus place it in the level.
   * {{{ remove_level_module(string lvl) }}}: removes the given level module
   * {{{ remove_object(object) }}}: removes the given object from the level. If there are no references to the object stored, then the object will immediately be destroyed. However it is possible to keep a reference to the object and even insert it back into the level later using add_object()
@@ -79,4 +82,5 @@
   * {{{ tiles_at(x, y) }}}: gives a list of the tiles at the given x, y position
   * {{{ time() -> timestamp }}}: returns the current real time
   * {{{ title(string text, int duration=50) }}}: shows level title text on the screen for duration cycles
+  * {{{ transform(list, ffl) }}}: A better-optimised version of map(), but a bit harder to read. Each element of list has the ffl executed on it. This executed FFL is returned in a new list. The list element is accessed via {{{v}}}, and the iteration is accessed by {{{i}}}. Example: {{{transform(['a','b','c'], v+i)}}} produces {{{['a0', 'b1', 'c2']}}}.
   * {{{ transient_speech_dialog(...) }}}: schedules a sequence of speech dialogs to be shown. Arguments may include a list of strings, which contain text. An integer which sets the duration of the dialog. An object which sets the speaker.
