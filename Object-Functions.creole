@@ -83,5 +83,5 @@
   * {{{ tiles_at(x, y) }}}: gives a list of the tiles at the given x, y position
   * {{{ time() -> timestamp }}}: returns the current real time
   * {{{ title(string text, int duration=50) }}}: shows level title text on the screen for duration cycles
-  * {{{ transform(list, ffl) }}}: A better-optimised version of map(), but a bit harder to read. Each element of list has the ffl executed on it. This executed FFL is returned in a new list. The list element is accessed via {{{v}}}, and the iteration is accessed by {{{i}}}. Example: {{{transform(['a','b','c'], v+i)}}} produces {{{['a0', 'b1', 'c2']}}}.
+  * {{{ transform(list, ffl) }}}: Deprecated in favour of map().  Each element of list has the ffl executed on it. This executed FFL is returned in a new list. The list element is accessed via {{{v}}}, and the iteration is accessed by {{{i}}}. Example: {{{transform(['a','b','c'], v+i)}}} produces {{{['a0', 'b1', 'c2']}}}.
   * {{{ transient_speech_dialog(...) }}}: schedules a sequence of speech dialogs to be shown. Arguments may include a list of strings, which contain text. An integer which sets the duration of the dialog. An object which sets the speaker.
