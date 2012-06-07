@@ -10,7 +10,7 @@ Example: finding all objects with over 10 hitpoints:
 
 Example: doubling all object's hitpoints:
 
-`./game --utility=query data/objects 'set(hitpoints, hitpoints*2))'`
+`./game --utility=query data/objects 'set(hitpoints, hitpoints*2)'`
 
 The visit_objects() function is very useful in some cases. It returns a list of all {} objects within a node. e.g. if one wanted to find the values of all image: attributes found within objects, one might simply do this:
 
