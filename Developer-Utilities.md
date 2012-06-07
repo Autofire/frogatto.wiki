@@ -6,7 +6,7 @@ The query utility is useful for processing Frogatto's FSON files with FFL. It si
 
 Example: finding all objects with over 10 hitpoints:
 
-`./game --utility=query data/objects 'if(hitpoints > 10, {id: 10})`
+`./game --utility=query data/objects 'if(hitpoints > 10, {id: 10})'`
 
 Example: doubling all object's hitpoints:
 
