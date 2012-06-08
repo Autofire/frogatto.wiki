@@ -8,7 +8,7 @@ Example: finding all objects with over 10 hitpoints:
 
 `./game --utility=query data/objects 'if(hitpoints > 10, {(id): (hitpoints)})'`
 
-Example: doubling all object's hitpoints:
+Example: doubling all objects' hitpoints:
 
 `./game --utility=query data/objects 'set(hitpoints, hitpoints*2)'`
 
