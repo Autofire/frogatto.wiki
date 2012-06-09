@@ -80,7 +80,7 @@
   * {{{ swallow_event() }}}: when used in an instance-specific event handler, this causes the event to be swallowed and not passed to the object's main event handler.
   * {{{ switch(A, B, C[, D, E[, …[, Z]]]) }}}: Evaluate A. If B equals A, run C. Otherwise, if D equals A, evaluate E. Repeat for all args. If we have at the end one even-lettered arg without an odd match to run, this becomes the default value of the function which is evaluated if all else fails.
   * {{{ teleport(string dest_level, (optional)string dest_label, (optional)string transition) }}}: teleports the player to a new level. The level is given by dest_level, with null() for the current level. If dest_label is given then the player will be teleported to the object in the destination level with that label. If transition is given, it names are type of transition (such as 'flip' or 'fade') which indicates the kind of visual effect to use for the transition.
-  * {{{ text(string text, (optional)string font='default', (optional)int size=1, (optional)bool centered=false) }}}: adds text for the current object
+  * {{{ text(string text, (optional)string font='default', (optional)int size=1, (optional)bool centered=false OR string in 'left', 'center', 'right') }}}: adds text for the current object
   * {{{ tiles_at(x, y) }}}: gives a list of the tiles at the given x, y position
   * {{{ time() -> timestamp }}}: returns the current real time
   * {{{ title(string text, int duration=50) }}}: shows level title text on the screen for duration cycles
