@@ -16,7 +16,7 @@ These properties are available on all objects.
 |available_animations|l|r|list|A list containing all the animation names available to the object.||
 |back|i|r|px|Returns the {{{x}}} position value. Duplicates {{{front}}}.||
 |blue|i|rw|0-255|How strongly the blue color channel (of RGB) is drawn for the object.||
-|clip_area|l|xywh|A list containing x, y, width, and height for the rectangle inside which to draw the object. In level coordinates.||
+|clip_area|l|rw|xywh|A list containing x, y, width, and height for the rectangle inside which to draw the object. In level coordinates.||
 |consts| |r| |A non-variable container. Set in an object's [vars] tag in it's .cfg file. Accessible via the dot operator, such as in {{{vars.value}}}.||
 |cycle|i|r|ticks|The number of frames the object has existed. The game adds 50 cycles per second.||
 |damage|i|rw|hp|Damage the object causes to other objects.||
