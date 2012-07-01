@@ -20,7 +20,7 @@ If I wanted to know how many hitpoints frogatto had, I could open the debug cons
 * `debug_console()` will open the debug console when evaluated, with the object that called it selected by default.  It's not very useful when you're already inside the debug console, [for obvious reasons.](http://knowyourmeme.com/memes/subcultures/inception)
 
 ### There are also a few helpful command-line options
-* `--set_fps=` - if you follow this with something less than `50`, which is our maximum frame rate, the game will run in slow motion.  E.g. `25` would be half-speed.  Sometimes broken animations and such are really hard to see right at full speed.
+* `--set-fps=` - if you follow this with something less than `50`, which is our maximum frame rate, the game will run in slow motion.  E.g. `25` would be half-speed.  Sometimes broken animations and such are really hard to see right at full speed.
 * `--show-hitboxes` - this surrounds everything with translucent boxes indicating solidity, named collision rects (like attack_area), and terrain solidity.  Useful for seeing how these actually line up with an object's sprite.
 * `--fps` - shows the actual FPS of the game, and some other more detailed output, to help diagnose if something you wrote is too processor-intensive.
 * `--profile` - dumps a much more detailed recording of what was consuming what amount of processing time to the console.  This is done when the game exits.  You can do `--profile=output_file` to dump this to a file named `output_file` instead.
