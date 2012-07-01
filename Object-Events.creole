@@ -11,6 +11,8 @@ For an example of a basic event, {{{on_create="debug('hi')"}}} prints a 'hi' to 
 | on_done_create | (none) | Triggered immediately after create. |
 | on_become_active | (none) | Triggered when an object becomes active after a period of inactivity. |
 | on_surface_damage | (none) | Triggered when the object is standing on a tile that causes damage. |
+| on_editor_changed_variable | (none) | Ran when an editor variable has been changed. This event's effects are non-transitory, unlike most other events. This event is only fired in the editor view.|
+| on_editor_changing_variable | (none) | Ran right before an editor variable is changed. See on_editor_changed_variable for more info.|
 | on_enter_anim | (none) | Triggered when the object enters a new animation |
 | on_enter`_(xxx)_`anim | (none) | Triggered when the object enters the animation '`xxx`' |
 | on_end_anim | (none) | Triggered when the object reaches the end of an animation. Only triggered if the object naturally reaches the end of an animation rather than terminating it early. |
