@@ -1,5 +1,5 @@
 This page contains recipes for common actions that you will want to do sometime, along with a short discussion about each one.
-## Adding a new object and referencing it
+## Adding A New Object (And Referencing It)
 How to create a new object and keep a reference to it for later modification.
 
 	on_create: "[
