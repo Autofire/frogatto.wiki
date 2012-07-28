@@ -2,9 +2,9 @@
 
 ==== Introduction ====
 
-_make-tileset.pl generates all our tileset definitions._
-
 make-tileset.pl is a perl script which outputs text.  If you're unfamiliar with how to use a unix command and output its result to a file, that's beyond the scope of this tutorial, and you'll need to look up a tutorial on that online (I recommend the excellent book "Think Unix").  It's worth hinting that `perl make-tileset.pl (options) > my_tileset.cfg` is the general usage, but if you're unfamiliar with unix, there's no better time to learn.
+
+make-tileset.pl was a script we wrote to automate the layout of a "single-tile-pattern"-based tileset that has an image for every combinatorially possible arrangement for a tile type.  This comes out to slightly less than 50 little 16x16 images, IIRC.  Because this is a nice, clean standard, we wrote a script to automatically generate the tileset files for such an arrangement - if you draw all the images, generate a file with the script, and place references to it in editor.cfg, and tiles.cfg, the tiles in the image should then be useable in frogatto.
 
 ==== Autotiling and Frogatto ====
 
