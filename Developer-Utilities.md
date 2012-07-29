@@ -18,7 +18,7 @@ Example: moving every 'lever' object 18 pixels up, and 6 pixels to the left:
 
 The visit_objects() function is very useful in some cases. It returns a list of all {} objects within a node. e.g. if one wanted to find the values of all image: attributes found within objects, one might simply do this:
 
-`./game --utility=query modules/frogatto/data/objects 'map(visit_objects(me), image)' | sort | uniq -c`
+`./game --utility=query modules/frogatto/data/objects 'map(visit_objects(doc), value.image)' | sort | uniq -c`
 
 ### Notes
 
