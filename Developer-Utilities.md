@@ -6,11 +6,11 @@ The query utility is useful for processing Frogatto's FSON files with FFL. It si
 
 Example: finding all objects with over 10 hitpoints:
 
-`./game --utility=query module/frogatto/data/objects 'if(hitpoints > 10, {(id): (hitpoints)})'`
+`./game --utility=query modules/frogatto/data/objects 'if(hitpoints > 10, {(id): (hitpoints)})'`
 
 Example: doubling all objects' hitpoints:
 
-`./game --utility=query module/frogatto/data/objects 'set(hitpoints, hitpoints*2)'`
+`./game --utility=query modules/frogatto/data/objects 'set(hitpoints, hitpoints*2)'`
 
 Example: moving every 'lever' object 18 pixels up, and 6 pixels to the left:
 
@@ -18,7 +18,7 @@ Example: moving every 'lever' object 18 pixels up, and 6 pixels to the left:
 
 The visit_objects() function is very useful in some cases. It returns a list of all {} objects within a node. e.g. if one wanted to find the values of all image: attributes found within objects, one might simply do this:
 
-`./game --utility=query data/objects 'map(visit_objects(me), image)' | sort | uniq -c`
+`./game --utility=query modules/frogatto/data/objects 'map(visit_objects(me), image)' | sort | uniq -c`
 
 ### Notes
 
@@ -26,6 +26,6 @@ When the query utility modifies files, it does its best to preserve the file's c
 
 ## Render Level Utility
 
-The render level utility outputs a level as an image it takes a level name and output file and renders them.
+The render level utility outputs a level as an image it takes a level name and output file and renders them. It defaults to the module's level/ folder when looking for level files.
 
 e.g. `./game --utility=render_level titlescreen.cfg titlescreen.png`
