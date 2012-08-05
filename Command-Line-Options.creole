@@ -98,5 +98,5 @@ Sorry, haven't had time to document what these do.
 
   * **--utility=render_level
 
-== Note on  ==
+== Note on  ~~/==
    When we refer to: "~~/", we mean the root level of your frogatto folder.  On windows, or unix-built-from-source, this is the same folder the executable is in.  On a mac, this is inside the double-clickable Frogatto application, and can be accessed by right clicking on the application, and selecting the menu option "Show Package Contents".  This shows a secret folder of what's inside the program, and the "~~/" folder is the one inside "Contents" called "Resources".
