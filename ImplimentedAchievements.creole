@@ -2,7 +2,7 @@
 This is an alphabetized list of achievements which have been added to the game.
 
 | *Name* | *Points* | *state* | *Location* |
-| cube_chain | 10 | ok | points_cube.cfg |
+| cube_chain | 10 | not used | points_cube.cfg |
 | dream_on | 20 | ok | arcade-the-long-haul.cfg |
 | frogourmet | 20 | ok | frogatto_playable.cfg |
 | gold_hoarder | 50 | ok | functions.cfg |
