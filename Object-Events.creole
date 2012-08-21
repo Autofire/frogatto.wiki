@@ -20,6 +20,7 @@ For an example of a basic event, {{{on_create="debug('hi')"}}} prints a 'hi' to 
 | on_end`_(xxx)_`anim | (none) | Triggered when the object reaches the end of '`xxx`' animation. |
 | on_leave_anim | (none) | Triggered when the object leaves an animation for any reason. |
 | on_leave`_(xxx)_`anim | (none) | Triggered when the objects leaves animation '`xxx`' for any reason. |
+| on_collide_object_(xxx) | | Triggered when the named area (xxx) collides with another area of the same name.
 | on_collide_level | (none) | Triggered when an object's non-solid area collides with part of a tile. |
 | on_collide_head | area, collide_with, collide_with_area | Triggered when the top of an object's solid area collides with a solid part of the level or another solid object. |
 | on_collide_feet | area, collide_with, collide_with_area | Triggered when the bottom of an object's solid area collides with a solid part of the level or another solid object. |
