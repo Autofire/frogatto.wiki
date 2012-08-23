@@ -29,3 +29,15 @@ Layers are drawn in order from top-to-bottom;  the topmost layers go further "ba
 * `blend` is a boolean, and is a simple explicit optimization.  If a layer is the furthest back, and should be fully opaque, this lets the game omit any attempt to draw things behind it.
 * `tile_upwards` by default, background layers tile in the X direction (and in fact this is impossible to override, but can in limited ways have the effects of not tiling be otherwise emulated*), but they do not tile by default in the y direction.  `tile_upwards` will make them repeat upwards - they'll start drawing in the y position the background layer is originally placed any, and at any position above that, will repeat indefinitely.  This is useful for, say, forest canopy.  This is especially useful combined with `tile_downwards` also being set to true, to simply make an object tile in the y direction like it does in the x direction.
 * `tile_downwards` see `tile_upwards`.  Works in the down direction, useful for, say, repeating textures of earth and roots (to use a forest example).
+* `alpha`: a decimal value (e.g. 1.0, 0.5, etc) to specify how opaque the layer should be drawn.  Fog and such can be partly opaque.
+
+
+### Experimental Values
+These are features we've added to backgrounds which frogatto doesn't currently use, but which may be useful to you.  Please work with us if you need them but they're not working in your copy - engine support may have been neglected and become broken for them, but might be easy to restore.
+
+* `red`, `green`, `blue`: opengl-style vertex values to change the color of a layer multiplicatively.
+* `notile`: a boolean which makes a layer not get tiled in the x direction.
+* `scale`: an integer which lets you make a background layer be drawn at a larger size.  Will get truncated to a minimum of 1.
+* `foreground` makes a background layer get drawn in front of all game tiles/objects, rather than behind.
+* `mode` allows you to specify an alternate OpenGL blending mode, rather than the default (which is `GL_FUNC_ADD`).  The two supported values are `GL_MAX` and `GL_MIN`, and this feature is unsupported on our OpenGL ES port.
+* `image_formula`:  ???
