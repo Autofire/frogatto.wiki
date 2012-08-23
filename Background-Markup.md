@@ -19,8 +19,10 @@ Backgrounds are defined in the `~/data/backgrounds/` folder of your module.  The
 Layers are drawn in order from top-to-bottom;  the topmost layers go further "back" in the image, and layers below them are drawn in front of them.
 
 * `image: "path/image.png"` relative to the `~/images/` directory, where the image for this layer is.  One image can be reused across many layers, to slice different strips out of it.  **Optimization tip:** put all background layers from the same image next to each other in the background file, and they can all be done as a single draw operation, which is faster on many graphics cards. **Format Requirements:** images must be a power-of-two in width and height.  Width and height need not be equal.  Support for images bigger than 1024 in a given dimension may be unpredictable on some hardware.
-* `xscale:` an integer, as a percent.  This defines how quickly the background layer moves compared to the camera. A value like 75 will make it move 75% as quickly, and thus appear distant.  Values greater than 100 are valid and probably only make sense with layers flagged to be in the foreground.
-* `yscale:` see `xscale`.
+* `xscale`: an integer, as a percent.  This defines how quickly the background layer moves compared to the camera. A value like 75 will make it move 75% as quickly, and thus appear distant.  Values greater than 100 are valid and probably only make sense with layers flagged to be in the foreground.
+* `yscale`: see `xscale`.
+* `xspeed`: an background layer can be made to gradually drift, of its own accord, even if the camera is still.  This is perfect for banks of clouds.
+* `yspeed`: there is no `yspeed` (which would do the same thing as `xspeed`, but on the y axis).  This might have a use for a waterfall effect, or for an "elevator" level.  Fortunately this can be emulated with a large parallax object, if you really need it.
 * `xoffset` a positional offset, in game coords, of what position the layer is drawn at.  This corresponds to level coordinates - an image with an xscale of 0 and an xoffset of 0 should start drawing at the level-coordinate x=0.  Note that this is modified by the `xscale` value so layers which have slower parallax movement require much higher offset values to move the same physical number of pixels onscreen.  For an `xscale` value of 100, this should directly correlate to onscreen pixels.
 * `yoffset` see `xoffset`.
 * `xpad` an integer value which "pads" an image with additional (virtual) transparent pixels.  An example usage of this would be a small puff of cloud on the seaside background - to make one cloud only repeat every 1000 pixels, we would otherwise need to actually make the image the cloud was drawn in a full 1000 pixels wide, have a tiny image of a cloud over on the far left side, and then have ~900 pixels of empty space.  This is obviously inefficient, and the engine allows us to space these out.
@@ -41,3 +43,9 @@ These are features we've added to backgrounds which frogatto doesn't currently u
 * `foreground` makes a background layer get drawn in front of all game tiles/objects, rather than behind.
 * `mode` allows you to specify an alternate OpenGL blending mode, rather than the default (which is `GL_FUNC_ADD`).  The two supported values are `GL_MAX` and `GL_MIN`, and this feature is unsupported on our OpenGL ES port.
 * `image_formula`:  ???
+
+
+## Common Solutions
+* One common desire in a side-scrolling game is to have a fairly repetitive background "until you get to a certain point", and then to have a single, large, decorative feature.  For example, you might walk along a road, and finally walk up to a large building.  Such a feature in frogatto would most easily be done with an object given a parallax offset and a distant zorder, rather than an actual background.  It could also be done with an **enormous** and carefully tuned `xpad` value.  Or possibly a `notile` value and a large `xoffset`.
+
+* Distant, immobile objects like moons or suns can be done with extremely low `xscale` values and high `xoffset` and `xpad` values.
