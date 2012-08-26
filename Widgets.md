@@ -10,8 +10,10 @@ Common to all widgets.
 ## button
 A button you can click on.
 ### Variables
-* padding: A list containing x/y padding values. For example, [12,6] would give us 12 pixels of horizontal padding between the text and the outer edge of the button, and only half that vertically.
 * label: A widget specifying the face text of the button.
+* padding: A list containing x/y padding values. For example, [12,6] would give us 12 pixels of horizontal padding between the text and the outer edge of the button, and only half that vertically. (This could also be given by the variables hpad and vpad, but it's neater to do it with padding.)
+* resolution: Either "normal" or "double". Double makes the button render pixelly, so it's in style with the rest of Frogatto.
+* style: Either "default" or "normal". Difference unknown.
 ### Events
 * on_click: Run when the button is clicked on and then released. (This is the proper behaviour for any buttons.)
 
