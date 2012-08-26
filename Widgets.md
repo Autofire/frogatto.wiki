@@ -10,7 +10,10 @@ Common to all widgets.
 ## button
 A button you can click on.
 ### Variables
+* padding: A list containing x/y padding values. For example, [12,6] would give us 12 pixels of horizontal padding between the text and the outer edge of the button, and only half that vertically.
+* label: A widget specifying the face text of the button.
 ### Events
+* on_click: Run when the button is clicked on and then released. (This is the proper behaviour for any buttons.)
 
 ## text_editor
 A text-entry box with editing control.
