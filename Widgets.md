@@ -16,14 +16,16 @@ A button you can click on.
 A text-entry box with editing control.
 ### Variables
 * width: How wide the text-box is.
+* font_size: How many points should the font be?
+* color: What colour should the text be?
 ### Events
-* on_change
-* on_move_cursor
-* on_enter
-* on_tab
-* on_escape
-* on_begin_enter
-* on_change_focus
+* on_change: Fired when the text is edited.
+* on_move_cursor: The cursor is moved.
+* on_enter: The return key was pressed.
+* on_tab: Tab-completion should run. (Tab was pressed.)
+* on_escape: The escape key was pressed.
+* on_begin_enter: Unknown.
+* on_change_focus: Focus is lost or gained.
 
 <!--## 
 ### Variables
