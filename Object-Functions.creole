@@ -12,7 +12,7 @@
   * {{{ checkpoint_game() }}}: saves a checkpoint of the game
   * {{{ circle_light(object, radius) }}}: creates a circle of light with the given radius
   * {{{ choose(list, ffl) }}}: Returns the object which the ffl ranks highest. This works like map or filter. So, for example, to choose the smallest object in a list, we'd say {{{choose([1,2,3], -value)}}}. In this case, the list would evaluate to -1,-2,-3 and we'd choose the largest number, -1. So, because 1 evaluated to -1, we'd get 1 from the function.
-  * {{{ collides(object a, string area_a, object b, string area_b) -> boolean }}}: returns true iff area_a within object a collides with area_b within object b.
+  * {{{ collides(object a, string area_a, object b, string area_b) -> boolean }}}: returns true if area_a within object a collides with area_b within object b.
   * {{{ collides_with_level(object) -> boolean }}}: returns true iff the given object collides with the level.
   * {{{ cosmic_shift(int xoffset, int yoffet) }}}: adjust position of all objects and tiles in the level by the given offset
   * {{{ debug(...) }}}: outputs arguments to the console
