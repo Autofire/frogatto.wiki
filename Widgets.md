@@ -10,6 +10,7 @@ Common to all widgets.
 * tooltip: A string containing the tooltip to be displayed when the mouse is hovering over the widget.
 * visible: A boolean indicating whether the widget is visible or not.
 * enabled: A boolean indicating whether the widget process events.
+
 ### Items that should be used with great care.
 * zorder: Specifies the z-ordering to use when the widget is grouped with other widgets.
 * align_h: Horizontal alignment. One of "top", "center", or "bottom". 
@@ -18,9 +19,9 @@ Common to all widgets.
 ## button
 A button you can click on.
 ### Variables
-* label: A widget specifying the face text of the button. This can be *any* other widget.
+* label: A widget specifying the face text of the button. This can be *any* other widget. To be consist with frogatto style of dialogs the graphical_font widget should be used.
 * padding: A list containing x/y padding values. For example, [12,6] would give us 12 pixels of horizontal padding between the text and the outer edge of the button, and only half that vertically. (This could also be given by the variables hpad and vpad, but it's neater to do it with padding.)
-* resolution: Either "normal" or "double". Double makes the button render pixelly, so it's in style with the rest of Frogatto.
+* resolution: Either "normal" or "double". Makes the border of the button either single or double sized. 
 * style: Either "default" or "normal". Difference unknown.
 
 ### Events
