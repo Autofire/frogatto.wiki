@@ -1,29 +1,37 @@
-Widgets are components of Frogatto's built-in GUI capabilities. They behave much like regular objects in FFL, but with a limited number of events. To use a widget, you must attach it to an object via set_widgets() or add_widgets(). (See [Object-Functions](Object Functions) for the complete set.) Some widgets have dedicated controllers which can be used in the graphical editor, but the interface for those isn't covered here. All widgets can be scripted without the use of widgets if different behaviour is needed. For a live example of how to use widgets, you could have a look at ~/modules/frogatto/data/objects/experimental/button_controller.cfg.
+Widgets are components of Frogatto's built-in GUI capabilities. They behave much like regular objects in FFL, but with a limited number of events. To use a widget, you must attach it to an object via set_widgets() and they can be cleared from an object with clear_widgets(). (See [Object-Functions](Object Functions) for the complete set.) All widgets can be scripted without the use of widgets if different behavior is needed. For a live example of how to use widgets, you could have a look at ~/modules/frogatto/data/objects/experimental/button_controller.cfg. The FSON that describes the widget acts like a template to create the widget from.
 
 ## common
 Common to all widgets.
 ### Variables
-* type: A string, like "button" or "text_editor". See below for details.
-* align_h: Horizontal alignment. One of "top", "center", or "bottom".
+* type: A string, like "button" or "text_editor". See below for details. This field is absolutely required so that the factory function that builds widgets knows what sort of widget to create.
+* id: A string that can be used to identify the widget
+* x/y/width/height/rect/draw_area: Different ways of specifying the position and area of the widget.
+* on_process: FFL formula that is performed every cycle.
+* tooltip: A string containing the tooltip to be displayed when the mouse is hovering over the widget.
+* visible: A boolean indicating whether the widget is visible or not.
+* enabled: A boolean indicating whether the widget process events.
+### Items that should be used with great care.
+* zorder: Specifies the z-ordering to use when the widget is grouped with other widgets.
+* align_h: Horizontal alignment. One of "top", "center", or "bottom". 
 * align_v: Vertical alignment. One of "top", "center", or "bottom".
 
 ## button
 A button you can click on.
 ### Variables
-* label: A widget specifying the face text of the button.
+* label: A widget specifying the face text of the button. This can be *any* other widget.
 * padding: A list containing x/y padding values. For example, [12,6] would give us 12 pixels of horizontal padding between the text and the outer edge of the button, and only half that vertically. (This could also be given by the variables hpad and vpad, but it's neater to do it with padding.)
 * resolution: Either "normal" or "double". Double makes the button render pixelly, so it's in style with the rest of Frogatto.
 * style: Either "default" or "normal". Difference unknown.
 
 ### Events
-* on_click: Run when the button is clicked on and then released. (This is the proper behaviour for any buttons.)
+* on_click: Run when the button is clicked on and then released. (This is the proper behavior for any buttons.)
 
 ## text_editor
 A text-entry box with editing control.
 ### Variables
 * width: How wide the text-box is.
 * font_size: How many points should the font be?
-* color: What colour should the text be?
+* color: What color should the text be?
 
 ### Events
 * on_change: Fired when the text is edited.
