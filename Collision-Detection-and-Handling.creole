@@ -16,7 +16,12 @@ Once you've defined such an area in an object, that same object needs to supply 
 
 
 
-One note on object area
+One note on object areas is that they function on a pixel-opacity basis; they only hit if the involved pixels are opaque.  This is helpful to make e.g. enemy shots only hurt the player if they actually, directly are seen to touch the player.  This is on by default, so just by defining a rectangle, only the things inside which are opaque actually trigger a collision.
+
+For a variety of reasons, this isn't always desirable, to turn it off and make all pixels inside the rectangle, opaque or not, trigger a collision, use the syntax body_area: [21,10,41,31,"solid"], inside an object's animation data.  One major benefit is that if you're using this "solid" flag, the rectangle can be any size (the coords are relative to the image frame), and thus you can make a collision rectangle much bigger than the source image, using e.g. body_area: [-20,-20,60,60,"solid"]
+
+There's a shorthand for making the rectangle for the frame encompass all pixels of the image, which is body_area: "all",  To combine this with solid, use body_area: ["solid","all"],
+
 
 ===Chat conversation on the subject:===
 
