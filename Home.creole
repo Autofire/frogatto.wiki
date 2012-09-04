@@ -18,6 +18,7 @@ This wiki provides documentation for the Git version of Frogatto. (Documentation
 |[[GUI FML]]|How to make and edit the heads-up display, such as the coin and health counters.|
 |[[Creating Tilesets]]|How to make tiles for use in the [[editor|Editor]].|
 |[[Debugging Utilities]]|Tools to diagnose why things you're writing aren't working right.|
+|[[FFL-FAQ]]|Frogatto Formula Language(FFL) Frequently asked questions.|
 ====Variable and Function Reference Lists====
 |[[Object Events]]|An object's engine- fired events.|
 |[[Object Functions]]|The calls available to an object. This is the core of FFL.|
