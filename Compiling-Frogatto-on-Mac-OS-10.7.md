@@ -76,6 +76,8 @@ The result of that will be a library file at: "./glew-1.6.0/lib/libGLEW.1.6.0.dy
 
 The header path for glew, based on the above, will be "./glew-1.6.0/include"
 
+Note regarding 32/64-bit versions of e.g. libGLEW, libPNG, and other libraries built with make - [make takes darwin/OSX specific arguments](http://blog.omega-prime.co.uk/?p=102) to build fat binaries.  Passing the following will do so: `make CXXFLAGS="-arch i386 -arch x86_64" CFLAGS="-arch i386 -arch x86_64" LDFLAGS="-arch i386 -arch x86_64"` - note that one common failure (which I myself ran into) is this error: `gcc-4.2: -E, -S, -save-temps and -M options are not allowed with multiple -arch flags`.  This can be fixed with: `./configure --disable-dependency-tracking`
+
 
 - final notes:
 The final contents of your "Header Search Paths" string will be:  ". /Library/Frameworks/SDL.framework/Headers /Library/Frameworks/SDL_image.framework/Headers /Library/Frameworks/SDL_mixer.framework/Headers /Library/Frameworks/SDL_ttf.framework/Headers ./boost/include ./glew-1.6.0/include"
