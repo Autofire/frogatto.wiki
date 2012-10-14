@@ -37,10 +37,8 @@
   * {{{ cost_search(weighted_directed_graph, src_node, max_cost) }}} -> A list of all possible points reachable from src_node within max_cost.
   * {{{ create_graph_from_level(level, (optional) tile_size_x, (optional) tile_size_y) -> directed graph  }}}: Creates a directed graph based on the current level.
   * {{{ debug(...) }}}: outputs arguments to the console
-  * {{{ debug(...) }}}: outputs arguments to the console
   * {{{ debug_chart(string id, decimal value) }}}: plots a sample in a graph
   * {{{ debug_console() }}}: provides an interactive debugging console. Can also be opened with ctrl-d.
-  * {{{ debug_fn(msg, expr) }}}: evaluates and returns expr. Will print 'msg' to stderr
   * {{{ debug_fn(msg, expr) }}}: evaluates and returns expr. Will print 'msg' to stderr if it's printable, or execute it if it's an executable command.
   * {{{ debug_rect(int x, int y, (optional)int w=1, (optional) int h=1) }}} -> Draws, for one frame, a rectangle on the level
   * {{{ decimal(value) -> decimal }}}: converts the value to a decimal
@@ -51,13 +49,11 @@
   * {{{ die() }}}: causes the current object to die. The object will receive the on_die signal and may even use it to resurrect itself. Use remove_object() to remove an object from play without it receiving on_die.
   * {{{ directed_graph(list_of_vertexes, adjacent_expression) }}} -> a directed graph
   * {{{ distance(u,v) }}}: Returns the distance between points u and v. u and v may be an x/y pair in a list, an object, or a map with keys midpoint_x and midpoint_y.
-  * {{{ distortion(int, int, int) }}}: Currently unsupported.
   * {{{ dump(x) }}}: Equivalent to {{{debug_fn(x, x)}}}. Essentially a no-op code-wise, it prints whatever x is to console and returns x.
-  * {{{ dump2(x, y) }}}: Equivalent to {{{debug_fn([x, y], y)}}}. Like {{{dump}}}, dump2 is also a no-op for your logic. However, now you can include an identifying string before the stuff to be dumped so you can actually tell which dump function is dumping what data.
+  * {{{ dump2(x, y) }}}: Equivalent to {{{debug_fn([x, y], y)}}}. Like {{{dump()}}}, dump2 is also a no-op for your logic. However, now you can include an identifying string before the stuff to be dumped so you can actually tell which dump function is dumping what data.
   * {{{ end_game() }}}: Displays 'to be continued...', and returns to titlescreen.
   * {{{ end_script() }}}: ends the most recent script to have begun.
   * {{{ end_skip_dialog_sequence() }}}: ends the sequence begun with begin_skip_dialog_sequence().
-  * {{{ eval(str) }}}: evaluate the given string as FFL
   * {{{ eval(str) }}}: Evaluate the given string as FFL. Unlike every other function in Frogatto, this one will try its hardest to not cause errors. It doesn't 'fail fast'. This makes it safe for parsing user input. (Unlike Javascript's eval(), this one is 100% safe to use.)
   * {{{ execute(object context, command cmd) }}}: this function will execute the command or list of commands given by cmd on the object given by context. For instance, animation('foo') will set the current object to animation 'foo'. execute(obj, animation('foo')) can be used to set the object given by obj to the animation 'foo'.
   * {{{ facing(int new_facing) }}}: changes the current object's facing according to the value of new_facing (1 for right, otherwise left).
@@ -103,8 +99,7 @@
   * {{{ music_onetime(string id) }}}: plays the music file given by 'id' once
   * {{{ object(string type_id, int midpoint_x, int midpoint_y, int facing, (optional) map properties) -> object }}}: constructs and returns a new object. Note that the difference between this and spawn is that spawn returns a command to actually place the object in the level. object only creates the object and returns it. It may be stored for later use.
   * {{{ object_playable(string type_id, int midpoint_x, int midpoint_y, int facing, (optional) map properties) -> object }}}: constructs and returns a new object. Note that the difference between this and spawn is that spawn returns a command to actually place the object in the level. object_playable only creates the playble object and returns it. It may be stored for later use.
-  * {{{ orbit(x, y, angle, dist) -> [x,y] }}}: Returns the point as a list containing an x/y pair which is dist away from the point as defined by x and y passed in, at the angle passed in.
-  * {{{ orbit(x,y,rot,dist) }}}: Return a list containing an x/y location dist away at rot degrees away from the x/y passed it. Useful in conjunction with angle_to(obj, obj).
+  * {{{ orbit(x, y, angle, dist) -> [x,y] }}}: Returns the point as a list containing an x/y pair which is dist away from the point as defined by x and y passed in, at the angle passed in. Useful in conjunction with angle_to(obj, obj).
   * {{{ paused_speech_dialog(...) }}}: Like speech_dialog(), except the game is paused while the dialog is displayed.
   * {{{ performance() }}}: returns an object with current performance stats
   * {{{ pixel_to_tile_coords(args) -> [x,y] }}}: Gets the tile at the pixel position given in the arguments. The positioncan either be a single list of two values suck as [x,y] or two seperate x,y co-ordinates.
@@ -113,7 +108,7 @@
   * {{{ plot_y(int x) }}}: plots a horizontal debug line at the given position
   * {{{ preload_sound(string id) }}}: preload the given sound so it'll be in the sound effects cache
   * {{{ proto_event(prototype, event_name, (optional) arg) }}}: for the given prototype, fire the named event. e.g. proto_event('playable', 'process')
-  * {{{ query(object, str) }}}: evaluates object.str
+  * {{{ query(object, str) }}}: Equivalent to object.str. You may also use execute(object, str).
   * {{{ radial_current(int intensity, int radius) -> current object }}}: Creates a current generator with the given intensity and radius.
   * {{{ range([start, ]finish)}}}: Returns a list containing all numbers smaller than the finish value and and larger than or equal to the start value. The start value defaults to 0.
   * {{{ range([start, ]finish[, step]) }}}: Returns a list containing all numbers smaller than the finish value and and larger than or equal to the start value. The start value defaults to 0.
@@ -170,15 +165,14 @@
   * {{{ teleport(string dest_level, (optional)string dest_label, (optional)string transition, (optional)playable) }}}: teleports the player to a new level. The level is given by dest_level, with null() for the current level. If dest_label is given then the player will be teleported to the object in the destination level with that label. If transition is given, it names a type of transition (such as 'flip' or 'fade') which indicates the kind of visual effect to use for the transition. If a playable is specified it is placed in the level instead of the current one.  If no_move_to_standing is set to true, rather than auto-positioning the player on the ground under/above the target, the player will appear at precisely the position of the destination object - e.g. this is useful if they need to fall out of a pipe or hole coming out of the ceiling.
   * {{{ text(string text, (optional)string font='default', (optional)int size=2, (optional)bool centered=false) }}}: adds text for the current object
   * {{{ textv(object, text_map, ...) }}}: Adds text objects to the object.  object format: {text:<string>, align: "left|right|center", size:<n>, rect:[x,y,w,h]}
-  * {{{ tile_to_pixel_coords(x, y, (opt)string) -> [x,y] }}}: Gets the center pixel co-ordinates of a given tile co-ordinate.string can be effect the co-ordinates returned. "bounding" -> [x,y,w,h] Bounding rect of the tile. "center" -> [x,y] center co-ordinates of the tile(default)"hex" -> [[x0,y0],[x1,y1],[x2,y2],[x3,y3],[x4,y4],[x5,y5]] Co-ordinates of points around outside of the tile.
+  * {{{ tile_to_pixel_coords(x, y, (opt)string) -> [x,y] }}}: Gets the center pixel co-ordinates of a given tile co-ordinate. String can be effect the co-ordinates returned. "bounding" -> {{{[x,y,w,h]}}} Bounding rect of the tile. "center" -> {{{[x,y]}}} center co-ordinates of the tile(default)"hex" -> {{{[[x0,y0],[x1,y1],[x2,y2],[x3,y3],[x4,y4],[x5,y5]]}}} Co-ordinates of points around outside of the tile.
   * {{{ tiles_at(x, y) }}}: gives a list of the tiles at the given x, y position
   * {{{ time() -> timestamp }}}: returns the current real time
   * {{{ title(string text, int duration=50) }}}: shows level title text on the screen for duration cycles
   * {{{ transform(list, ffl) }}}: Deprecated in favour of map().  Each element of list has the ffl executed on it. This executed FFL is returned in a new list. The list element is accessed via {{{v}}}, and the iteration is accessed by {{{i}}}. Example: {{{transform(['a','b','c'], v+i)}}} produces {{{['a0', 'b1', 'c2']}}}.
-  * {{{ transform(list,ffl) }}}: calls the ffl for each item on the given list, returning a list of the results. Inside the transform v is the value of the list item and i is the index. e.g. transform([1,2,3], v+2) = [3,4,5] and transform([1,2,3], i) = [0,1,2]
   * {{{ transient_speech_dialog(...) }}}: schedules a sequence of speech dialogs to be shown. Arguments may include a list of strings, which contain text. An integer which sets the duration of the dialog. An object which sets the speaker.
   * {{{ translate(str) }}}: returns the translated version of the given string
-  * {{{ unzip(list of lists) -> list of lists }}}: Converts [[1,4],[2,5],[3,6]] -> [[1,2,3],[4,5,6]]
+  * {{{ unzip(list of lists) -> list of lists }}}: Converts {{{[[1,4],[2,5],[3,6]]}}} -> {{{[[1,2,3],[4,5,6]]}}}
   * {{{ values(map) -> list }}}: gives the values for a map
   * {{{ wave(int) -> int }}}: a wave with a period of 1000 and height of 1000
   * {{{ weighted_graph(directed_graph, weight_expression) }}} -> a weighted directed graph
