@@ -177,3 +177,5 @@
   * {{{ wave(int) -> int }}}: a wave with a period of 1000 and height of 1000
   * {{{ weighted_graph(directed_graph, weight_expression) }}} -> a weighted directed graph
   * {{{ zip(list1, list2, expr) }}} -> list3. Each element in list 3 is the elements from list 1 and list 2 ran through expr(a, b).
+
+Note: A function defined in an object's prototype can be called from the current object by {{{%{prototype_name}_{function_name}()}}}.
