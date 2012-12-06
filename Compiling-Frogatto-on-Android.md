@@ -25,20 +25,20 @@ git clone git://github.com/pelya/commandergenius.git
 
 ### Installing the SDK/NDK
 Grab the android SDK from this page http://developer.android.com/sdk/index.html
-At the time of writing the current version is r17.  
+At the time of writing the current version is r21.  
 cd ~/Downloads  
-wget http://dl.google.com/android/android-sdk_r17-linux.tgz  
-Grab the android NDK, currently we use the third party CrystaX version from http://www.crystax.net/en/android/ndk, plus it comes with GCC 4.6.3.  
+wget http://dl.google.com/android/android-sdk_r21-linux.tgz  
+Grab the android NDK.  
 cd ~/Downloads  
-wget http://www.crystax.net/en/download/android-ndk-r7-crystax-5.beta2-linux-x86.tar.bz2  
+wget http://dl.google.com/android/ndk/android-ndk-r8c-linux-x86.tar.bz2  
 
 Extract both of these into your home folder.  
 cd ~  
-tar xvfz Downloads/android-sdk_r17-linux.tgz  
-tar xvfj Downloads/android-ndk-r7-crystax-5.beta2-linux-x86.tar.bz2  
+tar xvfz Downloads/android-sdk_r21-linux.tgz  
+tar xvfj Downloads/android-ndk-r8c-linux-x86.tar.bz2 
 
 Configure your paths for development, assuming you used the packages above.  
-export PATH=$HOME/android-sdk-linux/tools:$HOME/android-sdk-linux/platform-tools:$HOME/android-ndk-crystax-5.beta2:$PATH  
+export PATH=$HOME/android-sdk-linux/tools:$HOME/android-sdk-linux/platform-tools:$HOME/android-ndk-r8c:$PATH  
 
 You most likely want to add that to your ~/.profile file as well.  
 
@@ -79,12 +79,13 @@ android update project -p project -t android-12
 Of course nothing is ever quite as easy as it should be and before your can build everything, you need to rebuild
 the boost libraries, as the supplied ones don't work. Note that compiling boost and getting it right is extraordinarily
 painful. It's great fun ending up with an IA32 file when you want an arm file. Or a single mistake with a path and nothing
-builds.  Basically the following project requires you use the android-ndk-r7-crystax-5.beta2 NDK.  God have mercy on your
+builds.  Basically the following project requires you use the android-ndk-r8c NDK.  God have mercy on your
 soul if you need to update it to a different version.  
 cd ~/commandergenius/project/jni/boost/src  
-git clone https://github.com/MysticTreeGames/Boost-for-Android  
+git clone git://github.com/MysticTreeGames/Boost-for-Android.git  
 cd Boost-for-Android  
 ./build-android.sh  
+(To build with NDK-R8C you need to patch build-android.sh basically replacing the two instances of R8b with R8c)
 
 You should now have a build/ folder with include/ and lib/ sub-folders.  If everything was successful
 the build/lib folder should look roughly like this:  
