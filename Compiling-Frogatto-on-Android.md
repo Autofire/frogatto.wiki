@@ -82,7 +82,7 @@ painful. It's great fun ending up with an IA32 file when you want an arm file. O
 builds.  Basically the following project requires you use the android-ndk-r7-crystax-5.beta2 NDK.  God have mercy on your
 soul if you need to update it to a different version.  
 cd ~/commandergenius/project/jni/boost/src  
-git clone git://github.com/sweetkristas/Boost-for-Android.git  
+git clone https://github.com/MysticTreeGames/Boost-for-Android  
 cd Boost-for-Android  
 ./build-android.sh  
 
