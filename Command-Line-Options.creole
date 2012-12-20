@@ -8,31 +8,25 @@
 
   * **-h, --help** - Displays command line usage text.
 
-  * **--host** - Sets the game server host address.
-
   * **--joystick, --no-joystick** - Enables/disables joystick support.
 
   * **--level "LEVEL_FILE"**  - Starts the game on the specified level.  The "LEVEL_FILE" is a path to a file, relative to the "~~/data/levels/" directory.
 
-  * **--level-path="PATH"** - Sets the path to the game level files.
+  * **--music, --no-music** - Enables/disables the background music.  This is a persistent value recorded in the preferences/settings file, and will continue its effect on subsequent launches unless the opposite setting is passed.
 
-  * **--music, --no-music** - Enables/disables the background music.
-
-  * **--native** - Sets game resolution to 1px=1px, instead of the default doublesized mode where 1px=4px. Should be set after the window dimensions are set.
-
-  * **--relay** - Use the server as a relay in multiplayer rather than trying to initiate direct connections through hole-punching.
+  * **--native** - Sets game resolution to the native resolution of the screen, with one game pixel corresponding to one screen pixel, instead of the default double-sized mode where one game pixel is enlarged to a 2x2 square of 4 pixels. This should be set after the window dimensions are set; without setting them, this defaults to the normal 800x600 screen.
 
   * **--resizable, --no-resizable** - Allows/disallows to resize the game window.
 
   * **--scale** - turns on a special pixel-art interpolation algorithm (custom, loosely based on 2xSaI) to upscale the game to 2x the size, rather than using the blocky nearest-neighbor interpolation the game currently defaults to.  Currently has some visual issues with text and transparent edges; we want to fix the algorithm to categorically solve them, rather than altering content to work around them.
 
-  * **--no-send-stats** - Disables sending game statistics over the network.
+  * **--no-send-stats** - We phone home anonymous data about a few in-game values: what levels players die on, what levels they quit the game on (intended to diagnose rage-quits), and any asserts/crashes the player has.  This disables sending that data entirely.
 
-  * **--sound, --no-sound** - Enables/disables the sound and music engine.
+  * **--sound, --no-sound** - Enables/disables sound entirely, including music.  This doesn't just mute the sound, but completely deactivates the sound-playing code, so audio files will not be loaded (This can save a great deal of ram if you're trying to run on a mobile device.)  This is a persistent value recorded in the preferences/settings file, and will continue its effect on subsequent launches unless the opposite setting is passed.
 
-  * **--widescreen** - Sets widescreen mode, increasing the game view area for wide screen displays.
+  * **--widescreen** - Activates widescreen mode; rather than the default 800x600 (4:3) screen size, the game launches with a size of 1066x600 (16:9, with a slight rounding error).  The zoom factor stays the same, and the viewable area of the game world increases on the sides to show more content.
 
-  * **--width "int"**, **--height "int"**  - Sets the game window to these dimensions, scales the graphics up to that size.
+  * **--width "int"**, **--height "int"**  - Sets the game window to these dimensions, and stretches the graphics up (or down) to that size.
 
   * **--windowed** - Starts in windowed mode.
 
@@ -41,15 +35,15 @@
 
 == Diagnostic Options ==
 
-  * **--debug, --no-debug** - Enables/disables debug mode.
+  * **--debug, --no-debug** - Enables/disables the onscreen display of "debug" output.  We have an onscreen console which can be triggered by debug() commands in FFL (our in-game scripting language), and which can be invoked to type in expressions with control-d.  This option silences the display of this text, or if the display has been disabled by default (as it is on mobile devices), this can turn it back on.
 
-  * **--fps, --no-fps** - Enables/disables framerate display.
+  * **--fps, --no-fps** - Enables/disables framerate display; displaying framerate by default was something we used to do, but the current default is not to display the FPS indicator, so the latter option is useless at the moment.
 
-  * **--potonly** - Use power of two-sized textures only.
+  * **--potonly** - Use power of two-sized textures only.  **TODO:** determine whether this asserts, or pads textures to meet the requirement.
 
-  * **--textures16** - Use 16 bpp textures only (default on iPhone).
+  * **--textures16** - This option downsamples our textures to 16bpp, using a 5,5,5,1 rgba scheme if a given texture has nothing more than binary transparency, or a 4,4,4,4 rgba scheme otherwise. This is the default on iOS/mobile devices if you have less than 512mb of ram.
 
-  * **--textures32** - Use 32 bpp textures (default on PC/Mac).
+  * **--textures32** - This will override a per-platform default to use 16bpp textures and force the game to use our native 32 bpp textures.  This is the default on nearly all platforms.
 
 
 == Developer Options ==
@@ -58,25 +52,31 @@
 
   * **--benchmarks=name** - runs just the named benchmark, rather than all of them.
 
-  * **--compiled** - Uses precalculated tile patterns, rather than calculating which individual graphics should be used for each tile on startup.  Requires that you have an up-to-date set of compiled tile data, which is created by running the game with **--utilities=compile_levels**.
+  * **--compiled** - Uses precalculated tile patterns and object data, rather than calculating which individual graphics should be used for each tile on startup.  This is used for performance and memory optimization.  Requires that you have an up-to-date set of compiled tile data, which is created by running the game with **--utilities=compile_levels**.
 
-  * **--no-compiled** - Disables precompiled tile patterns.
+  * **--no-compiled** - Disables **--compiled** if the setting defaults to true on a given platform (currently true only on mobile devices), which causes the game to load the regular game data and images instead.
 
-  * **--set-fps=10** - Sets the framerate to 10 frames per second. You may substitute 10 with any number.
+  * **--set-fps=10** - Sets the framerate to 10 frames per second (or whatever value you provide), slowing down the action proportionally.  This is useful for diagnosing the behavior of high-speed animations to make sure things happen in proper sequence.
 
   * **--show-hitboxes**  - Shows the collision boxes for all of the in-game objects.  Useful for tweaking said collision boxes to line up right with the actual graphics.
 
-  * **--simipad** - Changes various options to emulate an iPad environment.
+  * **--simipad** - Changes various options to emulate an iPad environment (mostly screen size and touch-control display).
 
-  * **--simiphone** - Changes various options to emulate an iPhone environment.
+  * **--simiphone** - Changes various options to emulate an iPhone environment (mostly screen size and touch-control display).
 
-  * **--tests** - runs all of the unit tests, prints the results to the console, and then immediately exits the program.  Unit tests are sanity checks to make sure you're not breaking something already finished in the game when you add something new.
+  * **--tests** - runs all of the unit tests, prints the results to the console, and then immediately exits the program.  Unit tests are sanity checks to make sure you're not breaking something already finished in the game when you add something new.  Our default is to run the tests and then launch the game; this differs from that by immediately quitting the game after running the tests.
 
   * **--notests** -  Normally, our unit tests are run automatically on each launch (although they don't exit the program like in the "--tests" option.  This causes them not to be run at all.
 
-  * **--utility=xx** - Allows you to run any chunk of code defined in an instance of "UTILITY(xx) { ...bunch of code... }" in the existing C++ code.
+  * **--utility=xx** - Allows you to run any chunk of code defined in an instance of "UTILITY(xx) { ...bunch of code... }" in the existing C++ code.  These are documented below.
 
   * **--level-path="path"** - Sets the folder to look for levels in. Useful for mod writers.
+
+== Experimental MP Options ==
+Frogatto has a functional but unfinished multiplayer system; these set options 
+  * **--host** - Sets the game server host address.
+
+  * **--relay** - Use the server as a relay in multiplayer rather than trying to initiate direct connections through hole-punching.
 
 == Developer Utilities ==
 Sorry, haven't had time to document what these do.
