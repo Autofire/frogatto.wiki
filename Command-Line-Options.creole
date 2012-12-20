@@ -4,13 +4,17 @@
 
   * **--config-path="PATH"** - Sets the path to the user configuration area.
 
+  * **--difficulty** - Sets the game to a given difficulty value; i.e. difficulty=0 or difficulty=casual; can use constants from ~/data/difficulty.cfg which map to integers.  Typically used with --level, a later level far into the game, and a cheat code (see frogatto_playable.cfg) to test a later level in the game at a high difficulty level.
+
   * **--fullscreen** - Sets the game to start in fullscreen mode.
 
   * **-h, --help** - Displays command line usage text.
 
   * **--joystick, --no-joystick** - Enables/disables joystick support.
 
-  * **--level "LEVEL_FILE"**  - Starts the game on the specified level.  The "LEVEL_FILE" is a path to a file, relative to the "~~/data/levels/" directory.
+  * **--level "LEVEL_FILE"** - Starts the game on the specified level.  The "LEVEL_FILE" is a path to a file, relative to the "~~/data/levels/" directory.
+
+  * **--module=modulename** - Frogatto's "Anura" engine is now a general 2d game-making system, and has an add-on system which lets us separate packs of game-data into folders; these folders can contain entire individual games (with all of their data, levels, art and sound collected together in one folder), or add-ons for other existing games (such as additional levels for frogatto).  We've applied this to frogatto itself, and turned it into a folder just like the others (in fact, the game uses this very option, set in the file {{{~/master-config.cfg}}} to indicate that it should launch frogatto when you launch the engine.  The value passed to this option is the name of a folder inside {{{~/modules/}}}.  Inside that folder there should be a file which automatically sets any other options (like screen size, what other modules it depends on, etc) for that given module, with the intention that a game made in our engine can be launched with just one option.
 
   * **--music, --no-music** - Enables/disables the background music.  This is a persistent value recorded in the preferences/settings file, and will continue its effect on subsequent launches unless the opposite setting is passed.
 
@@ -78,25 +82,26 @@ Frogatto has a functional but unfinished multiplayer system; these set options
 
   * **--relay** - Use the server as a relay in multiplayer rather than trying to initiate direct connections through hole-punching.
 
+  * **--utility=hole_punch_test**  **TODO**
+
 == Developer Utilities ==
-Sorry, haven't had time to document what these do.
-  * **--utility=document_object_functions
+  * **--utility=document_object_functions** - Our FFL scripting language has a collection of functions accessible in it, written in C++.  Each of these has inline documentation written in the C++ code; passing this option **TODO** does something to output this data; I need to determine what.
 
-  * **--utility=object_definition
+  * **--utility=object_definition** - This option launches our in-game code editor, and opens the script file corresponding to this particular object, allowing you to immediately edit it.  **TODO** this is a complete guess, we need to verify if this is true.
 
-  * **--utility=correct_solidity
+  * **--utility=correct_solidity** - modifies all of our levels, moving any objects which overlap solid terrain (which causes the game to assert) onto open space.  Useful if you've modified some object to have a larger hitbox, and most instances of it which were sitting flush on the ground, now overlap the ground.  See also **--edit**, which can be used to get at a broken level by immediately launching the game into the editor (which bypasses the assert).
 
-  * **--utility=compile_levels** - Precompiles all of our autotiling data into the "~~/data/compiled/" directory.
+  * **--utility=compile_levels** - Precompiles all of our autotiling data into the "~~/data/compiled/" directory in the current module, and precompiles all of our image data into texture atlases at {{{~/images/tiles-compiled*.png}}} (note; this should be in the current module, but at the time of this writing there's a bug which leaves it at the root engine level).  This should be passed immediately **before** compile_objects.
 
-  * **--utility=hole_punch_test
+  * **--utility=compile_objects** - Precompiles all of our object data into the {{{~/data/compiled/}} directory of the current module, putting the images in texture atlases at {{{~/images/compiled*.png}}} in the current module.  This should be passed immediately **after** compile_levels, and must be run as a separate launch of the game (i.e. run compile_levels, let the game finish and exit, and then run again with compile_objects instead).
 
-  * **--utility=generate_scaling_code
+  * **--utility=generate_scaling_code** - Based on a series of patterns specified in {{{~/surface_scaling.cfg}}} we auto-generate a C++ file which scales an image to 2x size based on these rules; this gives us a more convenient way to experiment with pixel-art scaling algorithms.
 
-  * **--utility=object_compiler
+  * **--utility=object_editor** - **TODO**
 
-  * **--utility=object_editor
+  * **--utility=render_level** - This generates a PNG, showing the full layout of a given level, useful for walkthroughs, stat-display, or other such things.  The background on a level will be drawn as black.  Tiles and objects will be drawn in their initial state at cycle 0.  **TODO** lots of guessing here, someone who's used this verify it.
 
-  * **--utility=render_level
+ * **--utility=query** Example syntax: {{{data/level/ "map(filter(doc.character, value.type = 'ant_black'), add(value.y, -20))"}}}  This runs an FFL formula against all levels, allowing us to globally modify data; this can access any FSON value, allowing us to apply nearly any modification to all instances of an object, a tileset, or anything.  {{{doc}}} represents the current level, and any sub-values there are the same as nested values in the FSON document.
 
 == Note on ~/==
    When we refer to: "~~/", we mean the root level of your frogatto folder.  On windows, or unix-built-from-source, this is the same folder the executable is in.  On a mac, this is inside the double-clickable Frogatto application, and can be accessed by right clicking on the application, and selecting the menu option "Show Package Contents".  This shows a secret folder of what's inside the program, and the "~~/" folder is the one inside "Contents" called "Resources".
