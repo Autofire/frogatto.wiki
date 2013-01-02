@@ -4,6 +4,7 @@ This wiki provides documentation for the Git version of Frogatto. (Documentation
 
 ===For Players===
 |[[Game Controls]]|You can access the in-game editor at any time by pressing ctrl-e. See more controls in the  page.|
+|[[General FAQ]]|General questions and known issues of interest to players.|
 
 ===For Developers - Overview===
 |[[General Game Making Intro]]|So, you want to work in the Frogatto engine? Read this first.|
