@@ -1,3 +1,4 @@
+{{{Editors note: This page is a touch out of date. %PROTO% has been updated.}}}
 All dynamic components of a Frogatto level are controlled by objects. Objects are defined under `data/objects`. Each type of object has a FrogattoMarkupLanguage (FFL) file defining their behavior. This file may have one or more prototypes, which sets some default behaviour. For example, the ant has a prototype 'hittable', which makes the object respond to having something being thrown at it by default. Prototypes are defined in `data/object_prototypes`.
 
 An object's definition contains several important pieces of data:
@@ -30,3 +31,8 @@ There are several logic structures that occur in FFL.
  1 `map(*list*, *variable*, *FFL to do*)` The *FFL to do* is executed once for each item in the *list*, with that item being called *variable* in the *FFL to do*.
 
 Notes: FFL to do can always be a list of FFL statements. `[debug('1'), debug('2')]` just causes both expressions to be run. Also, FFL is mostly whitespace insensitive. You can put hard returns, tabs, spaces, whatever between things. For example, the pound signs in the following statement can be replaced with whitespace without any effect. `#[#debug#(#'1'#)#,#debug#(#'2'#)#]#``
+
+=Safety=
+In the Anura engine, math is safe. For example, a function like {{{100/sin(x)}}} could crash when {{{x%180=0}}}, but in Frogatto this perfectly OK. This eliminates a class of errors that would only crop up if certain values were assigned to {{{x}}}. Division by zero is equivalent to {{{x*1000000.0}}}. Although a bit odd to the mathematician, this relationship satisfies several basic traits that make math in Frogatto a lot nicer -- it's roughly where we expect the sequence of numbers as x→0 to go. The relationship {{{x/y < 2x/y}}} is always true. It was made this way because it adheres to the principle of least surprise. 
+
+In addition to the myriad of errors you will make when programming FFL, you may set up your own errors to make. For example, say you were to make a function that returned a percentage of the width of the current object. If your function expects a percentage between 0.0 and 1.0, you could ensure no one ever passes 50 (for 50%) to the function by mistake like this: {{{def(percent) img_w*percent asserting percent <= 1.0 and percent >= 0 | 'Percent must be a decimal value between 1 and 0.'}}} (Note: img_w is the width of the current object's image.) The {{{asserting}}} keyword is used to throw an error if the following condition fails. The pipe ({{{|}}}) specifies a message that will be outputted when the condition fails. It is good practice to include an explanation of //why// the error, as a response to "//why// won't my code run?" Always try to help the future programmer, it might just be you.
