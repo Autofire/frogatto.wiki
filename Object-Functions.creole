@@ -204,6 +204,8 @@ Functions in libraries are accessible via lib.{{{library name}}}.{{{function nam
   * {{{ scale(list, number) }}} -> Multiplies each element of //list// by //number//.
   * {{{ scale_down(list, number) }}} -> Like scale, but divides the list elements instead of multiplying them.
   * {{{ tween(list, list, percent) }}} -> Calculates, for each element of the two //list//s, the number //percent// between them. Percentages closer to 0 mean the resulting list's values will be closer to those in the second //list//.
+
+
 **{{{math}}}:**
   * {{{ tween(number, number, percent) }}} -> Calculates the number //percent// of the way from //number// two to //number// one.
   * {{{ interpolate(thing, percent, thing) }}} -> Given two compatible //thing//s, calculate the thing //percent// of the way from //thing// 1 to //thing// 2. Number-number and list-list combinations return numbers and lists. If both elements have a mid_x and mid_y value, then a map containing an interpolated mid_x and mid_y will be returned. A list containing an x/y value may be substituted for an object with {{{{mid_x, mid_y}}}}. In the case that a list is used, the returned object will contain a 0 and a 1 field, and so can be used in many situations where a list would otherwise be called for.
