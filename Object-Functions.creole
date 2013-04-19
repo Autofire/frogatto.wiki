@@ -1,3 +1,9 @@
+This page contains a semi-ordered list of most defined function calls you can find in Frogatto. Some of these are engine, some are defined in functions.cfg (or the frogatto module's functions-custom.cfg), and I expect some might be defined in a common prototype. To use this page, just search for the function you want. To find out which function you want, drop by the forums or IRC and ask us.
+
+
+----
+
+
   * {{{ a_star_search(weighted_directed_graph, src_node, dst_node, heuristic) }}} -> A list of nodes which represents the 'best' path from src_node to dst_node.
   * {{{ abs(value) -> value }}}: evaluates the absolute value of the value given
   * {{{ achievement(id) }}}: unlocks the achievement with the given id
@@ -181,3 +187,27 @@
   * {{{ zip(list1, list2, expr) }}} -> list3. Each element in list 3 is the elements from list 1 and list 2 ran through expr(a, b).
 
 Note: A function defined in an object's prototype can be called from the current object by {{{%{prototype_name}_{function_name}()}}}.
+
+
+----
+
+
+Functions in libraries are accessible via lib.{{{library name}}}.{{{function name}}}(). These are listed separately of the above functions, since they're not in the global namespace. Future globally-accessible functions should prefer libraries, since they don't pollute the global namespace like functions.cfg-based functions do. Libraries also have much better static typing support.
+
+**{{{list}}}:**
+  * {{{ add(list, list) }}} -> Adds two lists together, element by element. Shortcut for a zip() function.
+  * {{{ subtract(list, list) }}} -> The reverse of list.add.
+  * {{{ multiply(list, list) }}} -> Multiplies each element of the first list by the second.
+  * {{{ divide(list, list) }}} -> The reverse of multiply. Numbers get smaller.
+  * {{{ increment(list, number) }}} -> Adds //number// to each element of the list. Shortcut for a map() function.
+  * {{{ decrement(list, number) }}} -> Reverse of increment.
+  * {{{ scale(list, number) }}} -> Multiplies each element of //list// by //number//.
+  * {{{ scale_down(list, number) }}} -> Like scale, but divides the list elements instead of multiplying them.
+  * {{{ tween(list, list, percent) }}} -> Calculates, for each element of the two //list//s, the number //percent// between them. Percentages closer to 0 mean the resulting list's values will be closer to those in the second //list//.
+**{{{math}}}:**
+  * {{{ tween(number, number, percent) }}} -> Calculates the number //percent// of the way from //number// two to //number// one.
+  * {{{ interpolate(thing, percent, thing) }}} -> Given two compatible //thing//s, calculate the thing //percent// of the way from //thing// 1 to //thing// 2. Number-number and list-list combinations return numbers and lists. If both elements have a mid_x and mid_y value, then a map containing an interpolated mid_x and mid_y will be returned. A list containing an x/y value may be substituted for an object with {{{{mid_x, mid_y}}}}. In the case that a list is used, the returned object will contain a 0 and a 1 field, and so can be used in many situations where a list would otherwise be called for.
+  * {{{ floor(number) }}} -> Returns the number passed it without the decimal part.
+  * {{{ ceil(number) }}} -> Returns the next whole number which is larger than or equal to the number passed in.
+  * {{{ constrain(number u, number v, number w) }}} -> Returns n, where n is as close to v as possible given that u < n < w. If u > w, then v will be half-way between both.
+  * {{{ round(number) }}} -> Rounds to the nearest whole number. For example, 2.5 rounds to 3 and -2.5 rounds to -3.
