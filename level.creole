@@ -7,12 +7,14 @@ The {{{level}}} variable can be accessed anywhere, from any object. It returns a
 |cycle|r|An integer value telling how many frames have passed since the level was loaded.|
 |debug_properties|rw|A list of variables of each object to print on-screen, in front of the object. Example: In the debug console, try {{{set(level.debug_properties, ['type', 'x', 'y', 'hitpoints'])}}}.|
 |dimensions|rw||
+|editor_selection|r|A list containing the currently selected editor objects.|
 |focus|rw||
 |gui|r||
 |id|r||
 |in_dialog|r||
 |in_dialog|w||
 |in_editor|r||
+|is_paused|r|Returns true if the game is currently paused. Useful in some cases in the editor.|
 |local_player|r|
 |lock_screen|w||
 |num_active|r|
