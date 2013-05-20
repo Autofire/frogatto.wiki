@@ -87,6 +87,13 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ if(ffl_1, ffl_2[, ffl_3]) }}}: When ffl_1 evaluates to a true value, return (and run) ffl_2. Otherwise, return ffl_3 if it's defined, and null if it's not.
   * {{{ index(list, value) -> index of value in list }}}: Returns the index of the value in the list or -1 if value wasn't found in the list.
   * {{{ integer(value) -> int }}}: converts the value to an integer
+  * {{{ is_bool(any var) }}} -> Returns true if the variable passed in is {{{true}}} or {{{false}}}.
+  * {{{ is_decimal(any var) }}} -> Returns true if the variable passed in is a decimal.
+  * {{{ is_int(any var) }}} -> Returns true if the variable passed in is an int.
+  * {{{ is_map(any var) }}} -> Returns true if the variable passed in is a map.
+  * {{{ is_null(any var) }}} -> Returns true if the variable passed in is null.
+  * {{{ is_number(any var) }}} -> Returns true if the variable passed in is an integer or a decimal.
+  * {{{ is_string(any var) }}} -> Returns true if the variable passed in is a string.
   * {{{ keys(map) -> list }}}: gives the keys for a map
   * {{{ load_game() }}}: loads the saved game
   * {{{ load_game(transition) }}}: loads the saved game. If transition (a string) is given, it will use that type of transition.
@@ -167,6 +174,7 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ switch(value, case1, result1, case2, result2 ... casen, resultn, default) -> value }}}: returns resultn where value = casen, or default otherwise.
   * {{{ tan(x) }}}: Standard tangent function.
   * {{{ tanh(x) }}}: Standard hyperbolic tangent function.
+  * {{{ tween(number, number, percent) }}} -> Calculates the number //percent// of the way from //number// two to //number// one.
   * {{{ tbs_client(host, port, session=-1) }}}: creates a client object to the tbs server
   * {{{ tbs_process(tbs_client) }}}: processes events for the tbs client
   * {{{ tbs_send(tbs_client, msg) }}}: sends a message through the given tbs_client connection
@@ -207,9 +215,16 @@ Functions in libraries are accessible via lib.{{{library name}}}.{{{function nam
 
 
 **{{{math}}}:**
-  * {{{ tween(number, number, percent) }}} -> Calculates the number //percent// of the way from //number// two to //number// one.
   * {{{ interpolate(thing, percent, thing) }}} -> Given two compatible //thing//s, calculate the thing //percent// of the way from //thing// 1 to //thing// 2. Number-number and list-list combinations return numbers and lists. If both elements have a mid_x and mid_y value, then a map containing an interpolated mid_x and mid_y will be returned. A list containing an x/y value may be substituted for an object with {{{{mid_x, mid_y}}}}. In the case that a list is used, the returned object will contain a 0 and a 1 field, and so can be used in many situations where a list would otherwise be called for.
   * {{{ floor(number) }}} -> Returns the number passed it without the decimal part.
   * {{{ ceil(number) }}} -> Returns the next whole number which is larger than or equal to the number passed in.
+  * {{{ tenth(number) }}} -> Gives the decimal place, ie, anything less than or including the tenths place.
   * {{{ constrain(number u, number v, number w) }}} -> Returns n, where n is as close to v as possible given that u < n < w. If u > w, then v will be half-way between both.
+  * {{{ loop(number[, max=360]) }}} -> Returns the number passed in, looped to be between 0, the number, and the max. Somewhat useful for circle calculations. For example: {{{map([-90,0,90,270,450], lib.math.loop(value))}}} → {{{[270, 0, 90, 270, 90]}}}.
+  * {{{ in_range(min, var, max) }}} -> Returns true if min <= var <= max. A convenient shortcut. Kin to constrain.
   * {{{ round(number) }}} -> Rounds to the nearest whole number. For example, 2.5 rounds to 3 and -2.5 rounds to -3.
+  * {{{ sin_in(percent) }}} -> Given a percentage, uses a sine-based formula to weight the midpoint towards 1.0 (100%). This looks like acceleration as the arg approaches 1.0.
+  * {{{ sin_in_out(percent) }}} -> Applies both sin_in and sin_out to the decimal passed in. As with all easing functions, acceptable input ranges between 0.0 and 1.0.
+  * {{{ sin_out(percent) }}} -> Given a percentage, uses a sine-based formula to weight the midpoint towards 0.0 (0%). This looks like deceleration as the arg approaches 1.0.
+  * {{{ default(maybe-a-decimal, decimal) -> Takes an arg that might be a decimal or might be null, and an arg that is a decimal. Returns the first arg if it is a decimal, or the second arg if the first arg is not a decimal. Good for when you may be dealing with an undefined value, such as a default that is often left blank. See the non-lib {{{default()}}} for a solution for objects and other such things that are always true if they're defined at all.
+  * {{{ bezier_curve([[points]] points, decimal percent) }}} -> Returns a point //percent// way along the bezier curve with control points as listen in //points//. (Points is a list of {{{[x,y]}}}s.) Note that this list defines only one bezier curve, so each point you append to the list makes all previous points matter less. This is unlike a bezier curve in something like Inkscape (a vector graphics program), which chains together bezier curves with a length of 3. (Perhaps someday.)
