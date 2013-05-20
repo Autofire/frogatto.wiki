@@ -202,16 +202,14 @@ Note: A function defined in an object's prototype can be called from the current
 
 Functions in libraries are accessible via lib.{{{library name}}}.{{{function name}}}(). These are listed separately of the above functions, since they're not in the global namespace. Future globally-accessible functions should prefer libraries, since they don't pollute the global namespace like functions.cfg-based functions do. Libraries also have much better static typing support.
 
-**{{{list}}}:**
-  * {{{ add(list, list) }}} -> Adds two lists together, element by element. Shortcut for a zip() function.
-  * {{{ subtract(list, list) }}} -> The reverse of list.add.
-  * {{{ multiply(list, list) }}} -> Multiplies each element of the first list by the second.
-  * {{{ divide(list, list) }}} -> The reverse of multiply. Numbers get smaller.
-  * {{{ increment(list, number) }}} -> Adds //number// to each element of the list. Shortcut for a map() function.
-  * {{{ decrement(list, number) }}} -> Reverse of increment.
-  * {{{ scale(list, number) }}} -> Multiplies each element of //list// by //number//.
-  * {{{ scale_down(list, number) }}} -> Like scale, but divides the list elements instead of multiplying them.
-  * {{{ tween(list, list, percent) }}} -> Calculates, for each element of the two //list//s, the number //percent// between them. Percentages closer to 0 mean the resulting list's values will be closer to those in the second //list//.
+
+**{{{debug}}}:**
+
+//Note: This library is disabled by default.//
+  * {{{ xywh(x,y,w,h) }}}: Returns a command to draw a debug rect on screen, enclosing the rectangle as defined by start x, start y, rectangle width, rectangle height.
+  * {{{ xywh(list) }}}: See above. Same args, but this time contained in a list {{{[x,y,w,h]}}}.
+  * {{{ xyxy(x1, y1, x2, y2) }}}: Returns a command to draw a debug rect on screen, enclosing the rectangle as defined by the points x1/y1 and x2/y2.
+  * {{{ xyxy(list) }}}: See above. Same args, but this time contained in a list {{{[x1,y1,x2,y2]}}}.
 
 
 **{{{math}}}:**
