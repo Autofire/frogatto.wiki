@@ -81,6 +81,7 @@ Note regarding 32/64-bit versions of e.g. libGLEW, libPNG, and other libraries b
 
 - final notes:
 The final contents of your "Header Search Paths" string will be:
+
 > .
 > ./dependency-headers
 > /Library/Frameworks/SDL.framework/Headers
