@@ -81,14 +81,14 @@ Note regarding 32/64-bit versions of e.g. libGLEW, libPNG, and other libraries b
 
 - final notes:
 The final contents of your "Header Search Paths" string will be:
-`.
-/Library/Frameworks/SDL.framework/Headers
-/Library/Frameworks/SDL_image.framework/Headers
-/Library/Frameworks/SDL_mixer.framework/Headers
-/Library/Frameworks/SDL_ttf.framework/Headers
-./boost/include
-./glew-1.6.0/include
-./dependency-headers/glm`
+> .
+> ./dependency-headers
+> /Library/Frameworks/SDL.framework/Headers
+> /Library/Frameworks/SDL_image.framework/Headers
+> /Library/Frameworks/SDL_mixer.framework/Headers
+> /Library/Frameworks/SDL_ttf.framework/Headers
+> ./boost/include
+> ./glew-1.6.0/include
 
 XCode should automatically populate the item next to that, named "Library Search Paths", when you drag in the libs.
 
