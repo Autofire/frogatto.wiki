@@ -26,3 +26,4 @@ This wiki provides documentation for the Git version of Frogatto. (Documentation
 |[[Object Properties]]|The many values an object has.|
 |[[Level Variables|level]]|Values in the level variable.|
 |[[FFL Classes]]|How classes work in FFL.|
+|[[http://www.frogatto.com/forum/index.php?topic=533.0|FFL Type System]]|How variable types work in FFL.|
