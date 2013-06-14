@@ -67,6 +67,11 @@ You'll now have a boost folder with `include` and `lib` inside it.  Inside lib, 
 The header search path for boost will be that `include` folder:  `./boost/include`
 
 
+To build boost with clang, the i386 and x86_64 binaries need to be built separately.
+`./b2 toolset=clang cxxflags="-std=c++11 -stdlib=libc++ -arch i386" linkflags="-stdlib=libc++ -arch i386" --with-filesystem --with-regex --with-system --with-iostreams architecture=x86 install`
+`./b2 toolset=clang cxxflags="-std=c++11 -stdlib=libc++" linkflags="-stdlib=libc++" --with-filesystem --with-regex --with-system --with-iostreams architecture=x86 install`
+
+
 ### libGLEW.1.6.0.dylib
 Acquire the source for this from http://glew.sourceforge.net/
 You will need to build this yourself.  The source will come in a zip/tgz file, once unpacked I suggest putting the upacked folder in the same folder, named "glew-1.6.0", into the same folder as your project file.  Building this is just a matter of opening a terminal, changing the working dir to that "glew-1.6.0" folder, and running the command "make", but with one gotcha:  two files in the package ("Makefile" and "config/config.guess") have windows-style line endings, which break their ability to run on a mac/unix system.  These need to have their line endings changed to "unix" style; a one-line command to swap this is:
