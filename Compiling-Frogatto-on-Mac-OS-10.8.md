@@ -71,6 +71,10 @@ To build boost with clang, the i386 and x86_64 binaries need to be built separat
 `./b2 toolset=clang cxxflags="-std=c++11 -stdlib=libc++ -arch i386" linkflags="-stdlib=libc++ -arch i386" --with-filesystem --with-regex --with-system --with-iostreams architecture=x86 install`
 `./b2 toolset=clang cxxflags="-std=c++11 -stdlib=libc++ -arch x86_64" linkflags="-stdlib=libc++ -arch x86_64" --with-filesystem --with-regex --with-system --with-iostreams architecture=x86 install`
 
+Refs:
+https://trac.lvk.cs.msu.su/boost.build/ticket/230
+http://stackoverflow.com/questions/8486077/how-to-compile-link-boost-with-clang-libc
+http://stackoverflow.com/questions/2887707/how-to-build-boost-with-c0x-support
 
 ### libGLEW.1.6.0.dylib
 Acquire the source for this from http://glew.sourceforge.net/
