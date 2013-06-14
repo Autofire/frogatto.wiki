@@ -69,7 +69,7 @@ The header search path for boost will be that `include` folder:  `./boost/includ
 
 To build boost with clang, the i386 and x86_64 binaries need to be built separately.
 `./b2 toolset=clang cxxflags="-std=c++11 -stdlib=libc++ -arch i386" linkflags="-stdlib=libc++ -arch i386" --with-filesystem --with-regex --with-system --with-iostreams architecture=x86 install`
-`./b2 toolset=clang cxxflags="-std=c++11 -stdlib=libc++" linkflags="-stdlib=libc++" --with-filesystem --with-regex --with-system --with-iostreams architecture=x86 install`
+`./b2 toolset=clang cxxflags="-std=c++11 -stdlib=libc++ -arch x86_64" linkflags="-stdlib=libc++ -arch x86_64" --with-filesystem --with-regex --with-system --with-iostreams architecture=x86 install`
 
 
 ### libGLEW.1.6.0.dylib
