@@ -76,7 +76,7 @@ Note that the @base object itself is not considered a 'real' object and is remov
 
 To specify defaults for a FSON object, we can derive it from another object.
 
-`["@derive": "@include data/level/cube-trains/header-info.cfg",]`
+`{"@derive": "@include data/level/cube-trains/header-info.cfg"}`
 
 This line makes the file which it is in have the attributes of the @included file. Both files must be valid objects.
 
