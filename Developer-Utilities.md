@@ -14,7 +14,9 @@ Example: doubling all objects' hitpoints:
 
 Example: moving every 'lever' object 18 pixels up, and 6 pixels to the left:
 
-`./game --utility=query modules/frogatto/data/level/ "map(filter(doc.character, value.type = 'lever'), [add(value.y, -18), add(value.x, -6)])"`
+```
+./game --utility=query modules/frogatto/data/level/ "map(filter(doc.character, value.type = 'lever'), [add(value.y, -18), add(value.x, -6)])"
+```
 
 The visit_objects() function is very useful in some cases. It returns a list of all {} objects within a node. e.g. if one wanted to find the values of all image: attributes found within objects, one might simply do this:
 
