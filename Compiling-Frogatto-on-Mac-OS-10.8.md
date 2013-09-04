@@ -122,3 +122,5 @@ To fix these, you'll need to use a few tools;
 "install_name_tool -id path currentfile" can be used to change the individual path for the dylib itself.  Naturally there is only one.  You will want to change this, for each of our four dylibs, to point to the Frameworks folder inside the app bundle we'll create.  With "original_file_name" being replaced by each library's name, the path to change these to is "@executable_path/../Frameworks/original_file_name.dylib"
 
 For example, one of the commands I ran, after cding into the same folder as my dylibs, was:  install_name_tool -id "@executable_path/../Frameworks/libboost_iostreams.dylib" libboost_iostreams.dylib
+
+(some notes on paths I need to read up on: http://code.google.com/p/sidelight/wiki/RpathSaver http://www.mikeash.com/pyblog/friday-qa-2009-11-06-linking-and-install-names.html http://www.dribin.org/dave/blog/archives/2009/11/15/rpath/ )
