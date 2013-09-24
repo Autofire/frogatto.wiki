@@ -82,3 +82,37 @@ A lambda function which subtracts one could be written as {{{ def(x) x-1 }}}. Th
       recursive: my_index(ls[1:], item, n+1)  #recursive case: no match -- search next item#
 
 }}}
+
+= Derivative Data Types = 
+These data types were found in the source code. They are mostly maps.
+{{{
+david@ubuntu:~/anura$ grep DECLARE_CALLABLE src/*.hpp
+src/bar_widget.hpp:     DECLARE_CALLABLE(bar_widget);
+src/button.hpp: DECLARE_CALLABLE(button);
+src/camera.hpp: DECLARE_CALLABLE(camera_callable);
+src/color_picker.hpp:           DECLARE_CALLABLE(color_picker);
+src/custom_object_widget.hpp:           DECLARE_CALLABLE(custom_object_widget);
+src/data_blob.hpp:      DECLARE_CALLABLE(data_blob);
+src/dialog.hpp:DECLARE_CALLABLE(dialog);
+src/draw_primitive.hpp: DECLARE_CALLABLE(draw_primitive);
+src/formula_callable_definition.hpp:#define DECLARE_CALLABLE(classname) \
+src/grid_widget.hpp:    DECLARE_CALLABLE(grid);
+src/isochunk.hpp:               DECLARE_CALLABLE(chunk);
+src/isoworld.hpp:               DECLARE_CALLABLE(logical_world);
+src/isoworld.hpp:               DECLARE_CALLABLE(world);
+src/label.hpp:  DECLARE_CALLABLE(label);
+src/layout_widget.hpp:          DECLARE_CALLABLE(layout_widget);
+src/level.hpp:  DECLARE_CALLABLE(level);
+src/lighting.hpp:               DECLARE_CALLABLE(sunlight);
+src/lighting.hpp:               DECLARE_CALLABLE(lighting);
+src/pathfinding.hpp:    DECLARE_CALLABLE(directed_graph);
+src/pathfinding.hpp:    DECLARE_CALLABLE(weighted_directed_graph);
+src/shaders.hpp:        DECLARE_CALLABLE(program)
+src/shaders.hpp:        DECLARE_CALLABLE(shader_program)
+src/skybox.hpp:         DECLARE_CALLABLE(skybox);
+src/text_editor_widget.hpp:     DECLARE_CALLABLE(text_editor_widget);
+src/view3d_widget.hpp:          DECLARE_CALLABLE(view3d_widget);
+src/voxel_model.hpp:    DECLARE_CALLABLE(voxel_model);
+src/voxel_object.hpp:   DECLARE_CALLABLE(voxel_object);
+src/widget.hpp:DECLARE_CALLABLE(widget);
+}}}
