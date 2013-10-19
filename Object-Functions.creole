@@ -71,7 +71,6 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ get_all_files_under_dir(path) }}}: Returns a list of all the files in and under the given directory
   * {{{ get_clipboard_text() }}}: Get whatever's been copied to the clipboard. See also set_clipboard_text().
   * {{{ get_document(string filename) }}}: return reference to the given JSON document
-  * {{{ get_document(string filename) }}}: return reference to the given JSON document
   * {{{ get_files_in_dir(path) }}}: Returns a list of the files in the given directory
   * {{{ get_mid(object) }}}: Returns the midpoint of {{{object}}} as a list.
   * {{{ get_object(level, string label) -> object }}}: returns the object that is present in the given level that has the given label
