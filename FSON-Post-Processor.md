@@ -111,3 +111,6 @@ The macro call will be evaluated and you'll end up with an object like this:
 `{ area: [10, 16, 32, 32], velocity_x: 100, velocity_y: 200 }`
 
 Macros are designed to allow avoidance of highly repetitive FSON code by repeating similar objects easily.
+
+##See Also
+If you want to include a value from a file in FFL, refer to the get_document('path/to/file') function as documented in [[Object-Functions]].
