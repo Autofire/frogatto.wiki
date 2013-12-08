@@ -32,17 +32,17 @@ Note that an @include with one argument will always just take whatever is in tha
 
 ### Flatten
 
-A limitation of @include is that the file included must itself by a complete, legal FSON document. So suppose we had a list of entities like this:
+A limitation of @include is that the file included must itself be a complete, legal FSON document. So suppose we had several entities like this, where each of the entities are actually big complex objects:
 
 `[A, B, C, D, E]`
 
-Where each of the elements are actually big complex objects. We wanted to break them into files so file1.cfg contains A, B, C and file2.cfg contains D, E. This wouldn't be possible simply by going,
+We wanted to break them into files to make them more manageable, so we created two files; file1.cfg contains `A, B, C` and file2.cfg contains `D, E`. This wouldn't be possible simply by going,
 
 `["@include file1.cfg", "@include file2.cfg"]`
 
-Because file1.cfg would contain A, B, C which isn't a legal FSON document. However, we could make file1.cfg contain `[A, B, C]` -- a list, which is a legal FSON document -- and file2.cfg contain `[D, E]`, also a legal FSON document. However, when the @include expansion was completed we'd have a final document like this:
+Because file1.cfg would contain `A, B, C` which isn't a legal FSON document. However, we could make file1.cfg contain `[A, B, C]` -- a list, which is a legal FSON document -- and file2.cfg contain `[D, E]`, also a legal FSON document. However, when the @include expansion was completed we'd have a final document like this:
 
-`[[A, B, C], [D, E]]`
+`[ [A, B, C], [D, E] ]`
 
 Which is not what we want. Fortunately we can use the @flatten directive in a list to flatten out any contained lists. E.g.
 
