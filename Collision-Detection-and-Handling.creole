@@ -4,6 +4,8 @@ There are two collision systems used simultaneously in frogatto.  The first is t
 
 This first system has an additional property called "solid_dimensions".  An object may be in any number of named "dimensions", and it may exist in these dimensions "weakly" or "strongly".  Two objects will only collide with each other if they share at least one dimension, and at least one of them is in that dimension strongly.  This is useful in Frogatto, for instance, if you want to make it so the player can 'walk through' NPC's who are meant to be in the background, but they still collide with each other and the level.  You simply make the NPCs exist in some separate NPC dimension (this would be done by setting solid_dimensions="[npc]" in the object file for that NPC).
 
+This property is accessible from FFL as "solid_dimensions_in".
+
 ==="Object"/"Named Area" Collisions===
 
 The second is a less rigorous system using "named" areas inside an object's sprite area, which gets used to mark off certain areas for special behavior.  We use this right now to mark areas that are offensive (like the tip of a sphere), to mark which parts of a sprite's body are vulnerable to damage, and even to do other things like marking which parts of a sprite are valid for triggering speech, opening of doors, flipping of levers and such.
