@@ -58,6 +58,7 @@ These properties are available on all objects.
 |schedule_speed|i|w|steps|Controls how many frames to tween between each point set in x_schedule and y_schedule.|v|
 |shader|s|w|OpenGL shader|Specify an OpenGL shader to use. See [[this commit|https://github.com/frogatto/frogatto/commit/d9d130c2d4a579664acf9ede7b23cab14e48a04d]] for an example.|?|
 |slope_standing_on|i|r|degrees|The terrain slope the object is standing on, in degrees.||
+|solid_dimensions_in|l|rw|list of strs|An object can be in many "solid" dimensions. It collides with objects in similar dimensions. A ~ means it only listens on the plane, it does not project itself on the plain.|?|
 |solid_rect|l|w|px|The area of an object that is it's sacred own. No other object can occupy this spot.||
 |sound_volume|i|rw|percentage|How loud should the sound from this object be?||
 |springiness|i|rw|percentage|How high things bounce off the current object.||
