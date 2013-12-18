@@ -1,4 +1,4 @@
-{{{
+----
  ~ Coding Standards for FFL ~ 
       Condensed  Edition
 
@@ -34,4 +34,4 @@ Objects:
     3) Events should be organized in as logical an order as possible. This generally means putting events that lead to each other close to each other, and putting events that occur first earlier in the file.
     4) Animation definitions go after all event handlers. The proximity rule still applies here, so the 'on_anim_end' events go right before the animation definitions. Longer events go first, here, because the majority of the events are short and we want as much closeness to happen as possible.
     5) Sub-objects go after animations, because they are different objects and they shouldn't interrupt the definition of the parent object.
-}}}
+----
