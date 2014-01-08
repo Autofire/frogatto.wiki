@@ -1,11 +1,11 @@
 I (Sirp) recently had a discussion with Krista, that went something like this:
 
-me: So, let me ask you something, let's say you -- you, yourself -- had to develop a new game, and your family's livelihood development depended on it ... what language would you use to program all the game logic, all the object behavior in? If the game had to be right, and work reliably, and you develop it as quickly and conveniently as possible.
-her: Well, there are some choices, FFL, or Python, or C++, or Lua...
-me: Yes. And remember, you don't want the "cleanest" or most "elegant". You want the language that is going to get a game delivered that will put food on your table.
-her: I'd use C++
-me: Yeah. I'd use C++ too.
-me: But why? There are these higher level, more elegant languages that are meant to be better for rapid development. Why would we use C++?
+* me: So, let me ask you something, let's say you -- you, yourself -- had to develop a new game, and your family's livelihood development depended on it ... what language would you use to program all the game logic, all the object behavior in? If the game had to be right, and work reliably, and you develop it as quickly and conveniently as possible.
+* her: Well, there are some choices, FFL, or Python, or C++, or Lua...
+* me: Yes. And remember, you don't want the "cleanest" or most "elegant". You want the language that is going to get a game delivered that will put food on your table.
+* her: I'd use C++
+* me: Yeah. I'd use C++ too.
+* me: But why? There are these higher level, more elegant languages that are meant to be better for rapid development. Why would we use C++?
 
 We spent some time discussing things, and our basic conclusion was that FFL is roughly in the same 'bucket' as Python and Lua, and similar for productivity. For us though -- and do remember that Krista and I are seasoned developers -- C++ is just more efficient. Why? Largely because it's type safe, mature, and has well-established best practices.
 
