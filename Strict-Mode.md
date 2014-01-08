@@ -1,4 +1,4 @@
-I recently had a discussion with Krista, that went something like this:
+I (Sirp) recently had a discussion with Krista, that went something like this:
 
 me: So, let me ask you something, let's say you -- you, yourself -- had to develop a new game, and your family's livelihood development depended on it ... what language would you use to program all the game logic, all the object behavior in? If the game had to be right, and work reliably, and you develop it as quickly and conveniently as possible.
 her: Well, there are some choices, FFL, or Python, or C++, or Lua...
