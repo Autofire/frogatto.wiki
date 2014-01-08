@@ -136,7 +136,7 @@ In addition, it'll look up card.card_type.draw_id, see that it's an integer, and
 
 ***
 
-**A few goals**
+## **A few goals**
 
 Let's talk about what we want to achieve in some overhauls to FFL. When FFL runs, there three kinds of problems it can encounter:
 
@@ -183,7 +183,7 @@ Properties have been fundamentally overhauled to allow for any and all cases whe
 
 ***
 
-**Properties**
+## **Properties**
 
 To begin with, let's talk a little about what you could do with properties under the existing system. The biggest use of properties was to define complex calculations and especially functions. e.g.
 
@@ -353,6 +353,8 @@ The engine will check when the object is added that you did initialize the prope
 This covers most of the new features of properties. In my next post I'll cover the details of how FFL's new type system actually works.
 
 ***
+
+## **Types**
 
 The primary goal of FFL's type system is to ensure that every FFL expression has a definite type, that is known when the formula is parsed. By knowing the type of an expression, we know if the way it is being used is legal, and can report appropriate error messages.
 
@@ -616,3 +618,47 @@ As with tuples, map literals are inferred as specific maps, but will happily deg
 Note that get_document() will try to resolve [i]at compile time[/i] if you give it a constant string filename that's not in a user directory, giving you full access to the document structure and automatically reading the type as a specific map.
 
 Specific maps allow you to very easily create your own little types that you can put in types.cfg or an object's types section.
+
+***
+
+## **Interfaces**
+
+FFL supports a special type called an _interface_. An interface is used to implement [url=http://en.wikipedia.org/wiki/Duck_typing]Duck Typing[/url] in a type safe way.
+
+Let's suppose you wanted to write a generic function to find the _manhattan distance_ between two points. But what can be passed in as a 'point'? Interfaces allow you to say "you can pass in anything you want, as long as it has members x and y, both numeric". So, you define your function like this:
+
+`
+manhattan_distance: "def(interface {x: numeric, y: numeric} a, interface {x: numeric, y: numeric} b) -> numeric abs(a.x-b.x) + abs(a.y-b.y)"
+`
+
+Of course, this is very verbose. So it's likely that you'd want to define something in types.cfg or the types: { .. } section of the object you're editing:
+
+`
+// in types.cfg
+PointInterface: "interface { x: numeric, y: numeric }"
+
+// function definition
+manhattan_distance: "def(PointInterface a, PointInterface b) -> numeric abs(a.x-b.x) + abs(a.y-b.y)"
+`
+
+Now, anything that provides x and y as numeric types can be passed to our manhattan distance function. We could pass a map, a custom_object (since they have x and y attributes) or any other object that happens to have x and y.
+
+Note that it _must be known that the interface matches the passed in type at compile time_. This means that interfaces are unlikely to be usable in non-strict mode. They are designed for strict mode when we know all the types.
+
+The _only places_ you can use interfaces are as parameters to functions or with the :: operator. You can, for instance, write this:
+
+`
+where mypoint = PointInterface :: { x: 5, y: 8}  //Nice safe use of an interface
+`
+
+This will verify, at compile time, that the expression to the right of the :: matches the interface, and will convert it to this interface. Note that conversions to interfaces always take place at compile-time, never at run-time. If you write this:
+
+`
+where mypoint = PointInterface <- some_expression  //This is generally NOT a good idea.
+`
+
+Then some_expression must evaluate to something that **is** a PointInterface. An object that is convertible to a PointInterface isn't good enough. In general it's unlikely you want to do this. Only use interfaces as function arguments and with ::.
+
+If you don't understand the differences between :: and <- read about them above. Remember, :: is good and safe, while <- is high in fat, high in calories, and generally bad for you.
+
+Interfaces are designed to be an important part of FFL's support for type-safe generics. Unlike most of the rest of the type system presented so far, I haven't had much of a chance to use them in practice yet, so I hope they prove to be useful!
