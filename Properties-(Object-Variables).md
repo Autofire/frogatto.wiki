@@ -4,7 +4,9 @@ In Frogatto, properties hold the place of that variables and functions do in oth
 To make a variable, in the `properties: {}` tag in an object, we say:
 ```
 properties: {
-	basic_boolean: "true",
+	basic_boolean: {
+		default: true,
+	},
 }
 ```
 We can now use this variable in our event handlers:
@@ -13,14 +15,13 @@ on_create: "set(basic_boolean, not basic_boolean)"
 ```
 This example flips the initial value. This is what we call a "data-backed property", since it stores data between the times we access it. If we wanted to make basic_boolean unflippable, we could write it out as follows to keep people from changing it: 
 ```
-basic_boolean: {
-		type: "bool",
-		get: "true",
-		variable: false,
-}
+basic_boolean: true,
 ```
-
-All variables you will interact with in Frogatto are properties, but [[many are built in to the engine|Object-Properties]]. For example, setting x to 5 will not set x to 5, it will move the sprite position to be five pixels right of the level origin. When you query x again, it will derive x from the sprite position on the level, giving 5.
+It is more succinct to make a constant value than a variable one because most of the "variables" we use in Frogatto are actually constant in nature. Another way to define a constant would be:
+```
+random_choice: "2d6",
+```
+This would, each time we queried it, constantly return a random value between 2 and 12. The value would change each time, but we could never accidentally overwrite our random_choice with a static integer.
 
 ## Functions
 
@@ -41,11 +42,13 @@ properties: {
 ```
 `screen_size_with_padding` is a "function" that takes no args, so we can leave the def() stuff off. Return type is once again implied, just like in the first example on the page. Since it looks like a variable now, we can call it like a variable. For me, putting `screen_size_with_padding` in the console gives `[770, 570]`. (`level.camera_position` gave `[0,0,800,600]`.) If we want to type this, we can use a static cast like ```screen_size_with_padding: "[decimal] :: zip(level.camera_position[2:4], _padding, a-b*2)",```.
 
+All variables you will interact with in Frogatto are properties, but [[many are built in to the engine|Object-Properties]]. For example, setting x to 5 will not set x to 5, it will move the sprite position to be five pixels right of the level origin. When you query x again, it will derive x from the sprite position on the level, giving 5.
+
 ## Reference of Keys/Values 
 
 A property is private to the object if it is prefaced with an underscore, such as `_padding` is in the previous example.
 
-A property map can have the following keys. A sensible default for all these are implied by the previous single-string formats.
+A property map can have the following keys. A sensible default for all these are implied by the previous single-string formats, and it is rare that we have to break out these long-form definitions.
 * `type`: A pipe-delimited list of types. eg, `"string|null"`.
 * `default`: The initial value for the variable. Interpreted as ffl, so strings must be quoted like `"'standard'"`.
 * `editor_info`: A map containing the editor entry definition for the property. eg, `editor_info: {type: "boolean", value: "false",}`. An object exposing a property like this will need an editor_info entry, which looks like `editor_info: {category: 'for the drop-down menu', help: 'text to display on mouseover'}`. (This is generally placed before the `properties: {}` definition, after single-line variables are initialized. See the [[style guide|Style-Guide-for-2014]] for more on organization.)
