@@ -20,7 +20,7 @@ basic_boolean: {
 }
 ```
 
-All variables you will interact with in Frogatto are properties, but many are built in to the engine. For example, setting x to 5 will not set x to 5, it will move the sprite position to be five pixels right of the level origin. When you query x again, it will derive x from the sprite position on the level, giving 5.
+All variables you will interact with in Frogatto are properties, but [[many are built in to the engine|Object-Properties]]. For example, setting x to 5 will not set x to 5, it will move the sprite position to be five pixels right of the level origin. When you query x again, it will derive x from the sprite position on the level, giving 5.
 
 ## Functions
 
