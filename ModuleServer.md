@@ -2,15 +2,17 @@
 
 You can publish a module on the module server like this:
 
-`anura --utility=publish_module --server theargentlark.com --port 23455 --increment-version module_name`
+`anura --utility=publish_module --increment-version module_name`
 
 The --server and --port will default to our module server so you normally won't specify them. --increment-version will automatically increment the least significant number of the version in the module's module.cfg before uploading. If the module server has the same or newer version already it will refuse to update the module on the server.
 
 ### Install a module from the server
 
-`anura --utility=install_module --server theargentlark.com --port 23455 [--force]` module_name`
+`anura --utility=install_module [--force]` module_name`
 
 Will connect to the module server and install the named module in your user directory. It will check the version you already have installed against the version on the server and only install it if the version on the server is newer. It will also send md5sums of any files you have locally and the server will only send files that have changed. Using the optional --force parameter will elide these optimizations and always install the module downloading all files from the server.
+
+You can use the arguments --server and --port to configure the server that these commands connect to. The default is to connect to our argent lark server.
 
 ### Run the server
 
