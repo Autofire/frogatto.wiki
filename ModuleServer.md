@@ -14,6 +14,10 @@ Will connect to the module server and install the named module in your user dire
 
 You can use the arguments --server and --port to configure the server that these commands connect to. The default is to connect to our argent lark server.
 
+### Auto-update a module
+
+If you have a module on the client you can use the parameter --auto-update-module=XXX to have the module automatically check for updates whenever Anura is started with that module. XXX is the timeout, given in milliseconds. Note that you can put this parameter in the module's module.cfg or in master-config.cfg to ensure users always stay up to date. This will cause a (usually very small) delay at startup that reports status on the console but doesn't have any GUI.
+
 ### Run the server
 
 The module server can be run using the module_server utility:
