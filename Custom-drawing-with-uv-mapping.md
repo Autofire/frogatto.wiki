@@ -1,5 +1,7 @@
 UV mapping is the process of mapping co-ordinates in texture space (the uv co-ordinates) to co-ordinates in screen space (the xy co-ordinates).
 
+Debugging node: It's recommended to try the commands on this page and use the command line flag --debug-custom-draw which will illustrate to you what's going on under the covers.
+
 Usually in a sprite-based game you want this to be a direct, 1:1 mapping. So this is what Anura provides by default. However, you can choose to map things differently by accessing the custom object parameters, xy_array, uv_array, and the shortcut, uv_segments.
 
 Here's an example:
