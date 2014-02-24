@@ -188,6 +188,7 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ transform(list, ffl) }}}: Deprecated in favour of map().  Each element of list has the ffl executed on it. This executed FFL is returned in a new list. The list element is accessed via {{{v}}}, and the iteration is accessed by {{{i}}}. Example: {{{transform(['a','b','c'], v+i)}}} produces {{{['a0', 'b1', 'c2']}}}.
   * {{{ transient_speech_dialog(...) }}}: schedules a sequence of speech dialogs to be shown. Arguments may include a list of strings, which contain text. An integer which sets the duration of the dialog. An object which sets the speaker.
   * {{{ translate(str) }}}: returns the translated version of the given string
+  * {{{ unique(list) }}}: Returns a (sorted) list without duplicates.
   * {{{ unzip(list of lists) -> list of lists }}}: Converts {{{[[1,4],[2,5],[3,6]]}}} -> {{{[[1,2,3],[4,5,6]]}}}
   * {{{ values(map) -> list }}}: gives the values for a map
   * {{{ wave(int) -> int }}}: a wave with a period of 1000 and height of 1000
