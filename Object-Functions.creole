@@ -182,7 +182,7 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ text(string text, (optional)string font='default', (optional)int size=2, (optional)bool centered=false) }}}: adds text for the current object
   * {{{ textv(object, text_map, ...) }}}: Adds text objects to the object.  object format: {text:<string>, align: "left|right|center", size:<n>, rect:[x,y,w,h]}
   * {{{ tile_to_pixel_coords(x, y, (opt)string) -> [x,y] }}}: Gets the center pixel co-ordinates of a given tile co-ordinate. String can be effect the co-ordinates returned. "bounding" -> {{{[x,y,w,h]}}} Bounding rect of the tile. "center" -> {{{[x,y]}}} center co-ordinates of the tile(default)"hex" -> {{{[[x0,y0],[x1,y1],[x2,y2],[x3,y3],[x4,y4],[x5,y5]]}}} Co-ordinates of points around outside of the tile.
-  * {{{ tiles_at(x, y) }}}: gives a list of the tiles at the given x, y position
+  * {{{ tiles_at(x, y) }}} -> [tile_object]: Gives a list of the tiles at the given x, y position. A tile_object has id, info, damage, friction, traction.
   * {{{ time() -> timestamp }}}: returns the current real time
   * {{{ title(string text, int duration=50) }}}: shows level title text on the screen for duration cycles
   * {{{ transform(list, ffl) }}}: Deprecated in favour of map().  Each element of list has the ffl executed on it. This executed FFL is returned in a new list. The list element is accessed via {{{v}}}, and the iteration is accessed by {{{i}}}. Example: {{{transform(['a','b','c'], v+i)}}} produces {{{['a0', 'b1', 'c2']}}}.
