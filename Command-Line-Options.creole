@@ -1,5 +1,3 @@
-= Command Line Options
-
 == User Options
 
   * **--config-path="PATH"** - Sets the path to the user configuration area.
