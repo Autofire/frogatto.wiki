@@ -20,6 +20,8 @@
 
   * **--native** - Sets game resolution to the native resolution of the screen, with one game pixel corresponding to one screen pixel, instead of the default double-sized mode where one game pixel is enlarged to a 2x2 square of 4 pixels. This should be set after the window dimensions are set; without setting them, this defaults to the normal 800x600 screen.
 
+  * **--reload-modified-objects** - Reload .cfg files that have changed, regardless of if you are in the editor or not. (Note that some cfgs, like classes, are instantiated and won't reload like you expect.)
+
   * **--resizable, --no-resizable** - Allows/disallows to resize the game window.
 
   * **--scale** - turns on a special pixel-art interpolation algorithm (custom, loosely based on 2xSaI) to upscale the game to 2x the size, rather than using the blocky nearest-neighbor interpolation the game currently defaults to.  Currently has some visual issues with text and transparent edges; we want to fix the algorithm to categorically solve them, rather than altering content to work around them.
