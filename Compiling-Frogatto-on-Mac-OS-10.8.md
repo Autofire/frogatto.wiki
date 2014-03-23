@@ -108,8 +108,9 @@ http://glm.g-truc.net/  OpenGL Mathematics (GLM) is a header only C++ mathematic
 
 ## Packaging Libraries and Frameworks
 - Because macs store opengl in a different place than standard unix systems, one quick-and-dirty hack needs to be done to allow us to still use the #include "GL/gl.h" which is standard on other systems.  Inside the same folder as the project file, make a symlink named GL which points to the header folder inside the apple-provided OpenGL.framework.  This can be done with the following command, assuming you cd into the same folder as your project file, first:
-ln -s /System/Library/Frameworks/OpenGL.framework/Versions/A/Headers GL
-
+`ln -s /System/Library/Frameworks/OpenGL.framework/Versions/A/Headers GL`
+On 10.9 or later:
+`ln -s /Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.9.sdk/System/Library/Frameworks/OpenGL.framework/Versions/A/Headers/ GL`
 - Mac applications are expected to include, inside the app bundle, any frameworks which aren't part of the standard OS distribution.  This is very different from software distribution on linux, such as apt-get.  Thus, we'll need to have our boost, glew, and SDL libraries/frameworks copied into our app bundle.  XCode needs to be told that we want these copied in during our building of the program.  Click on the "Frogatto" project icon at the top of XCode's left sidebar to get at the project settings, and inside the "Frogatto" target, you'll see a tab labeled "Build Phases".  You'll need to add a new build phase of the type "Copy Files".  Into this, you want to drag all of our SDL, boost, and GLEW dylibs/frameworks from the sidebar.
 
 - The dylib frameworks we've built include a path listing inside them, which tell the linker where the program is supposed to look for the dylib, once the program is built .  Even though XCode can find these files just fine, and even knows where the final destination of them inside the packaged app is, this is a case where "the right hand knows not what the left hand does"; this knowledge is not passed on into the packaged app, and without doing this, the app will have the linked files inside it, but won't be able to find them.
