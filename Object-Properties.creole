@@ -50,6 +50,7 @@ These properties are available on all objects.
 |midpoint_x|i|rw|pixels|The horizontal component of the centre of the object, in global coordinates.||
 |midpoint_y|i|rw|pixels|The vertical component of the centre of the object, in global coordinates.||
 |near_cliff_edge|s|r|t/f|Is the object near a cliff edge?||
+|paused|b|rw||Is the object paused? A paused object doesn't respond to events fired at it.|
 |solid_mid_x|i|rw|pixels|Object midpoint, based on solidity data.||
 |solid_mid_y|i|rw|pixels|See solid_mid_x.||
 |red|i|rw|0-255|How strongly the red color channel (of RGB) is drawn for the object.||
