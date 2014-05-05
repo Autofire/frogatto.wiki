@@ -39,6 +39,18 @@ Some of the files need special settings changed for them.  At the top of the fil
 ## Acquiring Libraries/Frameworks and Setting Header Paths
 XCode needs two things for our libraries; it needs the libraries themselves, which are in machine-code form (ending in .dylib, .a, or .framework); we tell XCode about these by dragging them into the project.  It also needs header files, which describe what code is available in said frameworks; we tell XCode about these by supplying a "path" for each set, in the "build settings" (this will be a single line of text, with spaces separating each item.  I will describe this for each item, and give a final result which might need amendments based on where you put your headers).  Because the machine code for these libraries will likely be built by you, to be in the architectures you want, it's probably convenient for you to have both the source and built products of these inside the same folder as your project file.
 
+Here's a quick list of the libraries we need:
+* OpenGL.framework
+* SDL.framework
+* SDL_mixer.framework
+* SDL_ttf.framework
+* SDL_image.framework
+* libboost_regex.dylib
+* libboost_iostreams.dylib
+* libboost_system.dylib
+* libboost_filesystem.dylib
+* libGLEW.1.6.0.dylib
+* GLM (OpenGL Mathematics)
 
 ### OpenGL.framework
 This file is already on your mac.  Find it in `/System/Library/Frameworks`, and drag it into your file-browser sidebar in XCode, under Frameworks.  You may wish to group it with AppKit, CoreData, and Foundation, and separate them from the non-apple frameworks;  this can be done by selecting several items, and using the right-click menu item "New Group from Selection".
