@@ -136,4 +136,25 @@ To fix these, you'll need to use a few tools;
 
 For example, one of the commands I ran, after cding into the same folder as my dylibs, was:  install_name_tool -id "@executable_path/../Frameworks/libboost_iostreams.dylib" libboost_iostreams.dylib
 
+#Custom SDL_Image#
+Anura uses palette-shifting which is keyed on exact RGB values - this is used to recycle art inside the game by displaying it in very different color schemes as you progress through levels.  This runs into a nasty snag with versions of SDL >1.2.14 (including both 1.2.15, and 2.x), because those on macs have started using the built-in ImageIO library as their backend to read PNG images, and nastily, this causes all images in the game to be gamma-shifted (this is going through ICC/Colorsync correction, really).
+
+To solve this, we're [apparently able to build our own copy of SDL_Image](https://forums.libsdl.org/viewtopic.php?p=42442#42442), flagged with `-DSDL_IMAGE_USE_COMMON_BACKEND`, which will avoid doing this colorshifting.  To do this, we download SDL_Image's source code via `hg clone http://hg.libsdl.org/SDL_image/` which will give us a directory containing, amongst other things, an XCode file which can build a viable replacement `SDL2_Image.framework` which we can replace the official prepackaged one with.
+
+To do this, however, we need copies of three ingredient libraries it depends on: `libpng`, `libtiff`, and `libjpeg` (with libtiff depending on libjpeg).  To get these, we use [homebrew](http://brew.sh/) to automate downloading the source code, and building dylib files.  Be warned that we want a specific set of options for these, though, or we'll end up building dylibs which are hilariously incompatible and not suitable for distribution.  We need the option `--universal` to ensure the libraries are both 32 and 64-bit; we also need `--build-bottle` to ensure that they do not use special processor operations only available on newer intel chips (basically when you build without these options, it tends to use special vector instructions or so-forth that simply won't run on older machines - if you try to deploy with these, it will run fine on your own machine, but when copied to someone else's machine, the game will die with an error like `EXEC_BAD_INSTRUCTION (SIGILL)`).
+
+The process for making one of these goes like this:
+1. run `brew install --build-bottle --universal libpng`
+2. This will install files at e.g. `/usr/local/Cellar/libpng/1.6.10`  One of these will be the `libpng16.16.dylib` that we want.
+3. Copy this into the SDL_Image XCode project's Frameworks folder in the finder.
+4. chmod 777 this file, since its default ownership is to some special user/group related to homebrew
+5. Fix the install paths on this file by first inspecting it via `otool -L ./libpng16.16.dylib`, and then...
+6. Change the `id` linker path via:  `install_name_tool -id "@rpath/../Frameworks/libpng16.16.dylib" libpng16.16.dylib`
+
+There are a few special notes here:
+* the homebrew names of these recipes are: `libpng` `jpeg` and `libtiff`.
+* Since libjpeg relies on libtiff, you'll need to build jpeg first.
+* Since libjpeg relies on libtiff, you'll also need to correct its relative path using install_name_tool
+
+#Addendum#
 (some notes on paths I need to read up on: http://code.google.com/p/sidelight/wiki/RpathSaver http://www.mikeash.com/pyblog/friday-qa-2009-11-06-linking-and-install-names.html http://www.dribin.org/dave/blog/archives/2009/11/15/rpath/ )
