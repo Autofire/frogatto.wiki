@@ -144,17 +144,20 @@ To solve this, we're [apparently able to build our own copy of SDL_Image](https:
 To do this, however, we need copies of three ingredient libraries it depends on: `libpng`, `libtiff`, and `libjpeg` (with libtiff depending on libjpeg).  To get these, we use [homebrew](http://brew.sh/) to automate downloading the source code, and building dylib files.  Be warned that we want a specific set of options for these, though, or we'll end up building dylibs which are hilariously incompatible and not suitable for distribution.  We need the option `--universal` to ensure the libraries are both 32 and 64-bit; we also need `--build-bottle` to ensure that they do not use special processor operations only available on newer intel chips (basically when you build without these options, it tends to use special vector instructions or so-forth that simply won't run on older machines - if you try to deploy with these, it will run fine on your own machine, but when copied to someone else's machine, the game will die with an error like `EXEC_BAD_INSTRUCTION (SIGILL)`).
 
 The process for making one of these goes like this:
+
 1. run `brew install --build-bottle --universal libpng`
-2. This will install files at e.g. `/usr/local/Cellar/libpng/1.6.10`  One of these will be the `libpng16.16.dylib` that we want.
-3. Copy this into the SDL_Image XCode project's Frameworks folder in the finder.
-4. chmod 777 this file, since its default ownership is to some special user/group related to homebrew
-5. Fix the install paths on this file by first inspecting it via `otool -L ./libpng16.16.dylib`, and then...
-6. Change the `id` linker path via:  `install_name_tool -id "@rpath/../Frameworks/libpng16.16.dylib" libpng16.16.dylib`
+1. This will install files at e.g. `/usr/local/Cellar/libpng/1.6.10`  One of these will be the `libpng16.16.dylib` that we want.
+1. Copy this into the SDL_Image XCode project's Frameworks folder in the finder.
+1. chmod 777 this file, since its default ownership is to some special user/group related to homebrew
+1. Fix the install paths on this file by first inspecting it via `otool -L ./libpng16.16.dylib`, and then...
+1. Change the `id` linker path via:  `install_name_tool -id "@rpath/../Frameworks/libpng16.16.dylib" libpng16.16.dylib`
+1. TODO document the XCode project file changes necessary.
 
 There are a few special notes here:
 * the homebrew names of these recipes are: `libpng` `jpeg` and `libtiff`.
 * Since libjpeg relies on libtiff, you'll need to build jpeg first.
-* Since libjpeg relies on libtiff, you'll also need to correct its relative path using install_name_tool
+* Since libjpeg relies on libtiff, you'll also need to correct its relative path using `install_name_tool -change "/usr/local/lib/libjpeg.8.dylib" "@rpath/../Frameworks/libjpeg.8.dylib" libtiff.5.dylib`
+* e.g. `brew uninstall libpng` is a good way to delete a homebrew library which you need to rebuild with different options.  It does not clear homebrew's recipe cache of the source code, though.
 
 #Addendum#
 (some notes on paths I need to read up on: http://code.google.com/p/sidelight/wiki/RpathSaver http://www.mikeash.com/pyblog/friday-qa-2009-11-06-linking-and-install-names.html http://www.dribin.org/dave/blog/archives/2009/11/15/rpath/ )
