@@ -76,6 +76,8 @@
 
   * **--level-path="path"** - Sets the folder to look for levels in. Useful for mod writers.
 
+  * **--reload-modified-objects** - Watches object files for edits (from an external editor), and immediately reloads them upon being altered.
+
 == Experimental MP Options ==
 Frogatto has a functional but unfinished multiplayer system; these set options 
   * **--host** - Sets the game server host address.
