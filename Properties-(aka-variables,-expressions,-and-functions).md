@@ -1,0 +1,60 @@
+One of the first things any seasoned programmer coming to this engine likely wonders is "How do I store stuff in memory?"  In anura, you do this one way:  using *mutable properties*.  Properties are a cornerstone feature of anura which handle almost everything related to custom logic; not just variables, but almost all functions, expressions, and control flow in a custom game you'd write using the engine.  In this document, we're going to gloss over almost all the uses of properties, and focus chiefly on how to create mutable ones you can store data in.
+
+**Anura is built around an idea called *functional programming*, so you're strongly encouraged whenever possible to leave things immutable.**  If you have a complex value that's built up from multiple steps (say, like calculating character damage after reductions from armor and damage type), the established practice in many languages like javascript, is to store the results of each step in a variable and to pass this variable into the next phase of calculation.  Because we make it really easy to write anonymous (aka 'lambda') functions, and because we've made them very, very fast (via caching, lazy evaluation, etc), it's generally a better idea in anura to make these "partial calculations" be functions rather than storing each and every one in a variable.  This tends to eliminate whole categories of bugs that can happen from state; be they off-by-one errors, or control-flow problems where state that's supposed to get updated step-by-step ends up with bad data if control flow is entered at a new point when someone hacks in a new feature.  Our functions don't have side effects, so once you get their calculations correct, they'll always give you the correct answer; you won't get screwed over by a global variable secretly being updated by some other code you either forgot about, or didn't write, yourself, etc.
+
+That said, anura's a very pragmatic design, and sometimes just storing a variable is the easiest, and least error-prone solution to a problem.  We make it very easy to do.
+
+I recommend trying most of these commands out in the debug console; you can access this by pressing "control+d" as the game is running.  Any of these have to run "in the context of an object", which means that if you run a command to 'set a variable', it's going to set one in a *particular* object - it can't set one in a non-existent 'hypothetical/virtual' object; it has to have a real one on-hand to work on.  When you open up the debug console, it starts out with the player selected as the current context - you can change contexts by clicking on an object visible on-screen.  If you want to move to the next conceptual step, and write these directly inside an object's code, as it would be used in the game, they'd need to be inside the code that gets triggered when an object receives an event; there are events that happen when an object is first loaded, and there are events that get fired periodically - but these are all beyond the scope of this tutorial; you can read more about them in our events tutorial, but for now, just try running these in the debug console.
+
+
+
+### Reading Properties
+To read a property, whether it's a builtin like `hitpoints`, or a user-defined variable like, say `attack_countdown` (something I just made up), to read the value, all you do is just type it directly.  For example, if I were to use hitpoints in a `process` event, which is the event that runs every "frame" of the game (and in this case, I am just printing the value of hitpoints out as text), I'd do something like:
+`debug(hitpoints)`
+
+To do that with a user-created one like `attack_countdown`, I can do the exact same thing:
+`debug(hitpoints)`
+
+If a value happens to be an object (which has sub-values of its own), these can be accessed through dot-syntax:
+`debug(level.player.hitpoints)`
+
+The same applies to "dictionary/map" objects like `stored_position: {x: 200, y: 300}`, which could be looked into via:
+`debug(stored_position.x)`
+
+
+
+### Writing Properties
+Unlike many languages that use `=` as an assignment operator, often causing minor gaffes when `==` (the equivalence operator) is intended, we've cut the gordian knot by having a set(var, value) function instead.  It's 4 extra characters, but the deliberation means that particular headache won't ever bite you.  There's no `==` operator in frogatto; `=` tests equivalence instead.
+
+To set a variable you do something like:
+`set(hitpoints, 2)`
+
+The same applies for more complex values:
+`set(target_position, {x: 20, y: -30})`
+
+
+
+### Defining Properties
+In anura, you can't make up variables on the fly; anything read or written to must be given a name ahead of time, to prevent typo bugs where you'd end up reading/writing to the wrong variable.  Whilst reading and writing properties is pretty simple, defining them has a lot more to it, and whilst we've worked hard to "make the simple things easy, and the complex things possible", the subject has a deal of depth to it, and the rest of this document covers that.
+
+Properties in anura are stored at the level/scope of individual objects.  An object can (and almost always does) have an FSON object at top level hierarchy called `properties: {}`.  Within this are all the user-defined properties - there are also builtins, like position (`x` and `y`), or `hitpoints`; these don't get specified in the properties block, but reading and writing them works exactly the same way.  For these, you'll need to actually be cooking up your own custom object type, rather than using the debug console.  You can edit the definitions for these inside data/objects, and you can duplicate an existing object to get a good sandbox to work in (remember to change the id of the new object to something different from the previous one, and remember to make the id match the new filename).  There are many, very simple examples to choose from which are less than 20 lines long; there are other multi-thousand-line files like the code for frogatto_playable.  At the time of this reading, I suggest looking at something like: ``.
+
+The most common thing you will do is declaring immutable properties; to do these, surround the property with double-quotes, and it will be treated as an expression.  To use this to create, respectively, an integer, a decimal, a string, an array, a map/dict, and a function, you can do as follows:
+`properties: {
+	my_value: "2",
+	my_decimal: "2.1"
+	my_string: "'foo bar baz'",
+	my_array: "['welcome','to','anura']",
+	my_map: "{ thing_one: 23, thing_two: 52 }",
+	my_func: "def(val) -> int val*2",
+},`
+
+To make it mutable, there's a built-in shorthand where you just leave off the double-quotes; the engine will infer the type of the provided value, and all of the other more interesting tools available to properties (like constructors, getters/setters, etc) will be left as their defaults or be left unused.  However, I recommend avoiding this, because it's syntactically too easy to make things mutable, and it also locks you out of using the aforementioned property features.
+`properties: {
+	my_value: 2,
+},`
+
+The recommended way to make it mutable is to do the following; the property is declared as a map, where you can drop in which settings you need, with whatever ones you leave off acting as defaults.  There aren't any mandatory settings, though there are mandatory 'facts' that have to be provided to the engine one way or another - for example a property must have some value when the object is loaded (the engine will check for all of these requirements at load-time, rather than runtime, to catch these errors early).
+`properties: {
+	my_value: { type: "int", default: 2 },
+},`
