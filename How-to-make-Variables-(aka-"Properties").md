@@ -75,3 +75,73 @@ properties: {
 	my_value: { type: "int", default: 2 },
 },
 ```
+
+##### Property Data Types:
+All properties in frogatto resolve to a "type"; even functions that merely 'do something' resolve to a `commands` type.  Which types are available have [their own article dedicated to the subject](Data-Types), but in this article I'll cover how to use them inside properties.  For starters, you can declare that a variable is of a certain type.  It's done differently for mutable types versus static expressions:
+```
+properties: {
+	value_one: { type: "int", default: 0 },
+	value_two: "int :: 2",
+}
+```
+
+Why bother?  The advantage is that later on in writing your code, the engine will automatically catch cases where you're not actually doing what you had intended.  Most importantly, it catches cases where the code would otherwise just fail silently and do nothing - often well after the initial code was written.  For example, let's presume we're making some attack object that targets an enemy (perhaps a homing attack missile coming from the player):
+```
+properties: {
+	target: { type: "string", default: "hypothetical_monster_name" },
+	target_loc: { type: "[int]", default: [0,0] },
+},
+```
+
+It's quite easy to accidentally mis-recall that "target" is the name of the object.  There's a function in anura to look up an object by name, and if it fails to find one, it returns nothing.  If we made a mistake like:  `set(target, [1,2])`, it slips past the usual 'smell test' of natural-language code reading; it seems like a very reasonable thing to set a point target to a set of integers.  The problem is that ... *this is a string*.  The hypothetical type-unsafe engine would auto-cast this to something like '[1,2]'.  When our target-seeking code attempted to do its thing, it'd run something like `set(target_lock, [get_object(target).x, get_object(target).y])`.  The result would be something like `[null,null]` - get_object would look for something named '[1,2]', and finding no such object, would just return null.  The code would do nothing.  If this was all this object ever did, that would be easy to immediately find and test.  But if this had other behavior, and only activated this homing behavior part of the time, this mistake could easily go unnoticed long after this code was touched.  You'd launch the game a few weeks later, try out the homing-attack that you'd had working earlier (before, say, you changed the target-acquisition logic - perhaps to make it home in on the original target it locked to rather than always homing in on the nearest enemy), and all of a sudden it doesn't work now.  And you don't know when or where it broke.
+
+Instead, anura will immediately notice you're trying to assign something to a container that can't hold it, and will point out exactly where the problem is the moment you try to run the code.  This is called **static type checking**, and it will save you enormous headaches in hunting down bizarre, subtle bugs.
+
+So you can declare that a property is "of a certain type", and the engine will automatically watch every time you use it, and make sure you're not trying to use it somewhere you're not.
+
+"That sounds fine, and all, but what if I have legitimate reasons for wanting it to possibly be different things?"  For example, what if you wanted the damage of an attack to either be a number - in which case it directly deals damage, or a string, in which case it applies a status effect?  I.e. `2` or `'poison'`?  Well, in that case, anura offers two options:  You can use the `any` type, or you can use a type union like `int|string`.  The beautiful thing about anura is that **this doesn't defeat type-checking**.  Instead, anura will specifically keep the ambiguity in mind as you drill into the code that uses it, and anytime the ambiguity could mean that it might be something inappropriate, it will complain (i.e. you're assigning that 'damage' variable we just mentioned to an integer slot, but it could just as well be a string).
+
+What happens when it complains?  Well, this is when the magic of **type inference** kicks in:  if you do an if() statement check to determine what type it is, the engine is smart enough to realize you're eliminating one of the possibilities!  If you do a block like:
+```
+if(damage is string, add_status_effect(damage), subtract_hitpoints(damage)
+```
+The engine knows that if that `if` clause resolves to true, then in the `true` block, it's now guaranteed that even though that property could originally have been a `string or an int`, now we know for sure it's a `string`.  The engine knows it too; it sees that you checked it, and it knows you're passing in a piece of data that will fit.
+
+##### Initial Values
+Immutable properties aren't concerned with this; they always resolve to a value.  Mutable properties, however, have to have a value "put in them" by something, and Anura always insists they start out with one.  It's not legal in Anura to do something like:
+```
+properties: {
+	my_value: { type: "int" },
+},
+```
+
+Because that has no value, the engine will complain.  An easy way to supply one is with:
+```
+properties: {
+	my_value: { type: "int", default: 2 },
+},
+```
+Default, there, allows you to provide a literal value.  If you'd like to provide an actual *expression* - something using code that actually gets evaluated, you could do something like:
+```
+properties: {
+	time_I_was_created: { type: "int", init: "level.cycle" },
+},
+```
+The one gotcha with `init` is that you cannot rely on other non-built-in properties from within the same object, since these would be trying to look at them whilst you're halfways into creating them.  A frequent desire is also to pipe in initial values from a parent object; this can often fulfill the needs which one would have relied on such an init expression for.
+```
+properties: {
+	my_value: { type: "int", dynamic_initialization: true },
+},
+```
+If you have `dynamic_initialization` declared, then the engine will look in two places; either the parent object that spawns your object has to set these values `spawn('my_shot, x, y, {my_value: foo})`, or the child object has to set them in `on_create`, `on_spawned`, `on_start_level` or any other event that fires during the first frame of processing.  If the object starts up, and these properties aren't declared, it will complain.
+
+This would be true even if you want an object to equal null; there are valid uses for this, for example if you had a target for a homing missile, you very well might want `null` to be the value if there were no enemies on-screen to target.  For example:
+```
+properties: {
+	target: { type: "custom_obj|null", default: null },
+},
+```
+But if you don't explicitly set it to null, the engine will complain.  It's a rare exception to the rule that you would want something like this, so the engine ensures that you don't do it by accident.
+
+
+##### Access and Persistence Declarations
