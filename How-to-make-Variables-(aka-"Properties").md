@@ -8,7 +8,7 @@ I recommend trying most of these commands out in the debug console; you can acce
 
 
 
-### Reading Properties
+# Reading Properties
 To read a property, whether it's a builtin like `hitpoints`, or a user-defined variable like, say `attack_countdown` (something I just made up), to read the value, all you do is just type it directly.  For example, if I were to use hitpoints in a `process` event, which is the event that runs every "frame" of the game (and in this case, I am just printing the value of hitpoints out as text), I'd do something like:
 ```
 debug(hitpoints)
@@ -30,7 +30,7 @@ debug(stored_position.x)
 ```
 
 
-### Writing Properties
+# Writing Properties
 Unlike many languages that use `=` as an assignment operator, often causing minor gaffes when `==` (the equivalence operator) is intended, we've cut the gordian knot by having a set(var, value) function instead.  It's 4 extra characters, but the deliberation means that particular headache won't ever bite you.  There's no `==` operator in frogatto; `=` tests equivalence instead.
 
 To set a variable you do something like:
@@ -45,7 +45,7 @@ set(monster_name, 'Evil McBad')
 ```
 
 
-### Defining Properties
+# Defining Properties
 In anura, you can't make up variables on the fly; anything read or written to must be given a name ahead of time, to prevent typo bugs where you'd end up reading/writing to the wrong variable.  Whilst reading and writing properties is pretty simple, defining them has a lot more to it, and whilst we've worked hard to "make the simple things easy, and the complex things possible", the subject has a deal of depth to it, and the rest of this document covers that.
 
 Properties in anura are stored at the level/scope of individual objects.  An object can (and almost always does) have an FSON object at top level hierarchy called `properties: {}`.  Within this are all the user-defined properties - there are also builtins, like position (`x` and `y`), or `hitpoints`; these don't get specified in the properties block, but reading and writing them works exactly the same way.  For these, you'll need to actually be cooking up your own custom object type, rather than using the debug console.  You can edit the definitions for these inside data/objects, and you can duplicate an existing object to get a good sandbox to work in (remember to change the id of the new object to something different from the previous one, and remember to make the id match the new filename).  There are many, very simple examples to choose from which are less than 20 lines long; there are other multi-thousand-line files like the code for frogatto_playable.  At the time of this reading, I suggest looking at something like: `anura/modules/frogatto/data/objects/props/decor/painting_leaf.cfg`.
@@ -76,7 +76,7 @@ properties: {
 },
 ```
 
-##### Property Data Types:
+### Property Data Types:
 All properties in frogatto resolve to a "type"; even functions that merely 'do something' resolve to a `commands` type.  Which types are available have [their own article dedicated to the subject](Data-Types), but in this article I'll cover how to use them inside properties.  For starters, you can declare that a variable is of a certain type.  It's done differently for mutable types versus static expressions:
 ```
 properties: {
@@ -107,7 +107,7 @@ if(damage is string, add_status_effect(damage), subtract_hitpoints(damage)
 ```
 The engine knows that if that `if` clause resolves to true, then in the `true` block, it's now guaranteed that even though that property could originally have been a `string or an int`, now we know for sure it's a `string`.  The engine knows it too; it sees that you checked it, and it knows you're passing in a piece of data that will fit.
 
-##### Initial Values
+### Initial Values
 Immutable properties aren't concerned with this; they always resolve to a value.  Mutable properties, however, have to have a value "put in them" by something, and Anura always insists they start out with one.  It's not legal in Anura to do something like:
 ```
 properties: {
@@ -144,4 +144,4 @@ properties: {
 But if you don't explicitly set it to null, the engine will complain.  It's a rare exception to the rule that you would want something like this, so the engine ensures that you don't do it by accident.
 
 
-##### Access and Persistence Declarations
+### Access and Persistence Declarations
