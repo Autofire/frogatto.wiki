@@ -10,28 +10,38 @@ I recommend trying most of these commands out in the debug console; you can acce
 
 ### Reading Properties
 To read a property, whether it's a builtin like `hitpoints`, or a user-defined variable like, say `attack_countdown` (something I just made up), to read the value, all you do is just type it directly.  For example, if I were to use hitpoints in a `process` event, which is the event that runs every "frame" of the game (and in this case, I am just printing the value of hitpoints out as text), I'd do something like:
-`debug(hitpoints)`
+```
+debug(hitpoints)
+```
 
 To do that with a user-created one like `attack_countdown`, I can do the exact same thing:
-`debug(hitpoints)`
+```
+debug(hitpoints)
+```
 
 If a value happens to be an object (which has sub-values of its own), these can be accessed through dot-syntax:
-`debug(level.player.hitpoints)`
+```
+debug(level.player.hitpoints)
+```
 
 The same applies to "dictionary/map" objects like `stored_position: {x: 200, y: 300}`, which could be looked into via:
-`debug(stored_position.x)`
-
+```
+debug(stored_position.x)
+```
 
 
 ### Writing Properties
 Unlike many languages that use `=` as an assignment operator, often causing minor gaffes when `==` (the equivalence operator) is intended, we've cut the gordian knot by having a set(var, value) function instead.  It's 4 extra characters, but the deliberation means that particular headache won't ever bite you.  There's no `==` operator in frogatto; `=` tests equivalence instead.
 
 To set a variable you do something like:
-`set(hitpoints, 2)`
+```
+set(hitpoints, 2)
+```
 
 The same applies for more complex values:
-`set(target_position, {x: 20, y: -30})`
-
+```
+set(target_position, {x: 20, y: -30})
+```
 
 
 ### Defining Properties
@@ -40,21 +50,27 @@ In anura, you can't make up variables on the fly; anything read or written to mu
 Properties in anura are stored at the level/scope of individual objects.  An object can (and almost always does) have an FSON object at top level hierarchy called `properties: {}`.  Within this are all the user-defined properties - there are also builtins, like position (`x` and `y`), or `hitpoints`; these don't get specified in the properties block, but reading and writing them works exactly the same way.  For these, you'll need to actually be cooking up your own custom object type, rather than using the debug console.  You can edit the definitions for these inside data/objects, and you can duplicate an existing object to get a good sandbox to work in (remember to change the id of the new object to something different from the previous one, and remember to make the id match the new filename).  There are many, very simple examples to choose from which are less than 20 lines long; there are other multi-thousand-line files like the code for frogatto_playable.  At the time of this reading, I suggest looking at something like: ``.
 
 The most common thing you will do is declaring immutable properties; to do these, surround the property with double-quotes, and it will be treated as an expression.  To use this to create, respectively, an integer, a decimal, a string, an array, a map/dict, and a function, you can do as follows:
-`properties: {
+```
+properties: {
 	my_value: "2",
 	my_decimal: "2.1"
 	my_string: "'foo bar baz'",
 	my_array: "['welcome','to','anura']",
 	my_map: "{ thing_one: 23, thing_two: 52 }",
 	my_func: "def(val) -> int val*2",
-},`
+},
+```
 
 To make it mutable, there's a built-in shorthand where you just leave off the double-quotes; the engine will infer the type of the provided value, and all of the other more interesting tools available to properties (like constructors, getters/setters, etc) will be left as their defaults or be left unused.  However, I recommend avoiding this, because it's syntactically too easy to make things mutable, and it also locks you out of using the aforementioned property features.
-`properties: {
+```
+properties: {
 	my_value: 2,
-},`
+},
+```
 
 The recommended way to make it mutable is to do the following; the property is declared as a map, where you can drop in which settings you need, with whatever ones you leave off acting as defaults.  There aren't any mandatory settings, though there are mandatory 'facts' that have to be provided to the engine one way or another - for example a property must have some value when the object is loaded (the engine will check for all of these requirements at load-time, rather than runtime, to catch these errors early).
-`properties: {
+```
+properties: {
 	my_value: { type: "int", default: 2 },
-},`
+},
+```
