@@ -31,7 +31,7 @@ debug(stored_position.x)
 
 
 # Writing Properties
-Unlike many languages that use `=` as an assignment operator, often causing minor gaffes when `==` (the equivalence operator) is intended, we've cut the gordian knot by having a set(var, value) function instead.  It's 4 extra characters, but the deliberation means that particular headache won't ever bite you.  There's no `==` operator in frogatto; `=` tests equivalence instead.
+Unlike many languages that use `=` as an assignment operator, often causing minor gaffes when `==` (the equivalence operator) is intended, we've cut the gordian knot by having a set(var, value) function instead.  It's 4 extra characters, but the deliberation means that particular headache won't ever bite you.  There's no `==` operator in Anura; `=` tests equivalence instead.
 
 To set a variable you do something like:
 ```
@@ -77,7 +77,7 @@ properties: {
 ```
 
 ### Property Data Types:
-All properties in frogatto resolve to a "type"; even functions that merely 'do something' resolve to a `commands` type.  Which types are available have [their own article dedicated to the subject](Data-Types), but in this article I'll cover how to use them inside properties.  For starters, you can declare that a variable is of a certain type.  It's done differently for mutable types versus static expressions:
+All properties in Anura resolve to a "type"; even functions that merely 'do something' resolve to a `commands` type.  Which types are available have [their own article dedicated to the subject](Data-Types), but in this article I'll cover how to use them inside properties.  For starters, you can declare that a variable is of a certain type.  It's done differently for mutable types versus static expressions:
 ```
 properties: {
 	value_one: { type: "int", default: 0 },
@@ -145,3 +145,35 @@ But if you don't explicitly set it to null, the engine will complain.  It's a ra
 
 
 ### Access and Persistence Declarations
+When you save the game, the way that saving functions in Anura is that it takes all the objects on the level, and writes them (and the whole level) to disk.  Any properties with mutable data in them, if the data is different from the default value, will get recorded in a `property_data: {}` block.  Quite often you don't want to do this.  If you don't, the following will prevent something from getting written:
+```
+properties: {
+	target: { type: "int", default: 2, persistent: false },
+},
+```
+This value would return to being `2` when that save file was loaded, regardless of what it had been set to during the previous run of the game.
+
+There are a few object-oriented-programming-style encapsulation features in Anura; for one thing, you can make values `private`, which means they can be read, but they cannot be written to, by other objects.  There's a shorthand for this wherein you prefix the name of an object with an underscore; both of the following would be private:
+```
+properties: {
+	energy: { default: 100, type: "int", access: "private" },
+	_power: { default: 100, type: "int" } 
+},
+```
+Anura also allows `getter` and `setter` methods, for when you don't just want to store a value, but for when you want to demand that it get 'cleaned up' according to certain criterion.  In both `set` and `get`, there is a virtual variable called `_data` that represents either the value being passed in, or the stored value.  For example, the following would ensure that any time we stored a creature's mana value, that it would be a percentage from `0` to `100`, and couldn't spill over or under.  Even if a user called `set(mana,124)`, the resulting value would be `100`.  One deep benefit of a setter is that it works not only with the built-in `set(value, newvalue)` function, but **it also works using `add(value, addend)`**.  If you're applying some constraint, then this applies to adding as well.  This matters because multiple calls of `set()` won't take effect until the end of a frame, essentially overwriting each other's work (since set just alters a value with no regard for its previous value), whereas calls to `add()` will be cumulative, since even though they too (like all other commands in Anura) take effect at the end of a frame, they factor in the prior value of the number before altering it.
+```
+properties: {
+	mana: { default: 100, type: "int", set: "set(_data, max(0, min(100,value)))" },
+},
+```
+
+If we wanted to alter it anytime you read it (for example, let's say the player has an energy attack that depletes a constantly charging-up energy bank), then we could do something as follows to determine how many shots the player had left.  (I would actually recommend doing this sort of thing as a second, separate property, so this example is a tad contrived, but bear with me.)
+```
+properties: {
+	mana_for_shots: { default: 100, type: "int", get: "_data/4" },
+},
+```
+
+# Further Reading:
+[Strict-Mode] - A long writeup from Sirp about rationale behind Anura's Strict-typing system
+[Data-Types] - A list of the various data types available in Anura
