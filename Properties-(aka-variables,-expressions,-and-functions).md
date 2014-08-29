@@ -41,13 +41,14 @@ set(hitpoints, 2)
 The same applies for more complex values:
 ```
 set(target_position, {x: 20, y: -30})
+set(monster_name, 'Evil McBad')
 ```
 
 
 ### Defining Properties
 In anura, you can't make up variables on the fly; anything read or written to must be given a name ahead of time, to prevent typo bugs where you'd end up reading/writing to the wrong variable.  Whilst reading and writing properties is pretty simple, defining them has a lot more to it, and whilst we've worked hard to "make the simple things easy, and the complex things possible", the subject has a deal of depth to it, and the rest of this document covers that.
 
-Properties in anura are stored at the level/scope of individual objects.  An object can (and almost always does) have an FSON object at top level hierarchy called `properties: {}`.  Within this are all the user-defined properties - there are also builtins, like position (`x` and `y`), or `hitpoints`; these don't get specified in the properties block, but reading and writing them works exactly the same way.  For these, you'll need to actually be cooking up your own custom object type, rather than using the debug console.  You can edit the definitions for these inside data/objects, and you can duplicate an existing object to get a good sandbox to work in (remember to change the id of the new object to something different from the previous one, and remember to make the id match the new filename).  There are many, very simple examples to choose from which are less than 20 lines long; there are other multi-thousand-line files like the code for frogatto_playable.  At the time of this reading, I suggest looking at something like: ``.
+Properties in anura are stored at the level/scope of individual objects.  An object can (and almost always does) have an FSON object at top level hierarchy called `properties: {}`.  Within this are all the user-defined properties - there are also builtins, like position (`x` and `y`), or `hitpoints`; these don't get specified in the properties block, but reading and writing them works exactly the same way.  For these, you'll need to actually be cooking up your own custom object type, rather than using the debug console.  You can edit the definitions for these inside data/objects, and you can duplicate an existing object to get a good sandbox to work in (remember to change the id of the new object to something different from the previous one, and remember to make the id match the new filename).  There are many, very simple examples to choose from which are less than 20 lines long; there are other multi-thousand-line files like the code for frogatto_playable.  At the time of this reading, I suggest looking at something like: `anura/modules/frogatto/data/objects/props/decor/painting_leaf.cfg`.
 
 The most common thing you will do is declaring immutable properties; to do these, surround the property with double-quotes, and it will be treated as an expression.  To use this to create, respectively, an integer, a decimal, a string, an array, a map/dict, and a function, you can do as follows:
 ```
