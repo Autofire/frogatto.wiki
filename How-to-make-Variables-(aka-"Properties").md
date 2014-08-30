@@ -175,5 +175,5 @@ properties: {
 ```
 
 # Further Reading:
-[Strict-Mode] - A long writeup from Sirp about rationale behind Anura's Strict-typing system
-[Data-Types] - A list of the various data types available in Anura
+[[Strict-Mode]] - A long writeup from Sirp about rationale behind Anura's Strict-typing system
+[[Data-Types]] - A list of the various data types available in Anura
