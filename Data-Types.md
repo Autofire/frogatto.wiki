@@ -1,19 +1,52 @@
-All expressions in Anura are stored as a particular data type.  This is used by our "strict mode", which amongst other things, protects you from accidentally feeding in function parameters that are quite different from what the code you wrote to receive them can handle.  This document describes what the basic types are, how they can be combined into containers, how you can declare type unions, and also talks about about type-casting.
+All expressions in Anura are stored as a particular data type.  This is used by our "strict mode", which amongst other things, protects you from accidentally feeding in function parameters that are quite different from what the code you wrote to receive them can handle.
 
-In a sentence, we have automatic type-casting when it's a conversion that wouldn't destroy information.  We have manual type-casting when it would.
+Generally, the engine refuses to let you assign a type to some variable that can't store it (or pass a type into a function that doesn't understand it).  To get around this, you generally have to winnow down the type through type-inference, or use type-casting.  95% of the time, automatic type inference works really well; we have a means to manually infer/insist that something is a type if the automatic type inference system gets confused.  We also can actually convert the underlying data to a different type.
 
-# Basic Data Types
-As a brief overview, our basic types are:
+##### Type Casting
+Type inference is just the bookkeeping wherein the engine tries to keep track of what's legal to pass into what; it's like a label on a box.  For example, if you mislabeled a burger as a steak, "type inference" would be replacing the label so it correctly says "burger".
+
+Type *casting* is when you have a steak labeled as a burger, and you fix the problem by actually grinding the steak into a burger.  Or to drop the metaphor; when you turn a `decimal` into an `integer` by rounding it.  It's a really apt metaphor;  like a steak->burger grinding, rounding a decimal to an integer is a destructive, one-way conversion.  You can't get those decimal places back; they're deleted if you convert them.
+
+Generally in frogatto, manual type-casting is done via a function that's got the same name as the type; for example you can make a string out of a number with `str(3)`; or a boolean out of a number with `bool(0)`.
+
+We do have automatic type-casting; if there's a conversion that doesn't destroy data, then the engine doesn't need to ask you what you'd want to do with it if there's only one reasonable option.  An example of this would be if you provide an integer to a function that expects a decimal.  The purpose of forcing you to manually type-cast things is that it's extremely common for you to need to make an intelligent decision about what to do - the number of times you need to `floor()` or `ceil()` a decimal might be a minority compared to just `round()`ing the thing, but it's a big minority; it's at least 1 in 10, rather than 1 in 10,000.  By comparison, if we asked you to manually convert an int to a decimal..  well, what you'd always do is just provide the exact same thing with a `.0` at the end.  There's not an 'intelligent decision' to be made there, and information isn't being deleted, so the engine just safely does it for you.
+
+##### Type Inference
+Type inference is really like a "natural form of type-casting";  it happens when you do something that, in the eyes of any human, rules out the possibility of something being a different type.  For example:  `if(foo is int, do_stuff, other_stuff)`.  In that `do_stuff` block, we're 100% sure that `foo` is an int.  These are a lot like unit tests you might write in something like javascript/ruby/python, except the engine is basically watching your back and it'll catch you if you forget to check for a certain type.
+
+The thing that's cool about this is that even though we have an `any` type (where we don't know what type it is) or a `null` type (where it's 'nothing'), they're not some sort of cheap copout where you're just secretly turning the type-system off, and breaking the rules - instead, they're the way to make the engine hand-hold you through unit-testing all the possible edge-cases, and preventing any possible bugs from bogus data.
+
+##### Type Unions
+Now, that would be really annoying if you truly had to check "all possible data types" every time you weren't sure (and had an else clause in your `if()` conditional that actually did something with the variable); that'd be a nasty nest of something like 5-8 different `if()`s inside each other.  Ick.  Not only that, most of the time when we're not sure what type something's going to be, we definitely can narrow it down to just one or two types;  for example, sometimes we do a point-target as just a raw `[x,y]` pair, but we've often found it convenient to make functions that accept it also accept a `custom_obj`, since those always have `x` and `y` values for their position.  So what we've done, is we've built a feature called **type unions** where if you know something is just one of two types (such as `int` or `string`), you can declare it as such (`int|string`), and then you only have to have one `if()` check, and then you're set; you've handled both possibilities of what the thing could be.
+
+##### Interfaces
+We also have a feature, **interfaces**, that handles common cases like the target thing above;  when you know you want something that has an `x` and `y` member, but you don't care if it's just the raw pair of numbers (provided in this case as a map `{x: 2, y:4}`, or as part of an object.  An interface just makes sure it lives up to providing those ingredients, and spares you from even needing the `if()` clause.  There is one gotcha with interfaces; if you have child members that have the same name, but different meanings in multiple objects (for example, `attack` meaning attack-damage in one object, and `attack` meaning number-of-attacks in another, then you'll hobble this safety check.  This is very rare, though, if you use verbose names.  If you frequently used single-character property names like `u`, `t`, and `v`, though, you could quickly trip yourself up.
+
+##### Manual Type Inference
+Manual Type Inference (or type-insistence if you'd like) can be done via:  `string <- my_val`.  You'd only use this if (for whatever reason) the automatic type-inference system just can't figure something out.  This is sad to use because it defeats type checking, and makes it possible to have an error at runtime, rather than load time.  You might use it like so, if for some reason the engine can't see the obvious `if()` clause eliminating a possibility:
+```
+if(my_val is string, do_stuff(string <- myval) )
+```
+So it's a shame it's not \\perfect\\, but it works the vast majority of the time, and is overwhelmingly worth having.  Having "used it in anger", the automatic type inference system is really quite good, but occasionally crazy linkages between the levels and the objects on them leave it confused as to what type something is supposed to be - even though, to a human, the obvious fact is staring the engine in the face.  Typically if you run into this, a sign that this is afoot is that an object should be a specific type, but the engine is interpreting it as "of type `any`".  It also might crop up with type unions, or special rules like the module.cfg file declaring the player objects to always be a special type.
+
+##### Basic Data Types
+We have some values where an obvious value-in-memory gets stored:
 * int
 * decimal
 * string
+* functions
+* object (references, really)
+
+We have a few special data types:
 * null
+* any
+* commands
+
+And we have a few container types:
 * list
 * map
-* object
-* commands
-* any
-* functions
+
+Our containers can store any kind of data in them, and the data can be mixed if you're like (mixing strings and ints in the same list), however, be aware that this will put the onus of lots of manual type-checking on you, whenever you use such a thing.  Maps with pre-named elements where an element of a certain name points to a specific type don't suffer from this.
 
 I could start with the basic data types (strings, ints and all that); they're described below, but for understanding the engine, I think it's much more important that we cover a different basic data type, first:
 
@@ -35,6 +68,36 @@ In that expression, you'll never have both sides of that `if()` execute.  Ultima
 animation('normal')
 ```
 And that's just a `command`.  Quite often you'll have a series of them, but at the end, they'll be all that's left.  So commands are a fundamental part of our engine, and they're very frequently the return type of a function.
+
+##### Caveats of how 'At the End of the Frame' processing works:
+For an example of what the "run it at the end of the frame" timing's consequences are, consider the following:  If `x` is currently `5`, `[set(x, x+10), debug(x)]` will print `5`.  On the next frame of the game, it will print `15`.
+
+This may seem confusing if, in your head, you're imagining the game as running a command like:  `set x to itself + 10, then print the value of x`.  That's not how it works.  Instead, it's prepping a series of completely independent commands, with all the internal "numerical ingredients" completely evaluated - this means that something like `x` that depends on an external value is gone, and is now just directly "that value".  Instead, what the game is actually running is the following two commands: `[Set x to 15. Print 5.]`
+
+This might seem simple enough, but if you're used to thinking in imperative-style programming, this can really drive you crazy when you get into some more complicated stuff.  You can't mess with the ingredients of this frame's calculations and "tweak" them before they actually get processed to make some clever iteration trick work.  It's always fairly easy to do the same thing in a functional style, but if you slip back into imperative-style thinking right when things get complicated, you'll end up with some fairly goofy bugs which you'll probably be blind to.  You'll miss them because the act of slipping back into habits means you're doing something complex enough that your brain's really tapped out and doesn't have spare bandwidth to introspect on itself.  It's the worst time for it to do something like that, but if you're aware at least, you can fight it.
+
+So let's look at this common source of baldness:  In this example, we're building a list of point targets; we've got one already - let's assume that `list` is set to `[[10,5]]` before this event is fired.  Now we want to add three more to it from a list of objects called `chars`, pulling in their `x,y` coordinates.  They're at: `1,2`, `3,20`, and `0,6`, respectively.
+```
+on_find_targets="
+  map(chars, 'char', 
+    set(list, list + [[char.x, char.y]]))
+  where chars = filter(level.chars, 'char', char.type = 'target')"
+``` 
+If we were to `debug(list)` in another event, we would find that `list` contained 
+```
+[[10,5],[0,6]]
+``` 
+What's going on? Aw man...  maybe we did something wrong with `filter()` or `map()`; those are scary and complicated.  We **clearly** set the list to be added to correctly.
+
+Well, not quite.
+
+As we know, a [FormulaMap](`map(...)`) command returns a list. Since `set()` returns a command, and all the ingredients that go into that get 'evaluated' before the end of the frame when we run all the commands at once, what we'd actually ended up running, was a list of commands that looked like: `[Set list to [[10,5],[1,2]]. Set list to [[10,5],[3,20]]. Set list to [[10,5],[0,6]].` Each time we iterated over our `set(list, ...)` function, we got a fully independent command. Since all the commands were determined before any were ran, we set `list` three times and we could only see what we set it to the final time, because a `set()` command overwrites the value that comes before it (if you set something to `3`, `4`, then `5`, and then ask what value it is when it's all over with, it's going to be `5`). The correct way to set our list would be:
+```
+on_find_targets:"
+  set(list, 
+    map(chars, 'char', [char.x, char.y])
+  ) where chars = filter(level.chars, 'char', char is obj target)"
+```
 
 ### Decimals
 Decimals store numbers.  They're almost always what you should use.  Our decimals can store any value between `-2^63/10^6 to 2^63/10^6 ... which comes out to (9.2 * 10^12)`.  In english:  up to a trillion.  Fairly roomy, but might break down if you're doing and sort of math that changes orders-of-magnitude, like square-root calculations and such (check out the `hypot()` function if you're doing that, btw, you won't regret it).
@@ -77,7 +140,7 @@ To make a list shorter, you can use `filter(list, 'thing', *condition*)`. This w
 A map is a set of correspondences between 'names' and 'things'.  You ask for something by name, and you get a value in return.  They can be defined in code as follows: `{'thing_one' -> 1, 'thing_two' -> ~two~, ...} ` and so on. Now, if we set the property `var` to that map, `var.thing_one` evaluates to `1`, and `var.thing_two` would evaluate to the translatable string `'two'`. You can also look up individual slots via an array-style access:  `var['think_one']`.
 
 
-## Objects
+### Objects
 Speaking from my own experience, objects are a bit hard to conceptualize without the touchstone of "custom objects" in the game; objects are like custom objects minus all the game-specific stuff like position, hitpoints and so forth.  They're basically a pointer to a "thing" that has a set of functions built-into it, and carries a collection of variables.  Like custom_objects, a particular type of object would typically be written as a single file on disk, and you'd have a properties block in it, and so on.
 
 #####TODO talk about how objects are usually only from libraries and stuff
@@ -93,31 +156,6 @@ Custom objects (named `custom_obj` as a type) are all of the moving (or non-movi
 
 Custom objects all have common variables, listed in ObjectProperties. For more on working with objects, see the GameObjectProgrammingGuide. Objects such as these may be created with ObjectFunctions  such as `object(...)` or `spawn(...)`. 
 
-= Commands =
-A command is anything like {{{set(x, 10)}}} or {{{debug('test')}}}. It tells the Frogatto engine to do something. A command is run when it's _exposed_, lost to the ether -- that is to say, it's not being handled by something, or stored, it's just being left unassigned. Almost every command you ever see will be this type. Commands can, of course, be stored in lists. Since ObjectEvents can only have one thing inside them, a list has to be used to store multiple events to be run. This is important, as it means that the entire list is first evaluated to commands and _then_ the commands are run. This is why, if `x` is currently `5`, {{{[set(x, x+10), debug(x)]}}} will actually print `5`! When the list was _exposed_, it didn't consist of instructions like `set x to itself + 10, then print the value of x`. Each element had already been evaluated, so the list was now {{{[Set x to 15. Print 5.]}}} Now that we have our commands evaluated, we actually run them.
-
-Let's look at this common source of baldness.
-{{{
-on_find_targets="
-  map(chars, 'char', 
-    set(list, list + [[char.x, char.y]]))
-  where chars = filter(level.chars, 'char', char.type = 'target')"
-}}} 
-Let's say that `list` is set to `[[10,5]]` before this event is fired, and our level has targets at `1,2`, `3,20`, and `0,6`. If we were to `debug(list)` in another event, we would find that `list` contained 
-{{{
-[[10,5],[0,6]]
-}}} 
-What's going on? You screwed up your `filter()`? Your `map()` isn't iterating? You _clearly_ set the list to be added to correctly.
-
-Well, not quite.
-
-As we know, a [FormulaMap map(...)] command returns a list. Since `set()` returns a command, and the command is evaluated before it is actually run, what we've executed is a list of commands that looks like: {{{[Set list to [[10,5],[1,2]]. Set list to [[10,5],[3,20]]. Set list to [[10,5],[0,6]].}}} Each time we iterated over our `set(list, ...)` function, we got a fully independent command. Since all the commands were determined before any were ran, we set `list` three times but we could only see what we set it to the final time. The correct way to set our list would be:
-{{{
-on_find_targets="
-  set(list, 
-    map(chars, 'char', [char.x, char.y])
-  ) where chars = filter(level.chars, 'char', char.type = 'target')"
-}}}
 
 = Properties =
 A property is like a [Functions function], but it can access all the variables an event can. Instead of being declared with a functions="...", a property is described like this:
