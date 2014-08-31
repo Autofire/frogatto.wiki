@@ -28,7 +28,7 @@ Manual Type Inference (or type-insistence if you'd like) can be done via:  `stri
 ```
 if(my_val is string, do_stuff(string <- myval) )
 ```
-So it's a shame it's not \\perfect\\, but it works the vast majority of the time, and is overwhelmingly worth having.  Having "used it in anger", the automatic type inference system is really quite good, but occasionally crazy linkages between the levels and the objects on them leave it confused as to what type something is supposed to be - even though, to a human, the obvious fact is staring the engine in the face.  Typically if you run into this, a sign that this is afoot is that an object should be a specific type, but the engine is interpreting it as "of type `any`".  It also might crop up with type unions, or special rules like the module.cfg file declaring the player objects to always be a special type.
+So it's a shame it's not _perfect_, but it works the vast majority of the time, and is overwhelmingly worth having.  Having "used it in anger", the automatic type inference system is really quite good, but occasionally crazy linkages between the levels and the objects on them leave it confused as to what type something is supposed to be - even though, to a human, the obvious fact is staring the engine in the face.  Typically if you run into this, a sign that this is afoot is that an object should be a specific type, but the engine is interpreting it as "of type `any`".  It also might crop up with type unions, or special rules like the module.cfg file declaring the player objects to always be a special type.
 
 ##### Basic Data Types
 We have some values where an obvious value-in-memory gets stored:
@@ -53,13 +53,13 @@ I could start with the basic data types (strings, ints and all that); they're de
 
 # Basic Data Types
 ### Commands
-Firstly, all expressions resolve to a value.  //Period.//  It's a bit confusing, because there are often snippets of code in an Anura game that look like this:
+Firstly, all expressions resolve to a value.  _Period._  It's a bit confusing, because there are often snippets of code in an Anura game that look like this:
 ```
 on_process: "animation('normal')",
 ```
 That statement says that during the process event (i.e. once every frame of the game), we want to execute the following line of code.  That line of code looks like an instruction to "do something", it doesn't look like a numerical/textual value - how can it resolve to a value?
 
-The trick lies in how our engine handles the core design problem of a "game loop".  During each frame, it runs through a bunch of expressions inside all the different object files (the player, the monsters, etc) that describe what it's supposed to do - these include things like changing an animation, removing/adding an object, subtracting hitpoints, etc.  The big trick is; we don't run through these commands //whilst we're deciding what to do// because they could change what we decide to do as we're in the process of doing it - at worst, we could be expecting to read a number from another object, but end up having a disaster where that object gets removed by something else, first.  That's a whole sea of problems called (http://en.wikipedia.org/wiki/Race_condition)[race conditions], and by designing our engine to avoid them, you don't have to worry about these.
+The trick lies in how our engine handles the core design problem of a "game loop".  During each frame, it runs through a bunch of expressions inside all the different object files (the player, the monsters, etc) that describe what it's supposed to do - these include things like changing an animation, removing/adding an object, subtracting hitpoints, etc.  The big trick is; we don't run through these commands _whilst we're deciding what to do_ because they could change what we decide to do as we're in the process of doing it - at worst, we could be expecting to read a number from another object, but end up having a disaster where that object gets removed by something else, first.  That's a whole sea of problems called (http://en.wikipedia.org/wiki/Race_condition)[race conditions], and by designing our engine to avoid them, you don't have to worry about these.
 
 Instead, we pile up all of the changes we want to do at the end of the frame, which ends up eliminating how they 'depend on' other stuff, and then we run them all in sequence.  **An expression that describes one of these "change something" instructions is of the `commands` type.**  Part of why we're able to do this is that - if you look at any complicated expression; once you resolve any part of it (merging, say, `3 + 5` into `8`), everything else 'boils away' and you just get left with a straight list of `commands` to run.  For example:
 ```
@@ -190,7 +190,7 @@ properties: {
 }
 on_process:  "set(velocity_x, dampened_speed(velocity_x))",
 ```
-Remember that functions aren't \\special\\; they're just a normal expression type, so you can slot them into more complex conditionals and stuff.  This can be really powerful!  Take this, for example:
+Remember that functions aren't _special_; they're just a normal expression type, so you can slot them into more complex conditionals and stuff.  This can be really powerful!  Take this, for example:
 ```
 properties: {
 	dampened_speed: "if(stuffy_in_here, def(var) var/5, def(var) var)",
@@ -207,7 +207,7 @@ on_process:  "set(velocity_x, dampened_speed(velocity_x))",
 ```
 With great power comes great responsibility; though setting functions from another object may be a powerful way to reduce code duplication, it does make it less intuitive to track where an object's behavior is coming from.
 
-Functions in Anura can recurse by calling themselves by name.  Since they're all anonymous functions, and they don't have names, you have to put them inside \\something else that has a name\\ to do this; be it a where clause, or a property.  (This is more generally true of just calling them \\at all\\, just regular, everyday usage of functions;  it's so pervasive that when you make a property like `double_a_number: "def(x) x*2"`, you tend to think that you're making a function called `double_a_number`, and then writing how the function works.  You're not.  You're actually making an anonymous function, and then putting it in a property that has a name.  This is important because - as alluded to in that earlier example similar to `if(condition, def(x) x*2, def(x) x*4)` - you can put \\something else\\ in between the act of making the name, and making the anonymous function; some act of control flow, or anything you want.  It's powerful.
+Functions in Anura can recurse by calling themselves by name.  Since they're all anonymous functions, and they don't have names, you have to put them inside _something else that has a name_ to do this; be it a where clause, or a property.  (This is more generally true of just calling them _at all_, just regular, everyday usage of functions;  it's so pervasive that when you make a property like `double_a_number: "def(x) x*2"`, you tend to think that you're making a function called `double_a_number`, and then writing how the function works.  You're not.  You're actually making an anonymous function, and then putting it in a property that has a name.  This is important because - as alluded to in that earlier example similar to `if(condition, def(x) x*2, def(x) x*4)` - you can put _something else_ in between the act of making the name, and making the anonymous function; some act of control flow, or anything you want.  It's powerful.
 
 **Recursing on a named property, though, is dangerous, because you will overflow the stack (aka crash Anura, hard) with a very small number of recursions; a mere ~5000 or so.**  We have a special solution for this; a special recursion syntax that does some special engine magic to avoid this problem.  If you're going to recurse and there's any chance you don't have a really predictable (preferably guaranteed) and also low-number limit on how many times you'll recurse, use this syntax.  This example searches for an element in a list.
 ```
