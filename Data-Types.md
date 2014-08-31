@@ -2,6 +2,7 @@ All expressions in Anura are stored as a particular data type.  This is used by 
 
 Generally, the engine refuses to let you assign a type to some variable that can't store it (or pass a type into a function that doesn't understand it).  To get around this, you generally have to winnow down the type through type-inference, or use type-casting.  95% of the time, automatic type inference works really well; we have a means to manually infer/insist that something is a type if the automatic type inference system gets confused.  We also can actually convert the underlying data to a different type.
 
+# General Concepts
 ##### Type Casting
 Type inference is just the bookkeeping wherein the engine tries to keep track of what's legal to pass into what; it's like a label on a box.  For example, if you mislabeled a burger as a steak, "type inference" would be replacing the label so it correctly says "burger".
 
