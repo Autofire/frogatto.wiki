@@ -2,6 +2,7 @@ All expressions in Anura are stored as a particular data type.  This is used by 
 
 In a sentence, we have automatic type-casting when it's a conversion that wouldn't destroy information.  We have manual type-casting when it would.
 
+# Basic Data Types
 As a brief overview, our basic types are:
 * int
 * decimal
@@ -16,7 +17,7 @@ As a brief overview, our basic types are:
 
 I could start with the basic data types (strings, ints and all that); they're described below, but for understanding the engine, I think it's much more important that we cover a different basic data type, first:
 
-## Commands
+### Commands
 Firstly, all expressions resolve to a value.  //Period.//  It's a bit confusing, because there are often snippets of code in an Anura game that look like this:
 ```
 on_process: "animation('normal')",
@@ -35,52 +36,62 @@ animation('normal')
 ```
 And that's just a `command`.  Quite often you'll have a series of them, but at the end, they'll be all that's left.  So commands are a fundamental part of our engine, and they're very frequently the return type of a function.
 
-## Decimals
+### Decimals
 Decimals store numbers.  They're almost always what you should use.  Our decimals can store any value between `-2^63/10^6 to 2^63/10^6 ... which comes out to (9.2 * 10^12)`.  In english:  up to a trillion.  Fairly roomy, but might break down if you're doing and sort of math that changes orders-of-magnitude, like square-root calculations and such (check out the `hypot()` function if you're doing that, btw, you won't regret it).
 
 If you keep adding and subtracting to one of these for a long time, it will "wrap around" like a clock, and you'll start from the other end. 90,000,000,000 + some more will turn into -90,000,000,000 after adding to it for long enough.
 
-## Int
+### Int
 Integers store whole numbers only, not fractions.  Our integers are "32-bit signed", which means they can be positive or negative, and they can store values from:  ` -2^31 to 2^31 ... which comes out to 2.14 × 10^9` (in english, up to a billion).
 
 The point of using integers isn't any fluff about optimization or memory-usage or any of that crap.  **Use integers when the value you are storing is intrinsically indivisible.**  Like, when you're talking about, say, the number of shots the player has on the screen - there's no such thing as "half of a shot".  If one does come up in your calculations, then it's probably a mistake, and you'll want to know about it and fix it.
 
 If you try to add an int and a decimal (or other arithmetic operations); the result will be a decimal (because that doesn't destroy information).  If you try and set an int to a decimal, implicit rounding would destroy information, so we force you to make a human decision how that's going to be done.  There's an `int()` function which is really just the classic `floor()` function by another name - it always rounds down, so `lib.math.floor(1.9)` would equal `1`.  `lib.math.ceil()` always rounds up.  `lib.math.round()` rounds to the nearest whole number just like you learned in elementary school.
 
-## Strings
+### Booleans
+A boolean statement evaluates to either `true` or `false`. Operators that produce a boolean value include =, !=, <, and so on.  An `if()` function takes a boolean value for its first argument, and a `filter()` function takes one as the last augment.  You can cast to a bool with the function `bool(expression)`; passed into this, `0` will be considered `false`, and any non-zero number, `true`.  It's also worth noting that `null` will be considered `false`, but any objects or strings will be considered `true`.
+
+Boolean functions may be combined with `and`, and can also be prefaced with `not` for negation. You can't say `and not`, however, so enclose the boolean to be negated in brackets.
+
+### Strings
 Anura has strings, which can be delimited with single-quotes.  `'I am a string'`  They can also be delimited, perl-style with the letter `q`, and whatever character-pair comes *immediately* after that `q`.  For example, parentheses are popular:  `q(I am a string.)`  In part, because this style lets you use single-quotes inside the string:  `q(I'm a string.)`.
 
 Using tildes `~` marks a string as being "translatable", which means if you run gettext on your Anura Module, it'll pull out a giant list of every translatable string, and set them all up to be translated by another person, into a different language.  It also solves the 'escaping quote-marks' problem, so you can use single and double quotes in dialogue just fine.  Dialogue between characters is obviously the big application of this.  
 
 It's worth noting that `\n` acts as a newline, and `\\n` acts as a newline that won't get eaten by the editor when you save a level.  For dialogue that's written inline in a level file, always use `\\n`.
 
-Strings can be concatenated with `+`, for example: `'I'll charge you ' + 4 + ' dollars.'` Strings can also evaluate expressions inline: `'I'll charge you ${4} dollars.'`  Only during these ops is 'number -> string' implicit typecasting considered intentional; if you try to `set(my_string, 1)`, it'll complain.  In this case, the `str()` function will do the explicit cast.  For example, a working chunk of code there would be `set(my_string, str(1) )`.
+Strings can be concatenated with `+`, for example: `'I'll charge you ' + 4 + ' dollars.'` Strings can also evaluate expressions inline: `'I'll charge you {4} dollars.'`  Only during these ops is 'number -> string' implicit typecasting considered intentional; if you try to `set(my_string, 1)`, it'll complain.  In this case, the `str()` function will do the explicit cast.  For example, a working chunk of code there would be `set(my_string, str(1) )`.
+
+Remember that these concatenations and `{4}` substitutions can accept any expression that can convert to a string, so if you want to actually, say, calculate a price that a shopkeeper is going to tell you, based on some math, or by referring to some value in another object, you totally can.
+
+### Lists
+Lists are your basic way of storing "more than one of something".  They're synonymous with what most languages call "arrays".  You can have a list of numbers, a list of strings - a list of other objects;  you can also mix-and-match as needed and have a list that's got both strings and numbers in it (though with type checking you'll need to explicitly say that you're doing so).
+
+A list in FFL is created using the syntax `[thing1, thing2, thing3, ...]` and so on. Let's set the property `var` to `[a, b, c, d]`. If we want to access `a`, we would check `var[0]`. Similarly, if we wanted to check `b`, we would look in `var[1]`. A slice of the list may be obtained using the syntax `list[e1:e2]`. For example, the statement `debug(var[1:3])` would print `[b, c]`. `debug(var[2:4])` would print `[c, d]`. If you want to add to a list, you must append another list. For example, `var + [e, f]` would be `[a,b,c,d,e,f]`. It is important to remember that you can only assign a variable once per FML event. (See FrogattoMarkupLanguage for more details.)
+
+To iterate over a list, you can use `map(list, 'thing', [*code goes here*])`. The code in the bit where code goes is executed once for every item in the list, and the item is accessed via the variable `thing`. eg, `set(thing.x, thing.x+1)` would set each of the list's elemets's x value to be one higher. It is useful to note that you can iterate through a list by index by saying `map(range(size(var)), 'index', var[index])`.
+
+To make a list shorter, you can use `filter(list, 'thing', *condition*)`. This works much the same as `map(...)`, but instead of returning a list of commands it returns the list you passed in less the elements where the condition did not evaluate to `true`. For example, `filter(var, 'letter', 1d2 = 1)` would randomly select half the list.
+
+### Maps
+A map is a set of correspondences between 'names' and 'things'.  You ask for something by name, and you get a value in return.  They can be defined in code as follows: `{'thing_one' -> 1, 'thing_two' -> ~two~, ...} ` and so on. Now, if we set the property `var` to that map, `var.thing_one` evaluates to `1`, and `var.thing_two` would evaluate to the translatable string `'two'`. You can also look up individual slots via an array-style access:  `var['think_one']`.
 
 
+## Objects
+Speaking from my own experience, objects are a bit hard to conceptualize without the touchstone of "custom objects" in the game; objects are like custom objects minus all the game-specific stuff like position, hitpoints and so forth.  They're basically a pointer to a "thing" that has a set of functions built-into it, and carries a collection of variables.  Like custom_objects, a particular type of object would typically be written as a single file on disk, and you'd have a properties block in it, and so on.
 
+#####TODO talk about how objects are usually only from libraries and stuff
 
-= Maps =
-The map data type is created with the syntax {{{ {'thing_one' -> 1, 'thing_two' -> ~two~, ...} }}} and so on. Now, if we set the variable {{{var}}} to that map, {{{var.thing_one}}} evaluates to {{{1}}}, and {{{var.thing_two}}} would evaluate to the translatable string {{{'two'}}}. This is one of the rarer structures, as most of it's functionality has been absorbed by FormulaList. You can access string types via {{{var['think_one']}}}.
+Objects get passed around by pointers, but there's no funny pointer arithmetic or anything.  You just get a reference to an object from something, and `set(my_var, the_object_reference)`.  Getting the reference to one is interesting, but handling a reference you've got is dead-simple.  You don't have to worry about memory management, or anything; our objects are automatically reference-counted, and when a level ends, they're even garbage-collected, so circular references aren't a big worry.  When an object doesn't have anything else storing it in a property, the game will just delete it - one such thing that counts is the level; if an object is a `custom_obj` that's a part of gameplay, it'll automatically get attached to the level when you create it, and when it dies, it'll get detached from the level.  The detachment typically kills it, unless something else has a reference to it (this is useful, for example, for a monster-spawner keeping track of how many things the player has killed).  A circular reference would be if you had two objects that referred to each other; a parent (like some fancy floating monster that has a little thing that orbits it - it would be reasonable to write such a thing with both sides needing a reference to the other one).  Try to avoid circular references if you can, but be aware that they're not a big deal if you're not spawning and destroying a ton of them indefinitely.  Take note that when you do set one object to another, you're *not* creating a new object, you're just making a new pointer pointing to the same original object.
 
-= Lists =
-A list in FFL is created using the syntax {{{[thing1, thing2, thing3, ...]}}} and so on. Let's set the variable {{{var}}} to {{{[a, b, c, d]}}}. If we want to access {{{a}}}, we would check {{{var[0]}}}. Similarly, if we wanted to check {{{b}}}, we would look in {{{var[1]}}}. A slice of the list may be obtained using the syntax {{{list[e1:e2]}}}. For example, the statement {{{debug(var[1:3])}}} would print {{{[b, c]}}}. {{{debug(var[2:4])}}} would print {{{[c, d]}}}. If you want to add to a list, you must append another list. For example, {{{var + [e, f]}}} would be {{{[a,b,c,d,e,f]}}}. It is important to remember that you can only assign a variable once per FML event. (See FrogattoMarkupLanguage for more details.)
+##### TODO: does deep-copying have to be done manually or do we have a feature?  It's sure not a common need.
 
-To iterate over a list, you can use {{{map(list, 'thing', [*code goes here*])}}}. The code in the bit where code goes is executed once for every item in the list, and the item is accessed via the variable {{{thing}}}. eg, {{{set(thing.x, thing.x+1)}}} would set each of the list's elemets's x value to be one higher. It is useful to note that you can iterate through a list by index by saying {{{map(range(size(var)), 'index', var[index])}}}.
+To get a reference, there are a few common techniques.  Most often, what you're getting a reference to is just an object you're creating yourself, from the current object.  You can do that with something like `set(my_var, object('type_name') )`.  The level acts as an object, itself, and it has a container in it containing all of the active `custom_obj`s attached to the level in play, called `level.chars` (the name mismatch is a historical wart we should probably fix at some point; basically we used to call objects characters).  The `level` object has a few other niceties like `level.camera` which returns a list saying where the screen is, or `level.active_chars` for only those objects which are on/near the screen.
 
-To make a list shorter, you can use {{{filter(list, 'thing', *condition*)}}}. This works much the same as {{{map(...)}}}, but instead of returning a list of commands it returns the list you passed in less the elements where the condition did not evaluate to {{{true}}}. For example, {{{filter(var, 'letter', 1d2 = 1)}}} would randomly select half the list.
+### Custom Objects
+Custom objects (named `custom_obj` as a type) are all of the moving (or non-moving) objects inside of Anura that make up the game world.  They're a special case of the `object` type that comes along with nice built-in ideas like position, hitpoints, so on and so forth.  Within Frogatto and most Anura games, most objects are inert, non-interactive scenery, and some objects are interactive, moveable things which do things.  Even the player object, is one of these and simply has additional events to respond to the player hitting keys by invoking appropriate behavior (like starting a walk animation when the player presses the right arrow key).
 
-= Integers =
-An integer is a type of variable which contains one whole number. This number may be positive or negative.
-
-= Decimal Numbers =
-A decimal number is like an integer, but it has five decimal places. Fixed-point numbers are compatible with fixed-point numbers in operations.
-Note: Decimal numbering only came to Frogatto with version 1.4, there is the occasional place where an integer is still implicitly converted to a decimal.
-
-= Strings =
-A ~string~ is translatable. A 'string' is not. You can put a {{{variable}}} into a string by saying {{{'bla bla {variable} bla.'}}}. For example, if variable was equal to {{{5}}}, we'd have {{{'bla bla 5 bla'}}} as the string. (Note that a variable can contain code, in addition to a simple value. FFL makes no distinction.)
-
-= Objects =
-The most common object is an actor, such as Frogatto, an ant, a shooting flower, and so on. These objects all have common variables, listed in ObjectProperties. For more on working with objects, see the GameObjectProgrammingGuide. Objects such as these may be created with ObjectFunctions  such as {{{object(...)}}} or {{{spawn(...)}}}. Objects are passed by pointer, so setting a variable to an object makes the variable that object too. In addition to the common objects, there is also a level object. This is accessed via the variable {{{level}}}. {{{level.camera}}} returns a list saying where the screen is, and level.chars returns all the objects actually in the level. (The name is a holdover from the very early days of the engine, when we used a _chars_ system instead of the current _objects_ system.)
+Custom objects all have common variables, listed in ObjectProperties. For more on working with objects, see the GameObjectProgrammingGuide. Objects such as these may be created with ObjectFunctions  such as `object(...)` or `spawn(...)`. 
 
 = Commands =
 A command is anything like {{{set(x, 10)}}} or {{{debug('test')}}}. It tells the Frogatto engine to do something. A command is run when it's _exposed_, lost to the ether -- that is to say, it's not being handled by something, or stored, it's just being left unassigned. Almost every command you ever see will be this type. Commands can, of course, be stored in lists. Since ObjectEvents can only have one thing inside them, a list has to be used to store multiple events to be run. This is important, as it means that the entire list is first evaluated to commands and _then_ the commands are run. This is why, if `x` is currently `5`, {{{[set(x, x+10), debug(x)]}}} will actually print `5`! When the list was _exposed_, it didn't consist of instructions like `set x to itself + 10, then print the value of x`. Each element had already been evaluated, so the list was now {{{[Set x to 15. Print 5.]}}} Now that we have our commands evaluated, we actually run them.
@@ -122,24 +133,63 @@ Properties can be accessed by using the dot operator on an object. If we have th
 
 Properties can also recurse. A property with an ALL_CAPS name is treated as a static constant by the engine. Properties can be typed, the details of which can be found at [[http://www.frogatto.com/forum/index.php?topic=533.0|http://www.frogatto.com/forum/index.php?topic=533.0]].
 
-= Booleans =
-A boolean statement evaluates to either true or false. Operators that produce a boolean value include =, !=, <, and so on. An integer value of 0 is false, while everything else is true. null() is numerically 0, and as such evaluates to false as well. Objects are always true. An `if()` function takes a boolean value for it's first augment, and a `filter()` function takes one as the last augment.
 
-Boolean functions may be combined with `and`, and can also be prefaced with `not` for negation. You can't say '`and not`', however, so enclose the boolean to be negated in brackets.
+### Functions
+Functions are a first-class data type in Anura; you can write them, and you can store them in the same places you'd store a variable (such as properties), and use them later.  **Note that carefully:  not only can you define them ahead of time, as static expressions, but you can instead make them a variable and replace them on the fly as the game is running.**
 
-= Functions = 
-A lambda function which subtracts one could be written as {{{ def(x) x-1 }}}. This may be used with set() as the second arg, or just used in place if needed. Otherwise, functions /may/ be defined in a functions= string, or as a property. The difference is that the property can access any variable of the current object, not merely the ones passed in as args. A function may only operate on the passed-in variables. You can recurs by simply calling the function by name (you can't do this for a lambda function, because it by nature has no name) or you can use the recursion syntax. This example searches for an element in a list.
-{{{
+What this means is that - instead of essentially saying that your object will always respond to a certain X stimuli with the same response (maybe with an if statement or whatnot in there to give it a bit of dynamism), you can instead just have "what we do in response to X happening" be a variable, and what you do then can be completely up for grabs.  Your object can then be infinitely flexible on that point.
+
+If you need to write a function inline, you can create it with an expression like: `def(var) var/5`.  This won't do anything on its own.  It'll just sit there like an unused tool; like a string or a number; you need to put it to use to make it mean something.  You could for example put it in a where clause:
+```
+on_process:  "set(velocity_x, dampened_speed(velocity_x)) where dampened_speed = def(var) var/5",
+```
+Or you could put it in a property:
+```
+properties: {
+	dampened_speed: "def(var) var/5",
+}
+on_process:  "set(velocity_x, dampened_speed(velocity_x))",
+```
+Remember that functions aren't \\special\\; they're just a normal expression type, so you can slot them into more complex conditionals and stuff.  This can be really powerful!  Take this, for example:
+```
+properties: {
+	dampened_speed: "if(stuffy_in_here, def(var) var/5, def(var) var)",
+}
+on_process:  "set(velocity_x, dampened_speed(velocity_x))",
+```
+As I said, though, storing them is the real coup-de-grace of dynamic_behavior, opening all sorts of possibilities
+```
+properties: {
+	dampened_speed: {type: "function", default: "def(var) var/5" }
+}
+on_get_aerodynamic: "set(dampened_speed, def(var) var)"
+on_process:  "set(velocity_x, dampened_speed(velocity_x))",
+```
+With great power comes great responsibility; though setting functions from another object may be a powerful way to reduce code duplication, it does make it less intuitive to track where an object's behavior is coming from.
+
+Functions in Anura can recurse by calling themselves by name.  Since they're all anonymous functions, and they don't have names, you have to put them inside \\something else that has a name\\ to do this; be it a where clause, or a property.  (This is more generally true of just calling them \\at all\\, just regular, everyday usage of functions;  it's so pervasive that when you make a property like `double_a_number: "def(x) x*2"`, you tend to think that you're making a function called `double_a_number`, and then writing how the function works.  You're not.  You're actually making an anonymous function, and then putting it in a property that has a name.  This is important because - as alluded to in that earlier example similar to `if(condition, def(x) x*2, def(x) x*4)` - you can put \\something else\\ in between the act of making the name, and making the anonymous function; some act of control flow, or anything you want.  It's powerful.
+
+**Recursing on a named property, though, is dangerous, because you will overflow the stack (aka crash Anura, hard) with a very small number of recursions; a mere ~5000 or so.**  We have a special solution for this; a special recursion syntax that does some special engine magic to avoid this problem.  If you're going to recurse and there's any chance you don't have a really predictable (preferably guaranteed) and also low-number limit on how many times you'll recurse, use this syntax.  This example searches for an element in a list.
+```
     def my_index(ls, item, n)
       base ls = []: -1       #case where we've got to the end of the list and nothing found#
       base ls[0] = item: n   #case where we've found a match#
       recursive: my_index(ls[1:], item, n+1)  #recursive case: no match -- search next item#
 
-}}}
+```
+# TODO:
+* Write about type unions; i.e. int|decimal
+* Write about the any type, and how it's really just the ultimate type union.
+* Write about the null type, and how it only gets used if there's really a case where something might not exist (like targets)
+* Write about how commands (and something else?) can potentially be null.
+* Write about how strings do empty strings via ''.
+* Write about declaring types via ::
+* Write about declaring function type signatures, since they've got special rules  (mostly the stuff about parameters, default parameters and so forth)
+* Write about casting types with type <- expression.
 
-= Derivative Data Types = 
+## Some Built-in Data Types
 These data types were found in the source code. They are mostly maps.
-{{{
+```
 david@ubuntu:~/anura$ grep DECLARE_CALLABLE src/*.hpp
 src/bar_widget.hpp:     DECLARE_CALLABLE(bar_widget);
 src/button.hpp: DECLARE_CALLABLE(button);
@@ -169,4 +219,4 @@ src/view3d_widget.hpp:          DECLARE_CALLABLE(view3d_widget);
 src/voxel_model.hpp:    DECLARE_CALLABLE(voxel_model);
 src/voxel_object.hpp:   DECLARE_CALLABLE(voxel_object);
 src/widget.hpp:DECLARE_CALLABLE(widget);
-}}}
+```
