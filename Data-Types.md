@@ -1,9 +1,63 @@
-Variables and Expressions in frogatto are not explicitly typed when they are declared, but internally, they do have discrete types which you should be familiar with, and extremely-simple type-casting rules (leaning always towards preservation of data, typically casting to the more precise data type) which you should be familiar with.  There are also a few explicit ways to cast a type, destructively, down to a lesser data type (like our fixed-point "decimal" values being cast into ints).
+All expressions in Anura are stored as a particular data type.  This is used by our "strict mode", which amongst other things, protects you from accidentally feeding in function parameters that are quite different from what the code you wrote to receive them can handle.  This document describes what the basic types are, how they can be combined into containers, how you can declare type unions, and also talks about about type-casting.
 
-= Variables =
-In FFL, a variable is a textual string which evaluates to _something_. They are usually created in an object, and stored in the objects .vars or .tmp category. Variables in .vars are saved, and variables in .tmp are not. Values in .consts may not vary, and have to be defined in an object's .cfg file.
+In a sentence, we have automatic type-casting when it's a conversion that wouldn't destroy information.  We have manual type-casting when it would.
 
-In addition to being defined as a vars.name, variables can be defined by functions such as {{{map(list, 'name', name.data)}}}. Here, name.data will be run once for each element in list. If {{{name}}} was already used in this context, you'll need to use a different name. _This will fail silently._ Another way to define a variable is to use {{{where}}}. If you have, for example, a function, you can specify a variable to use by saying: {{{function(name) where name = 10}}}. Now, function will evaluate with 10 as the augment. This is especially handy when you want to do two things to a function's return value. Consider the case where we want to create an object, but we also want to save it to a variable. While we could mess around with {{{spawn(...)}}} and have the object created set it's parent's variable, it is much easier to create and save the object by using {{{[set(vars.obj, obj), add_object(obj)] where obj = object(...)}}}. If we were to simply {{{[set(vars.obj, object(...)), add_object(object(...))]}}}, we would have a different object in vars.obj than we had actually spawned.
+As a brief overview, our basic types are:
+* int
+* decimal
+* string
+* null
+* list
+* map
+* object
+* commands
+* any
+* functions
+
+I could start with the basic data types (strings, ints and all that); they're described below, but for understanding the engine, I think it's much more important that we cover a different basic data type, first:
+
+## Commands
+Firstly, all expressions resolve to a value.  //Period.//  It's a bit confusing, because there are often snippets of code in an Anura game that look like this:
+```
+on_process: "animation('normal')",
+```
+That statement says that during the process event (i.e. once every frame of the game), we want to execute the following line of code.  That line of code looks like an instruction to "do something", it doesn't look like a numerical/textual value - how can it resolve to a value?
+
+The trick lies in how our engine handles the core design problem of a "game loop".  During each frame, it runs through a bunch of expressions inside all the different object files (the player, the monsters, etc) that describe what it's supposed to do - these include things like changing an animation, removing/adding an object, subtracting hitpoints, etc.  The big trick is; we don't run through these commands //whilst we're deciding what to do// because they could change what we decide to do as we're in the process of doing it - at worst, we could be expecting to read a number from another object, but end up having a disaster where that object gets removed by something else, first.  That's a whole sea of problems called (http://en.wikipedia.org/wiki/Race_condition)[race conditions], and by designing our engine to avoid them, you don't have to worry about these.
+
+Instead, we pile up all of the changes we want to do at the end of the frame, which ends up eliminating how they 'depend on' other stuff, and then we run them all in sequence.  **An expression that describes one of these "change something" instructions is of the `commands` type.**  Part of why we're able to do this is that - if you look at any complicated expression; once you resolve any part of it (merging, say, `3 + 5` into `8`), everything else 'boils away' and you just get left with a straight list of `commands` to run.  For example:
+```
+on_process:  "if(cycle = 100, animation('explode'), animation('normal'))",
+```
+In that expression, you'll never have both sides of that `if()` execute.  Ultimately, once you crunch the expressions (let's say it's cycle 80), all you're left with is merely:
+```
+animation('normal')
+```
+And that's just a `command`.  Quite often you'll have a series of them, but at the end, they'll be all that's left.  So commands are a fundamental part of our engine, and they're very frequently the return type of a function.
+
+## Decimals
+Decimals store numbers.  They're almost always what you should use.  Our decimals can store any value between `-2^63/10^6 to 2^63/10^6 ... which comes out to (9.2 * 10^12)`.  In english:  up to a trillion.  Fairly roomy, but might break down if you're doing and sort of math that changes orders-of-magnitude, like square-root calculations and such (check out the `hypot()` function if you're doing that, btw, you won't regret it).
+
+If you keep adding and subtracting to one of these for a long time, it will "wrap around" like a clock, and you'll start from the other end. 90,000,000,000 + some more will turn into -90,000,000,000 after adding to it for long enough.
+
+## Int
+Integers store whole numbers only, not fractions.  Our integers are "32-bit signed", which means they can be positive or negative, and they can store values from:  ` -2^31 to 2^31 ... which comes out to 2.14 × 10^9` (in english, up to a billion).
+
+The point of using integers isn't any fluff about optimization or memory-usage or any of that crap.  **Use integers when the value you are storing is intrinsically indivisible.**  Like, when you're talking about, say, the number of shots the player has on the screen - there's no such thing as "half of a shot".  If one does come up in your calculations, then it's probably a mistake, and you'll want to know about it and fix it.
+
+If you try to add an int and a decimal (or other arithmetic operations); the result will be a decimal (because that doesn't destroy information).  If you try and set an int to a decimal, implicit rounding would destroy information, so we force you to make a human decision how that's going to be done.  There's an `int()` function which is really just the classic `floor()` function by another name - it always rounds down, so `lib.math.floor(1.9)` would equal `1`.  `lib.math.ceil()` always rounds up.  `lib.math.round()` rounds to the nearest whole number just like you learned in elementary school.
+
+## Strings
+Anura has strings, which can be delimited with single-quotes.  `'I am a string'`  They can also be delimited, perl-style with the letter `q`, and whatever character-pair comes *immediately* after that `q`.  For example, parentheses are popular:  `q(I am a string.)`  In part, because this style lets you use single-quotes inside the string:  `q(I'm a string.)`.
+
+Using tildes `~` marks a string as being "translatable", which means if you run gettext on your Anura Module, it'll pull out a giant list of every translatable string, and set them all up to be translated by another person, into a different language.  It also solves the 'escaping quote-marks' problem, so you can use single and double quotes in dialogue just fine.  Dialogue between characters is obviously the big application of this.  
+
+It's worth noting that `\n` acts as a newline, and `\\n` acts as a newline that won't get eaten by the editor when you save a level.  For dialogue that's written inline in a level file, always use `\\n`.
+
+Strings can be concatenated with `+`, for example: `'I'll charge you ' + 4 + ' dollars.'` Strings can also evaluate expressions inline: `'I'll charge you ${4} dollars.'`  Only during these ops is 'number -> string' implicit typecasting considered intentional; if you try to `set(my_string, 1)`, it'll complain.  In this case, the `str()` function will do the explicit cast.  For example, a working chunk of code there would be `set(my_string, str(1) )`.
+
+
+
 
 = Maps =
 The map data type is created with the syntax {{{ {'thing_one' -> 1, 'thing_two' -> ~two~, ...} }}} and so on. Now, if we set the variable {{{var}}} to that map, {{{var.thing_one}}} evaluates to {{{1}}}, and {{{var.thing_two}}} would evaluate to the translatable string {{{'two'}}}. This is one of the rarer structures, as most of it's functionality has been absorbed by FormulaList. You can access string types via {{{var['think_one']}}}.
