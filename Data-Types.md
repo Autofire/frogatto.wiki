@@ -51,6 +51,7 @@ Our containers can store any kind of data in them, and the data can be mixed if 
 
 I could start with the basic data types (strings, ints and all that); they're described below, but for understanding the engine, I think it's much more important that we cover a different basic data type, first:
 
+# Basic Data Types
 ### Commands
 Firstly, all expressions resolve to a value.  //Period.//  It's a bit confusing, because there are often snippets of code in an Anura game that look like this:
 ```
