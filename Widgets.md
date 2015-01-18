@@ -3,7 +3,7 @@ Widgets are components of Frogatto's built-in GUI capabilities. They behave much
 ## common
 Common to all widgets.
 ### Variables
-* type: A string, like "button" or "text_editor". See below for details. This field is absolutely required so that the factory function that builds widgets knows what sort of widget to create.
+* type: A string, like "button" or "text_editor". See the widget types list for details. This field is required so that the factory function that builds widgets knows what sort of widget to create.
 * id: A string that can be used to identify the widget
 * x/y/width/height/rect/draw_area: Different ways of specifying the position and area of the widget.
 * on_process: FFL formula that is performed every cycle.
@@ -11,7 +11,7 @@ Common to all widgets.
 * visible: A boolean indicating whether the widget is visible or not.
 * enabled: A boolean indicating whether the widget process events.
 
-### Items that should be used with great care.
+### Variables that should be avoided when possible
 * zorder: Specifies the z-ordering to use when the widget is grouped with other widgets.
 * align_h: Horizontal alignment. One of "top", "center", or "bottom". 
 * align_v: Vertical alignment. One of "top", "center", or "bottom".
@@ -46,3 +46,39 @@ A text-entry box with editing control.
 <!--## 
 ### Variables
 ### Events -->
+
+## Reference
+### Types of Widgets
+This list is taken from `~/src/widget_factory.cpp`, and contains all the widget types available in Anura.
+* animation_widget
+* animation_preview (editor builds only)
+* border_widget
+* button
+* checkbox
+* combobox or listbox
+* dialog
+* drag_widget (editor builds only)
+* graphical_font_label
+* grid
+* image
+* section
+* key_button
+* label
+* poly_line_widget
+* rich_text_label
+* tileset_preview
+* scrollbar
+* slider
+* text_editor
+* progress
+* selector
+* object
+* bar
+* color_picker
+* layout
+* file_chooser
+* view3d (isomap builds only)
+* poly_map
+* particle_system
+* movie (libvpx builds only)
+* tree
