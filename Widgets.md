@@ -24,6 +24,18 @@ A button you can click on.
 * resolution: Either "normal" or "double". Makes the border of the button either single or double sized. 
 * style: Either "default" or "normal". Difference unknown.
 
+## image
+An example of an image widget which, when ran in the debug console, spawns a half-heart above frogatto's head.
+	set_widgets(
+		widget(me, {
+			type: 'image', 
+			image: 'gui/hud3.png', 
+			area: [52,49,68,65], 
+			x: 0, 
+			y: -50,
+		})
+	)
+
 ### Events
 * on_click: Run when the button is clicked on and then released. (This is the proper behavior for any buttons.)
 
