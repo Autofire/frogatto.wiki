@@ -26,6 +26,7 @@ A button you can click on.
 
 ## image
 An example of an image widget which, when ran in the debug console, spawns a half-heart above frogatto's head.
+
 	set_widgets(
 		widget(me, {
 			type: 'image', 
