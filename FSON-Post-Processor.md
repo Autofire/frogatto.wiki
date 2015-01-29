@@ -80,6 +80,12 @@ To specify defaults for a FSON object, we can derive it from another object.
 
 This line makes the file which it is in have the attributes of the @included file. Both files must be valid objects.
 
+### Merge
+
+`{"@merge": "@include data/level/cube-trains/header-info.cfg"}`
+
+Probably different than `@derive`.
+
 ## Advanced Usage
 
 ### Macros - Introduction
