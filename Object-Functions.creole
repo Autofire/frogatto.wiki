@@ -156,7 +156,7 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ sin(x) }}}: Standard sine function.
   * {{{ sinh(x) }}}: Standard hyperbolic sine function.
   * {{{ solid(level, int x, int y, (optional)int w=1, (optional) int h=1, (optional) int debug=0) -> boolean }}}: returns true iff the level contains solid space within the given (x,y,w,h) rectangle. If 'debug' is set, then the tested area will be displayed on-screen.
-  * {{{ sort(list, criteria) }}}: Returns a nicely-ordered list. If you give it an optional formula such as 'a>b' it will sort it according to that. This example favours larger numbers first instead of the default of smaller numbers first.
+  * {{{ sort(list, criteria) }}}: Returns a nicely-ordered list. If you give it an optional formula such as {{{a>b}}} as the criteria it will sort it according to that. This example favours larger numbers first instead of the default of smaller numbers first. The criteria should be deterministic, or else the engine may segfault. A function, such as {{{def(a,b) a > b}}} is not deterministic and will not sort anything.
   * {{{ sound(string id, decimal volume) }}}: plays the sound file given by 'id'
   * {{{ sound_loop(string id, decimal volume) }}}: plays the sound file given by 'id' in a loop
   * {{{ sound_volume(int volume) }}}: sets the volume of sound effects
