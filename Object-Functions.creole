@@ -119,7 +119,7 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ plot_path(level, from_x, from_y, to_x, to_y, heuristic, (optional) weight_expr, (optional) tile_size_x, (optional) tile_size_y) -> list  }}}: Returns a list of points to get from (from_x, from_y) to (to_x, to_y)
   * {{{ plot_x(int x) }}}: plots a vertical debug line at the given position
   * {{{ plot_y(int x) }}}: plots a horizontal debug line at the given position
-  * {{{ pp(_) }}}: Pretty-print. Returns a human-readable string describing the data structure passed in. Despite the name, does not actually *print* the string. Lossy, abbreviates long lists/maps, doesn't expand many objects. Does indentation. Was designed to, where debug() shows you the //data// of a structure, show you the //structure// of the structure.
+  * {{{ pp(_) }}}: **Removed in 1.4 in favour of lib.debug.pp.** Pretty-print. Returns a human-readable string describing the data structure passed in. Despite the name, does not actually *print* the string. Lossy, abbreviates long lists/maps, doesn't expand many objects. Does indentation. Was designed to, where debug() shows you the //data// of a structure, show you the //structure// of the structure.
   * {{{ preload_sound(string id) }}}: preload the given sound so it'll be in the sound effects cache
   * {{{ proto_event(prototype, event_name, (optional) arg) }}}: for the given prototype, fire the named event. e.g. proto_event('playable', 'process')
   * {{{ query(object, str) }}}: Equivalent to object.str. You may also use execute(object, str).
