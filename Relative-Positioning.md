@@ -17,14 +17,12 @@ To make it change per frame, you can provide a list of values, and it will smoot
 
 
 ##Examples and design notes:
-  * You control where such a child object is initially placed the regular way, in the spawn command.  It's initial position won't necessarily correspond to `relative_x,relative_y = 0,0`.
+  * Upon setting a parent object, the relative_xy will immediately be set to the current offset from the parent, rather than to `[0,0]`.  So for example if an object is at `[323,210]`, and its parent is at `[333,212]`, its new relative_xy will be `[10,2]`.  If you set the relative_x, relative_y values at the same time that you declare a parent object, they will override this setting.  (In a list of commands, set them after the parent, since the act of setting the parent would otherwise overwrite them.)
 
-  * `relative_x` and `relative_y`, by default, are measured relative to the parent's midpoint.   If it's solid, `midpoint` means center of its solidity.
+  * `relative_x` and `relative_y`, by default (if an object has no formal "pivot point" declared), are measured relative to the parent's midpoint.   If it's solid, `midpoint` means center of its solidity.
 
-  * If you set a child object to an absolute position whilst it has a parent, the distance this is from the parent will become a new relative positioning.  For example, if the parent's midpoint is at `500,500`, and I set the child to an absolute position of `500,700`, it's new `relative_x,relative_y` will be `0,200`.
+  * If you set a child object to an absolute position whilst it has a parent, the new setting will be ignored, and will be overwritten on the next frame by the existing relative_xy setting.  Similarly, any velocity or acceleration values will, although internally calculated, be immediately overridden and thus will have no effect.
 
   * Relative positioning does respect facing - if an object reverses its facing, the relatively-positioned child will have it's position flipped across the parent's midpoint.  The child will also reverse its facing, which makes sense for common usages like placing a hat on a character.
 
-  * The reason we have `x` & `y` as well as `relative_x` & `relative_y` is because other objects might want to check the position of an object, say for proximity checking.
-
-  * If you set `velocity_x`, or `velocity_y`, an object's velocity will be relative to the parent, which is useful for children coming off quickly-moving objects.
+  * From an outside perspective, one might reason that instead of making new `relative_x`, `relative_y` variables, we could have instead had a boolean that, when active, would make `x` and `y` store a relative position rather than an absolute position.  We chose not to do this because many internal calculations need the vanilla versions of `x,y` to work correctly - we also chose not to do this because whilst `x` and `y` are no longer possible to set, they're still very useful to read - other objects may still be interested in the position of a relatively-positioned object.
