@@ -1,9 +1,10 @@
-An object has many, many assumed variables. Some of these are flags, which are set at the beginning of the object's life and left alone, while others are properties, and change as the object changes. To change a property, use set('property', value). For example, {{{set('rotate', 45)}}} would cause the object rotate to the 45 degree point. A property can be any type, including {{{integer}}}, {{{decimal}}} (three points of precision), {{{string}}}, {{{list}}}, {{{map}}}, {{{function}}}, or {{{object}}}.
+An object has many, many assumed variables. Some of these are flags, which are set at the beginning of the object's life and left alone, while others are properties of the object and change as the object changes. To change a property yourself, use {{{set(property, value)}}} or {{{add(property, value}}}. For example, {{{set('rotate', 45)}}} would cause the object rotate to the 45 degree point. A property can be any type, including {{{integer}}}, {{{decimal}}} (six points of precision), {{{string}}}, {{{list}}}, {{{map}}}, {{{function}}}, or {{{object}}}.
 
-== Details ==
-
-(property name, t=type, p=permissions, units as above, long description, v=verification status; t=verified true, v = verification requested, ?=murky, or x=false.)
-===General Properties:===
+== General Properties ==
+This is a table of values available to a custom_obj in the Anura engine.
+=== Table Keys ===
+property name, t=type, p=permissions, units as above, long description, v=verification status; t=verified true, v = verification requested, ?=murky, or x=false.
+=== Table ===
 These properties are available on all objects.
 |property|t|p|units|purpose|v|
 |%PROTO%| |r| |This inserts the entirety of an object's prototype's event-handler of the same name, into the place where you type it - just as if you'd copy-pasted it into that spot.  Because frogatto requires anything consisting of two commands to be expressed as a list, the usual idiom for this will be {{{[%PROTO%, do_other_stuff_ specific_to_this_object_type() ]}}}  For those familiar with object-oriented programming, this is like calling a superclass's implementation of a function inside a subclass's implementation.  See swallow_event() for the opposite effect.|t|
@@ -89,7 +90,7 @@ These properties are available on all objects.
 |z_suborder|i|w|int|"second order z-sorting".  Objects with equal zorders are normally sorted by their midpoint; this overrides that, and allows you to specify a draw order for objects within a given zorder.  It works just like zorder in that higher values go in front, and lower values go behind.  This is useless in the context of frogatto proper, but can be useful for mods in frogatto that pretend to have isometric 3d space, but don't actually simulate 3d height.  An example of this is the current rpg mod, where it is used to hand-sort table decorations and such, where e.g. some unusual placements cause an object sitting on a table to be rendered behind the table.  The reason this sorting is used is because we want to allow the same objects to be placed at (an illusion of) different heights; perhaps on the table, perhaps on the floor behind the table.||
 See UnstateAssumptions for more information.
 
-===Player-Specific Properties:===
+===Player-Specific Properties===
 The played is defined by {{{is_human=true}}}.
 |can_interact|i|r|boolean|Returns true(1) if the player can interact with an object. For example, on an iPhone, this is the check for the context interact button appearing.|v|
 |difficulty|i|r|level|Difficulty level of the game. Starts at one.|v|
