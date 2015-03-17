@@ -54,8 +54,11 @@ These properties are available on all objects.
 |paused|b|rw||Is the object paused? A paused object doesn't respond to events fired at it.|
 |solid_mid_x|i|rw|pixels|Object midpoint, based on solidity data.||
 |solid_mid_y|i|rw|pixels|See solid_mid_x.||
+|parent|o|rw|custom_obj|The parent of the object. Enables relative_x/y. You should read [[Relative Positioning|Relative Positioning]] now, because this mechanism is not intuitive.||
 |red|i|rw|0-255|How strongly the red color channel (of RGB) is drawn for the object.||
 |registry| |rw| |A permanent variable container. Values stored in here are saved across sessions and across save games.|v|
+|relative_x|i|rw|coordinates|If parent is set, this object's relative horizontal position to it's parent.|
+|relative_y|i|rw|coordinates|If parent is set, this object's relative vertical position to it's parent.|
 |rotate|f|rw|degrees|Setting a value other than zero will rotate the object's sprite.  //This is purely cosmetic//, nothing about the object's behavior or solidity is rotated for you.  Rotate can be set to values outside 0-360 degrees, they wrap around using normal modulo arithmetic (e.g. 380° = 20°).||
 |rotation_schedule|l|w|list of ints|When set, the object's rotation value will loop over this list, being set to each point. You can specify tweening between points by setting schedule_speed. This is used for repetitive motion, and is quite efficient.|v|
 |schedule_speed|i|w|steps|Controls how many frames to tween between each point set in x_schedule and y_schedule.|v|
