@@ -73,7 +73,8 @@ This page contains a semi-ordered list of most defined function calls you can fi
   * {{{ get_document(string filename) }}}: Return a reference to the given JSON document. Compliments {{{set_document(string, data)}}}.
   * {{{ get_files_in_dir(path) }}}: Returns a list of the files in the given directory
   * {{{ get_mid(object) }}}: Returns the midpoint of {{{object}}} as a list.
-  * {{{ get_object(level, string label) -> object }}}: returns the object that is present in the given level that has the given label
+  * {{{ get_object(level, string label) -> object|null }}}: Returns the object that is present in the given level that has the given label, or null if it could not be found.
+  * {{{ get_object_or_die(level, string label) -> object }}}: Returns the object that is present in the given level that has the given label. The engine will throw an error and halt if the object can't be found.
   * {{{ get_save_document(int slot) }}}: gets the FFL document for the save in the given slot
   * {{{ get_widget(object obj, string id) }}}: returns the widget with the matching id for given object
   * {{{ group_size(level, int group_id) -> int }}}: gives the number of objects in the object group given by group_id
